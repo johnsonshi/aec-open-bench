@@ -527,6 +527,28 @@ class DirectSSEClient:
         except Exception as exc:
             return 0, None, str(exc)
 
+    async def post_chat_completion(
+        self,
+        payload: dict[str, Any],
+        *,
+        extra_headers: dict[str, str] | None = None,
+    ) -> tuple[int, dict[str, Any] | None, str | None]:
+        """Execute a non-streaming POST /v1/chat/completions request without retries."""
+        req_body = dict(payload)
+        req_body["stream"] = False
+        encoded = json_dumps_bytes(req_body)
+        headers = {"content-type": "application/json", "accept": "application/json"}
+        if extra_headers:
+            headers.update(extra_headers)
+        try:
+            resp = await self._client.post(self._chat_url, content=encoded, headers=headers)
+            if resp.status_code != 200:
+                return resp.status_code, None, resp.text[:512]
+            parsed = json_loads(resp.content)
+            return resp.status_code, parsed if isinstance(parsed, dict) else None, None
+        except Exception as exc:
+            return 0, None, f"{type(exc).__name__}: {exc}"
+
     async def stream_chat_completion(
         self,
         payload: dict[str, Any],

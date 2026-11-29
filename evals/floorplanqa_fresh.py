@@ -2107,6 +2107,8 @@ async def run_floorplanqa_fresh(
         lambda r: (str(r["modality"]), str(r["item_id"]), int(r["repeat_idx"]))
     )
 
+    work_sem = asyncio.Semaphore(max(1, concurrency))
+
     async def _eval_one(
         client: VLLMClient,
         item: dict[str, Any],
@@ -2118,23 +2120,24 @@ async def run_floorplanqa_fresh(
         if key in completed:
             return completed[key]
 
-        sys_prompt, user_prompt = build_floorplanqa_prompt(item, modality=modality)
-        if modality == "image_only":
-            img_path = Path(item["image_path"])
-            data_uri, img_meta = image_to_data_uri(img_path)
-            messages = build_multimodal_messages(user_prompt, [data_uri], system_prompt=sys_prompt)
-        else:
-            img_meta = None
-            messages = build_multimodal_messages(user_prompt, (), system_prompt=sys_prompt)
+        async with work_sem:
+            sys_prompt, user_prompt = build_floorplanqa_prompt(item, modality=modality)
+            if modality == "image_only":
+                img_path = Path(item["image_path"])
+                data_uri, img_meta = await asyncio.to_thread(image_to_data_uri, img_path)
+                messages = build_multimodal_messages(user_prompt, [data_uri], system_prompt=sys_prompt)
+            else:
+                img_meta = None
+                messages = build_multimodal_messages(user_prompt, (), system_prompt=sys_prompt)
 
-        salt = make_cache_salt(
-            run_id, f"fpqa_fresh:{modality}", str(item["item_id"]), repeat_idx, seed_val
-        )
-        res = await client.chat_completion(
-            messages,
-            seed=seed_val,
-            cache_salt=salt,
-        )
+            salt = make_cache_salt(
+                run_id, f"fpqa_fresh:{modality}", str(item["item_id"]), repeat_idx, seed_val
+            )
+            res = await client.chat_completion(
+                messages,
+                seed=seed_val,
+                cache_salt=salt,
+            )
         graded = grade_floorplanqa_item(
             item,
             res.text,

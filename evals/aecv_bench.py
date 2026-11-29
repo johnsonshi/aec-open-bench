@@ -780,6 +780,18 @@ async def run_aecv_bench(
         lambda r: (str(r.get("track", "core")), str(r["plan_id"]), int(r["repeat_idx"]))
     )
 
+    work_sem = asyncio.Semaphore(max(1, concurrency))
+
+    def _encode_aecv_plan(
+        plan: AECVPlan,
+        perturbation: str | None,
+    ) -> tuple[str, dict[str, Any]]:
+        if perturbation is None:
+            return image_to_data_uri(plan.image_path, max_long_side=max_image_side)
+        with Image.open(plan.image_path) as im:
+            pert_im = perturb_aecv_image(im, perturbation)
+        return image_to_data_uri(pert_im, max_long_side=max_image_side, output_format="PNG")
+
     async def _eval_plan(
         client: VLLMClient,
         plan: AECVPlan,
@@ -792,25 +804,16 @@ async def run_aecv_bench(
         if key in completed:
             return completed[key]
 
-        if perturbation is None:
-            data_uri, img_meta = image_to_data_uri(
-                plan.image_path, max_long_side=max_image_side
+        async with work_sem:
+            data_uri, img_meta = await asyncio.to_thread(_encode_aecv_plan, plan, perturbation)
+            messages = build_multimodal_messages(prompt_text, [data_uri])
+            salt = make_cache_salt(run_id, f"aecv:{track}", plan.plan_id, repeat_idx, seed_val)
+            res = await client.chat_completion(
+                messages,
+                seed=seed_val,
+                cache_salt=salt,
+                response_format=response_format,
             )
-        else:
-            with Image.open(plan.image_path) as im:
-                pert_im = perturb_aecv_image(im, perturbation)
-            data_uri, img_meta = image_to_data_uri(
-                pert_im, max_long_side=max_image_side, output_format="PNG"
-            )
-
-        messages = build_multimodal_messages(prompt_text, [data_uri])
-        salt = make_cache_salt(run_id, f"aecv:{track}", plan.plan_id, repeat_idx, seed_val)
-        res = await client.chat_completion(
-            messages,
-            seed=seed_val,
-            cache_salt=salt,
-            response_format=response_format,
-        )
         scored = score_aecv_response(
             plan.ground_truth,
             res.text,

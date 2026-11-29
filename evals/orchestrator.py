@@ -66,11 +66,9 @@ DEFAULT_GPU_DRAIN_THRESHOLD_MIB = 1000.0
 DEFAULT_GPU_DRAIN_TIMEOUT_SEC = 120.0
 DEFAULT_LOG_TAIL_LINES = 200
 PINNED_KEEP_REPOS: tuple[str, ...] = ("thinkingmachines/Inkling-2-Mini",)
-DEFAULT_FULL_ARCHSI_ANCHORS: tuple[str, ...] = (
-    "inkling-2-mini",
-    "qwen3.6-35b-a3b-fp8-thinking",
-    "qwen3.6-35b-a3b-fp8-non-thinking",
-)
+# Opt-in anchor profiles for full 3,000-item ArchSIBench calibration (default empty so all
+# models run the uniform pre-materialized Stratified-510 manifest without unauthenticated HF 429s).
+DEFAULT_FULL_ARCHSI_ANCHORS: tuple[str, ...] = ()
 
 _HF_DOWNLOAD_LOG_RE = re.compile(
     r"(?:Fetching \d+ files|Downloading|model-\d+-of-\d+\.safetensors|\.safetensors:|\bMiB/s\b|\bMB/s\b)",

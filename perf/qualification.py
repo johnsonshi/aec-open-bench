@@ -413,6 +413,8 @@ async def run_qualification(
         )
 
         # --- Q5a: Native tool_choice: auto function-calling sub-gate ---
+        # Match NomicStirrupAgent's actual non-streaming /v1/chat/completions call path
+        # with max_tokens=1024 so thinking models have budget to reason before emitting a tool call.
         q5a_payload: dict[str, Any] = {
             "model": target_model,
             "messages": [
@@ -442,36 +444,51 @@ async def run_qualification(
                 }
             ],
             "tool_choice": "auto",
-            "max_tokens": 128,
+            "stream": False,
+            "max_tokens": 1024,
             "cache_salt": f"qual-q5a-{recipe.profile_id}",
             **_sampling_kwargs(recipe),
         }
-        q5a_res = await client.stream_chat_completion(q5a_payload)
+        t_q5a = asyncio.get_running_loop().time()
+        q5a_status, q5a_body, q5a_err = await client.post_chat_completion(q5a_payload)
+        q5a_lat = asyncio.get_running_loop().time() - t_q5a
         valid_tool_call = False
         parsed_args: dict[str, Any] | None = None
-        for tc in q5a_res.tool_calls:
+        q5a_tool_calls: list[dict[str, Any]] = []
+        q5a_finish_reason: str | None = None
+        if q5a_err is None and q5a_status == 200 and isinstance(q5a_body, dict):
+            choices = q5a_body.get("choices") or []
+            if choices and isinstance(choices[0], dict):
+                q5a_finish_reason = choices[0].get("finish_reason")
+                msg = choices[0].get("message") or {}
+                raw_tcs = msg.get("tool_calls") or []
+                if isinstance(raw_tcs, list):
+                    q5a_tool_calls = [tc for tc in raw_tcs if isinstance(tc, dict)]
+        for tc in q5a_tool_calls:
             fn = tc.get("function", {})
             if fn.get("name") == "measure_room_area":
                 try:
-                    args_obj = json_loads(fn.get("arguments", ""))
+                    raw_args = fn.get("arguments", "")
+                    args_obj = raw_args if isinstance(raw_args, dict) else json_loads(raw_args)
                     if isinstance(args_obj, dict):
                         valid_tool_call = True
                         parsed_args = args_obj
                         break
                 except Exception:
                     pass
-        q5a_passed = q5a_res.error is None and q5a_res.http_status == 200 and valid_tool_call
+        q5a_passed = q5a_err is None and q5a_status == 200 and valid_tool_call
         probes["Q5a"] = ProbeOutcome(
             probe_id="Q5a",
             passed=q5a_passed,
-            latency_s=q5a_res.e2e_s,
+            latency_s=q5a_lat,
             details={
-                "http_status": q5a_res.http_status,
-                "tool_call_count": len(q5a_res.tool_calls),
+                "http_status": q5a_status,
+                "tool_call_count": len(q5a_tool_calls),
                 "parsed_arguments": parsed_args,
-                "finish_reason": q5a_res.finish_reason,
+                "finish_reason": q5a_finish_reason,
+                "mode": "non_streaming",
             },
-            error=q5a_res.error or (None if q5a_passed else "no valid structured tool call emitted"),
+            error=q5a_err or (None if q5a_passed else "no valid structured tool call emitted"),
         )
 
         # --- Q5b: ignore_eos: true exact-length probe ---

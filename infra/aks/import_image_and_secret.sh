@@ -104,7 +104,6 @@ if [[ -z "${IMAGE_DIGEST}" || "${IMAGE_DIGEST}" != sha256:* ]]; then
 fi
 
 echo "[3/4] Ensuring pull-only ACR scope map (${BENCH_ACR_SCOPE_MAP}) and token (${BENCH_ACR_TOKEN})"
-PULL_ACTION="repositories/${BENCH_VLLM_IMAGE_REPO}/content/read"
 if az acr scope-map show \
   --subscription "${BENCH_AZ_SUBSCRIPTION}" \
   --resource-group "${BENCH_ACR_RG}" \
@@ -115,7 +114,7 @@ if az acr scope-map show \
     --resource-group "${BENCH_ACR_RG}" \
     --registry "${BENCH_ACR_NAME}" \
     --name "${BENCH_ACR_SCOPE_MAP}" \
-    --add-repository "${BENCH_VLLM_IMAGE_REPO}" content/read \
+    --add-repository "${BENCH_VLLM_IMAGE_REPO}" content/read metadata/read \
     --output none
 else
   az acr scope-map create \
@@ -124,7 +123,7 @@ else
     --registry "${BENCH_ACR_NAME}" \
     --name "${BENCH_ACR_SCOPE_MAP}" \
     --description "Pull-only scope map for aec-open-bench vLLM image" \
-    "${PULL_ACTION}" \
+    --repository "${BENCH_VLLM_IMAGE_REPO}" content/read metadata/read \
     --output none
 fi
 

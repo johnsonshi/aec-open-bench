@@ -178,6 +178,57 @@ class _MockOpenAIServer:
                             if any(isinstance(part, dict) and part.get("type") == "image_url" for part in content):
                                 has_image = True
 
+                    if has_tools and outer.support_tool_calls and not req.get("stream", True):
+                        self._send_json(
+                            200,
+                            {
+                                "id": "cmpl-tool",
+                                "object": "chat.completion",
+                                "model": outer.served_model_id,
+                                "choices": [
+                                    {
+                                        "index": 0,
+                                        "message": {
+                                            "role": "assistant",
+                                            "content": None,
+                                            "tool_calls": [
+                                                {
+                                                    "id": "call_01",
+                                                    "type": "function",
+                                                    "function": {
+                                                        "name": "measure_room_area",
+                                                        "arguments": '{"room_id":"A-101","width_m":4.5,"length_m":6.0}',
+                                                    },
+                                                }
+                                            ],
+                                        },
+                                        "finish_reason": "tool_calls",
+                                    }
+                                ],
+                                "usage": {"prompt_tokens": 42, "completion_tokens": 18, "total_tokens": 60},
+                            },
+                        )
+                        return
+
+                    if has_tools and not outer.support_tool_calls and not req.get("stream", True):
+                        self._send_json(
+                            200,
+                            {
+                                "id": "cmpl-notool",
+                                "object": "chat.completion",
+                                "model": outer.served_model_id,
+                                "choices": [
+                                    {
+                                        "index": 0,
+                                        "message": {"role": "assistant", "content": "I cannot call tools."},
+                                        "finish_reason": "stop",
+                                    }
+                                ],
+                                "usage": {"prompt_tokens": 42, "completion_tokens": 8, "total_tokens": 50},
+                            },
+                        )
+                        return
+
                     if has_tools and outer.support_tool_calls:
                         events = [
                             (

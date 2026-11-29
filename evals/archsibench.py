@@ -187,9 +187,9 @@ async def _download_file(
     dest: Path,
     sem: asyncio.Semaphore,
     *,
-    max_retries: int = 4,
+    max_retries: int = 8,
 ) -> bool:
-    """Atomically download one file if missing or empty."""
+    """Atomically download one file if missing or empty, honoring HTTP 429 Retry-After."""
     if dest.is_file() and dest.stat().st_size > 0:
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -198,6 +198,12 @@ async def _download_file(
         for attempt in range(max_retries):
             try:
                 resp = await client.get(url, follow_redirects=True)
+                if resp.status_code == 429:
+                    retry_after = float(resp.headers.get("Retry-After", 5.0 * (attempt + 1)))
+                    if attempt + 1 >= max_retries:
+                        resp.raise_for_status()
+                    await asyncio.sleep(min(retry_after, 60.0))
+                    continue
                 resp.raise_for_status()
                 tmp.write_bytes(resp.content)
                 os.replace(tmp, dest)
@@ -207,7 +213,7 @@ async def _download_file(
                     tmp.unlink(missing_ok=True)
                 if attempt + 1 >= max_retries:
                     raise
-                await asyncio.sleep(1.5 * (2**attempt))
+                await asyncio.sleep(min(2.0 * (2**attempt), 45.0))
     return False
 
 
@@ -218,7 +224,7 @@ async def materialize_archsibench(
     per_subtask: int = DEFAULT_PER_SUBTASK,
     seed: str = MANIFEST_SEED,
     full: bool = False,
-    concurrency: int = 16,
+    concurrency: int = 4,
     hf_token: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Download `questions.json` and required PNGs from HF Hub at pinned revision.
@@ -1007,6 +1013,21 @@ async def run_archsibench(
         lambda r: (str(r.get("track", "core")), str(r["item_id"]), int(r["repeat_idx"]))
     )
 
+    work_sem = asyncio.Semaphore(max(1, concurrency))
+
+    def _prepare_archsi_request(
+        item: dict[str, Any],
+    ) -> tuple[str, dict[str, Any], str]:
+        img = assemble_archsibench_image(
+            item,
+            data_dir,
+            max_long_side=max_long_side,
+            rotate_90_k=int(item.get("rotate_90_k", 0)),
+        )
+        data_uri, img_meta = image_to_data_uri(img, output_format="PNG")
+        prompt_text, _valid = build_archsibench_prompt(item)
+        return data_uri, img_meta, prompt_text
+
     async def _eval_one(
         client: VLLMClient,
         item: dict[str, Any],
@@ -1018,22 +1039,18 @@ async def run_archsibench(
         if key in completed:
             return completed[key]
 
-        img = assemble_archsibench_image(
-            item,
-            data_dir,
-            max_long_side=max_long_side,
-            rotate_90_k=int(item.get("rotate_90_k", 0)),
-        )
-        data_uri, img_meta = image_to_data_uri(img, output_format="PNG")
-        prompt_text, _valid = build_archsibench_prompt(item)
-        messages = build_multimodal_messages(prompt_text, [data_uri])
-        salt = make_cache_salt(run_id, f"archsibench:{track}", str(item["id"]), repeat_idx, seed_val)
+        async with work_sem:
+            data_uri, img_meta, prompt_text = await asyncio.to_thread(
+                _prepare_archsi_request, item
+            )
+            messages = build_multimodal_messages(prompt_text, [data_uri])
+            salt = make_cache_salt(run_id, f"archsibench:{track}", str(item["id"]), repeat_idx, seed_val)
 
-        res = await client.chat_completion(
-            messages,
-            seed=seed_val,
-            cache_salt=salt,
-        )
+            res = await client.chat_completion(
+                messages,
+                seed=seed_val,
+                cache_salt=salt,
+            )
         scored = score_archsibench_response(
             item,
             res.text,
