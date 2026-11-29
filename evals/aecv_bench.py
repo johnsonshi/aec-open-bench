@@ -692,6 +692,39 @@ def compute_aecv_robustness_metrics(
 # ---------------------------------------------------------------------------
 
 
+def select_stratified_aecv_plans(
+    plans: Sequence[AECVPlan],
+    max_plans: int | None,
+    *,
+    seed: str = MANIFEST_SEED,
+) -> list[AECVPlan]:
+    """Deterministically select a complexity-stratified subset of AECV-Bench plans."""
+    ordered = sorted(plans, key=lambda p: p.plan_id)
+    if max_plans is None or max_plans <= 0 or max_plans >= len(ordered):
+        return ordered
+    # Stratify into 3 complexity tertiles by total ground-truth element count so
+    # small, medium, and complex floorplans are represented identically for every model.
+    ranked = sorted(
+        ordered,
+        key=lambda p: (sum(p.ground_truth.values()), p.plan_id),
+    )
+    n_strata = 3
+    buckets: list[list[AECVPlan]] = [[] for _ in range(n_strata)]
+    for idx, plan in enumerate(ranked):
+        s_idx = min(n_strata - 1, (idx * n_strata) // len(ranked))
+        buckets[s_idx].append(plan)
+
+    base_q, rem = divmod(max_plans, n_strata)
+    selected: list[AECVPlan] = []
+    for s_idx, bucket in enumerate(buckets):
+        take = min(len(bucket), base_q + (1 if s_idx < rem else 0))
+        rng = np.random.default_rng(stable_int_seed(seed, f"aecv_stratum_{s_idx}"))
+        chosen_idx = sorted(int(i) for i in rng.choice(len(bucket), size=take, replace=False))
+        selected.extend(bucket[i] for i in chosen_idx)
+    selected.sort(key=lambda p: p.plan_id)
+    return selected
+
+
 async def run_aecv_bench(
     *,
     base_url: str,
@@ -706,6 +739,7 @@ async def run_aecv_bench(
     repetition_penalty: float | None = None,
     max_tokens: int | None = None,
     max_image_side: int | None = None,
+    max_plans: int | None = None,
     use_structured_output: bool = True,
     concurrency: int = 8,
     enable_thinking: bool | None = None,
@@ -718,7 +752,7 @@ async def run_aecv_bench(
     deployment_meta: dict[str, Any] | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
 ) -> dict[str, Any]:
-    """Run AECV-Bench UC1 (all 120 real floorplans x k=3 + optional 120 robustness probes)."""
+    """Run AECV-Bench UC1 (real floorplans x k=3 + optional orientation/contrast robustness probes)."""
     resolved_sampling = resolve_sampling_config(
         recipe=recipe,
         sampling_json=sampling_config,
@@ -736,7 +770,8 @@ async def run_aecv_bench(
     )
     eff_enable_thinking = bool(resolved_sampling["enable_thinking"])
 
-    plans = load_aecv_dataset(data_dir)
+    all_plans = load_aecv_dataset(data_dir)
+    plans = select_stratified_aecv_plans(all_plans, max_plans, seed=MANIFEST_SEED)
     prompt_text, response_format = build_aecv_prompt(
         use_structured_output=use_structured_output
     )
@@ -755,6 +790,8 @@ async def run_aecv_bench(
     measurement = {
         "benchmark": "aecv_bench_uc1",
         "n_plans": len(plans),
+        "eligible_population": len(all_plans),
+        "max_plans": max_plans,
         "seeds": list(seeds),
         "temperature": resolved_sampling["temperature"],
         "top_p": resolved_sampling["top_p"],
@@ -900,7 +937,8 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--base-url", type=str, default="http://127.0.0.1:8000/v1")
     ap.add_argument("--model", type=str, required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
-    ap.add_argument("--max-image-side", type=int, default=None)
+    ap.add_argument("--max-image-side", type=int, default=1536)
+    ap.add_argument("--max-plans", type=int, default=None)
     ap.add_argument("--no-structured-output", action="store_true")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--run-robustness", action="store_true")
@@ -923,6 +961,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 seeds=args.seeds,
                 sampling_config=resolved_sampling,
                 max_image_side=args.max_image_side,
+                max_plans=args.max_plans,
                 use_structured_output=not args.no_structured_output,
                 concurrency=args.concurrency,
                 run_robustness=args.run_robustness,

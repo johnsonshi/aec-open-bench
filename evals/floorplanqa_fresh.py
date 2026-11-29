@@ -2123,7 +2123,13 @@ async def run_floorplanqa_fresh(
         async with work_sem:
             sys_prompt, user_prompt = build_floorplanqa_prompt(item, modality=modality)
             if modality == "image_only":
-                img_path = Path(item["image_path"])
+                raw_img = Path(item["image_path"])
+                if raw_img.is_file():
+                    img_path = raw_img
+                elif not raw_img.is_absolute() and (Path(data_dir) / raw_img).is_file():
+                    img_path = Path(data_dir) / raw_img
+                else:
+                    img_path = Path(data_dir) / "images" / raw_img.name
                 data_uri, img_meta = await asyncio.to_thread(image_to_data_uri, img_path)
                 messages = build_multimodal_messages(user_prompt, [data_uri], system_prompt=sys_prompt)
             else:

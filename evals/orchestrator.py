@@ -549,6 +549,8 @@ class OrchestratorConfig:
     archsi_manifest_path: Path | None = None
     archsi_per_subtask: int = 6
     archsi_probe_per_subtask: int = 3
+    aecv_max_image_side: int = 1536
+    aecv_max_plans: int | None = 60
     fpqa_n_per_family: int = 10
     nomic_workers: int = 8
     nomic_max_turns: int = 15
@@ -776,7 +778,7 @@ def build_benchmark_step_argv(
         return argv
 
     if step_name == "aecv_bench":
-        return [
+        argv = [
             config.python_bin,
             "-m",
             "evals.aecv_bench",
@@ -790,9 +792,14 @@ def build_benchmark_step_argv(
             recipe.profile_id,
             "--concurrency",
             str(config.single_turn_concurrency),
+            "--max-image-side",
+            str(config.aecv_max_image_side),
             *sampling_cli,
             "--run-robustness",
         ]
+        if config.aecv_max_plans is not None:
+            argv.extend(["--max-plans", str(config.aecv_max_plans)])
+        return argv
 
     if step_name == "floorplanqa_fresh":
         return [

@@ -1594,13 +1594,20 @@ class AgentConfig:
         if sampling.get("repetition_penalty") is not None:
             cfg_kwargs.setdefault("repetition_penalty", float(sampling["repetition_penalty"]))
         if sampling.get("max_tokens") is not None:
-            cfg_kwargs.setdefault("max_completion_tokens", int(sampling["max_tokens"]))
+            # Cap per-turn completion budget in multi-turn agentic loops so a single turn
+            # cannot starve context history while giving thinking models 6144 tokens per tool turn.
+            turn_cap = 6144 if sampling.get("enable_thinking") else 4096
+            cfg_kwargs.setdefault("max_completion_tokens", min(int(sampling["max_tokens"]), turn_cap))
         if sampling.get("enable_thinking") is not None:
             cfg_kwargs.setdefault("enable_thinking", bool(sampling["enable_thinking"]))
         if isinstance(sampling.get("chat_template_kwargs"), Mapping):
             cfg_kwargs.setdefault("chat_template_kwargs", dict(sampling["chat_template_kwargs"]))
         if isinstance(sampling.get("extra_body"), Mapping):
             cfg_kwargs.setdefault("extra_body", copy.deepcopy(dict(sampling["extra_body"])))
+        if cfg_kwargs.get("extra_path") is None:
+            exe_dir = str(Path(sys.executable).resolve().parent)
+            if exe_dir not in ("/usr/bin", "/bin", "/usr/local/bin"):
+                cfg_kwargs["extra_path"] = exe_dir
         return cls(**cfg_kwargs)
 
 

@@ -1095,6 +1095,44 @@ class TestTelemetry(unittest.TestCase):
         power_doc = json_loads(power_path.read_bytes())
         self.assertEqual(power_doc["power_field_used"], LEGACY_POWER_FIELD)
 
+    def test_power_draw_na_fallback_a100_driver(self) -> None:
+        # Mirrors NVIDIA A100 PCIe driver 580+: power.draw.average succeeds but returns [N/A],
+        # while legacy power.draw returns live Watts.
+        mock_script = (
+            "import sys, time\n"
+            "fields = sys.argv[1]\n"
+            "if 'power.draw.average' in fields:\n"
+            "    for _ in range(5):\n"
+            "        sys.stdout.write('95, 74000, 67, [N/A], 1410, 1593\\n')\n"
+            "        sys.stdout.flush()\n"
+            "        time.sleep(0.05)\n"
+            "else:\n"
+            "    for p in (280.0, 295.0, 305.0):\n"
+            "        sys.stdout.write(f'95, 74000, 67, {p}, 1410, 1593\\n')\n"
+            "        sys.stdout.flush()\n"
+            "        time.sleep(0.05)\n"
+        )
+
+        def cmd_builder(fields: tuple[str, ...]) -> list[str]:
+            return [sys.executable, "-c", mock_script, ",".join(fields)]
+
+        telem_path = self.work_dir / "telemetry_na.jsonl"
+        collector = NvidiaTelemetryCollector(
+            telem_path,
+            interval_ms=50,
+            command_builder=cmd_builder,
+            run_id="unit-test-na-fallback",
+        )
+        collector.start()
+        self.assertTrue(collector.wait_for_first_sample(timeout_s=3.0))
+        time.sleep(0.25)
+        collector.stop()
+
+        self.assertEqual(collector.power_field_used, LEGACY_POWER_FIELD)
+        self.assertTrue(collector.graceful)
+        self.assertEqual(len(collector.samples), 3)
+        self.assertAlmostEqual(collector.samples[-1].power_w or 0.0, 305.0, places=2)
+
     def test_exact_trapezoidal_energy_and_coverage(self) -> None:
         # Constant 300 W for exactly 10 seconds -> 3000 J, mean=300 W, coverage=1.0
         base = 10_000_000_000

@@ -498,6 +498,7 @@ class NvidiaTelemetryCollector:
         missing_count = 0
         unparseable_count = 0
         last_ns = 0
+        power_na_fallback = False
 
         try:
             for line in _stream_lines(stdout_chunks, self._stop_event):
@@ -509,6 +510,20 @@ class NvidiaTelemetryCollector:
                 except ValueError:
                     unparseable_count += 1
                     sample = TelemetrySample.all_missing(now_ns)
+                # On NVIDIA A100 PCIe (driver 580+), power.draw.average is accepted as a valid
+                # query field name but reports [N/A] on every sample while power.draw reports Watts.
+                if (
+                    sample_count == 0
+                    and fields == NVIDIA_FIELDS
+                    and sample.power_w is None
+                    and (
+                        sample.gpu_utilization_percent is not None
+                        or sample.memory_used_mib is not None
+                        or sample.temperature_c is not None
+                    )
+                ):
+                    power_na_fallback = True
+                    break
                 last_ns = now_ns
                 with self._lock:
                     self._samples.append(sample)
@@ -518,7 +533,7 @@ class NvidiaTelemetryCollector:
                 missing_count += sample.missing_value_count
                 if not self._first_sample_event.is_set():
                     self._first_sample_event.set()
-            intentional = self._stop_event.is_set()
+            intentional = self._stop_event.is_set() or power_na_fallback
             exit_code = _finish_process(proc, intentional_stop=intentional)
         except BaseException:
             _finish_process(proc, intentional_stop=True)
@@ -528,8 +543,10 @@ class NvidiaTelemetryCollector:
                 reader.join(timeout=STOP_CHECK_SECONDS)
 
         stderr_text = bytes(stderr_buf).decode("utf-8", errors="replace")
-        rejected = sample_count == 0 and exit_code != 0 and _rejected_power_query(stderr_text)
-        failure_code = None if (self._stop_event.is_set() or exit_code == 0) else "collector_process_failed"
+        rejected = power_na_fallback or (
+            sample_count == 0 and exit_code != 0 and _rejected_power_query(stderr_text)
+        )
+        failure_code = None if (self._stop_event.is_set() or exit_code == 0 or power_na_fallback) else "collector_process_failed"
         return sample_count, missing_count, unparseable_count, failure_code, rejected
 
     def _worker(self) -> None:

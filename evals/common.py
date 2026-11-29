@@ -447,6 +447,9 @@ def _merge_sampling_layer(target: dict[str, Any], layer: Mapping[str, Any]) -> N
             target["extra_body"] = eb
 
 
+DEFAULT_THINKING_MAX_TOKENS = 12288
+
+
 def resolve_sampling_config(
     *,
     recipe: str | Path | None = None,
@@ -470,7 +473,7 @@ def resolve_sampling_config(
         "top_k": None,
         "presence_penalty": None,
         "repetition_penalty": None,
-        "max_tokens": int(default_max_tokens),
+        "max_tokens": None,
         "enable_thinking": False,
         "chat_template_kwargs": {},
         "extra_body": {},
@@ -519,6 +522,17 @@ def resolve_sampling_config(
         ctk["enable_thinking"] = bool(resolved["enable_thinking"])
     resolved["chat_template_kwargs"] = ctk
     resolved["enable_thinking"] = bool(ctk["enable_thinking"])
+
+    # Thinking models routinely spend 4K-10K reasoning tokens on dense architectural blueprints;
+    # automatically provision 12288 tokens unless caller/recipe explicitly set max_tokens.
+    if resolved.get("max_tokens") is None:
+        resolved["max_tokens"] = (
+            max(int(default_max_tokens), DEFAULT_THINKING_MAX_TOKENS)
+            if resolved["enable_thinking"]
+            else int(default_max_tokens)
+        )
+    else:
+        resolved["max_tokens"] = int(resolved["max_tokens"])
     return resolved
 
 
@@ -658,7 +672,7 @@ class VLLMClient:
         model: str,
         *,
         api_key: str = "EMPTY",
-        timeout_s: float = 300.0,
+        timeout_s: float = 900.0,
         max_concurrency: int = 8,
         max_retries: int = 3,
         retry_backoff_s: float = 1.5,
