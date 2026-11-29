@@ -1,0 +1,30 @@
+{
+  "snapshot_utc": "2026-11-29T09:38:00Z",
+  "source": "Azure Retail Prices API (https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview)",
+  "region": "centralus",
+  "currency": "USD",
+  "os": "Linux",
+  "compute": {
+    "Standard_NC24ads_A100_v4": {
+      "gpus": 1,
+      "gpu_model": "NVIDIA A100 80GB PCIe",
+      "vcpus": 24,
+      "ram_gib": 220,
+      "payg_per_hour": 4.15,
+      "savings_plan_1yr_per_hour": 3.45446,
+      "savings_plan_3yr_per_hour": 2.560135,
+      "reserved_1yr_total": 23767.0,
+      "reserved_1yr_effective_per_hour": 2.713128,
+      "reserved_3yr_total": 40478.0,
+      "reserved_3yr_effective_per_hour": 1.540259,
+      "spot_per_hour": 0.84328,
+      "low_priority_per_hour": 0.83
+    }
+  },
+  "orchestration_reference": {
+    "aks_free_tier_per_cluster_hour": 0.0,
+    "aks_standard_uptime_sla_per_cluster_hour": 0.1,
+    "acr_premium_registry_unit_per_day": 1.6666,
+    "blob_hot_lrs_data_stored_per_gb_month": 0.0184
+  }
+}

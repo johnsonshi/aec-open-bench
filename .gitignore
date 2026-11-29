@@ -1,0 +1,25 @@
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.scratch/
+
+# Local caches, weights, datasets (materialized at runtime)
+data/
+datasets/
+weights/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+.DS_Store
+
+# Raw temporary logs & scratch outputs
+logs/
+tmp/
+*.log
