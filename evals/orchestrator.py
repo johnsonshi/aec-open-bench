@@ -545,7 +545,20 @@ class OrchestratorConfig:
     gpu_drain_threshold_mib: float = DEFAULT_GPU_DRAIN_THRESHOLD_MIB
     gpu_drain_timeout_sec: float = DEFAULT_GPU_DRAIN_TIMEOUT_SEC
     max_consecutive_ooms: int = 3
-    nomic_workers: int = 6
+    single_turn_concurrency: int = 24
+    archsi_manifest_path: Path | None = None
+    archsi_per_subtask: int = 6
+    archsi_probe_per_subtask: int = 3
+    fpqa_n_per_family: int = 10
+    nomic_workers: int = 8
+    nomic_max_turns: int = 15
+    nomic_trial_timeout: float = 240.0
+    perf_phase_seconds: float = 25.0
+    perf_ramp_seconds: float = 8.0
+    perf_layer_a_requests: int = 3
+    perf_layer_b_concurrencies: str = "1,2,4,8,16,32"
+    perf_layer_c_concurrencies: str = "1,2,4"
+    perf_layer_c_waves: int = 1
     pilot_mode: bool = False
     sync_blob: bool = False
     pinned_keep_repos: tuple[str, ...] = PINNED_KEEP_REPOS
@@ -747,9 +760,17 @@ def build_benchmark_step_argv(
             config.base_url,
             "--model",
             recipe.profile_id,
+            "--concurrency",
+            str(config.single_turn_concurrency),
+            "--per-subtask",
+            str(config.archsi_per_subtask),
+            "--probe-per-subtask",
+            str(config.archsi_probe_per_subtask),
             *sampling_cli,
             "--run-probes",
         ]
+        if config.archsi_manifest_path is not None:
+            argv.extend(["--manifest", str(config.archsi_manifest_path)])
         if recipe.profile_id in config.full_archsi_anchors:
             argv.append("--full")
         return argv
@@ -767,6 +788,8 @@ def build_benchmark_step_argv(
             config.base_url,
             "--model",
             recipe.profile_id,
+            "--concurrency",
+            str(config.single_turn_concurrency),
             *sampling_cli,
             "--run-robustness",
         ]
@@ -784,6 +807,10 @@ def build_benchmark_step_argv(
             config.base_url,
             "--model",
             recipe.profile_id,
+            "--concurrency",
+            str(config.single_turn_concurrency),
+            "--n-per-family",
+            str(config.fpqa_n_per_family),
             *sampling_cli,
         ]
 
@@ -809,6 +836,10 @@ def build_benchmark_step_argv(
             recipe.profile_id,
             "--max-model-len",
             str(recipe.max_model_len),
+            "--max-turns",
+            str(config.nomic_max_turns),
+            "--trial-timeout",
+            str(config.nomic_trial_timeout),
             *sampling_cli,
             "--workers",
             str(config.nomic_workers),
@@ -833,6 +864,10 @@ def build_benchmark_step_argv(
             recipe.profile_id,
             "--max-model-len",
             str(recipe.max_model_len),
+            "--max-turns",
+            str(config.nomic_max_turns),
+            "--trial-timeout",
+            str(config.nomic_trial_timeout),
             *sampling_cli,
             "--workers",
             str(config.nomic_workers),
@@ -855,6 +890,20 @@ def build_benchmark_step_argv(
             config.base_url,
             "--out-dir",
             str(step_dir),
+            "--phase-seconds",
+            str(config.perf_phase_seconds),
+            "--ramp-seconds",
+            str(config.perf_ramp_seconds),
+            "--layer-a-warmup",
+            "1",
+            "--layer-a-requests",
+            str(config.perf_layer_a_requests),
+            "--layer-b-concurrencies",
+            config.perf_layer_b_concurrencies,
+            "--layer-c-concurrencies",
+            config.perf_layer_c_concurrencies,
+            "--layer-c-waves",
+            str(config.perf_layer_c_waves),
         ]
         replay_file = profile_dir / "nomic_aec" / "replay_trajectories.jsonl"
         if replay_file.is_file():
@@ -1442,7 +1491,17 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--min-free-gib", type=float, default=DEFAULT_MIN_FREE_GIB)
     p.add_argument("--startup-timeout-sec", type=float, default=DEFAULT_STARTUP_TIMEOUT_SEC)
-    p.add_argument("--nomic-workers", type=int, default=6)
+    p.add_argument("--single-turn-concurrency", type=int, default=24)
+    p.add_argument("--archsi-manifest", type=Path, default=None)
+    p.add_argument("--archsi-per-subtask", type=int, default=6)
+    p.add_argument("--archsi-probe-per-subtask", type=int, default=3)
+    p.add_argument("--fpqa-n-per-family", type=int, default=10)
+    p.add_argument("--nomic-workers", type=int, default=8)
+    p.add_argument("--nomic-max-turns", type=int, default=15)
+    p.add_argument("--nomic-trial-timeout", type=float, default=240.0)
+    p.add_argument("--perf-phase-seconds", type=float, default=25.0)
+    p.add_argument("--perf-ramp-seconds", type=float, default=8.0)
+    p.add_argument("--perf-layer-a-requests", type=int, default=3)
     p.add_argument("--pilot-mode", action="store_true", help="Write pilot_budget_report.json estimating Wave 1/2 budgets")
     p.add_argument("--sync-blob", action="store_true", help="Run infra/aks/blob_sync.sh after each completed model")
     p.add_argument("--vllm-bin", type=str, default="vllm")
@@ -1466,7 +1525,17 @@ def main(argv: list[str] | None = None) -> int:
         port=args.port,
         min_free_gib=args.min_free_gib,
         startup_timeout_sec=args.startup_timeout_sec,
+        single_turn_concurrency=args.single_turn_concurrency,
+        archsi_manifest_path=args.archsi_manifest,
+        archsi_per_subtask=args.archsi_per_subtask,
+        archsi_probe_per_subtask=args.archsi_probe_per_subtask,
+        fpqa_n_per_family=args.fpqa_n_per_family,
         nomic_workers=args.nomic_workers,
+        nomic_max_turns=args.nomic_max_turns,
+        nomic_trial_timeout=args.nomic_trial_timeout,
+        perf_phase_seconds=args.perf_phase_seconds,
+        perf_ramp_seconds=args.perf_ramp_seconds,
+        perf_layer_a_requests=args.perf_layer_a_requests,
         pilot_mode=args.pilot_mode,
         sync_blob=args.sync_blob,
         vllm_bin=args.vllm_bin,

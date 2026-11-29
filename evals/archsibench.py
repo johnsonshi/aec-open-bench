@@ -933,6 +933,8 @@ async def run_archsibench(
     out_dir: Path | str,
     manifest_path: Path | str | None = None,
     full: bool = False,
+    per_subtask: int = DEFAULT_PER_SUBTASK,
+    probe_per_subtask: int = 10,
     seeds: Sequence[int] = DEFAULT_SEEDS,
     temperature: float | None = None,
     top_p: float | None = None,
@@ -973,8 +975,9 @@ async def run_archsibench(
     items, manifest = await materialize_archsibench(
         data_dir=data_dir,
         manifest_path=manifest_path,
+        per_subtask=per_subtask,
         full=full,
-        concurrency=max(8, concurrency),
+        concurrency=max(4, min(concurrency, 8)),
     )
 
     writer = RunArtifactWriter(out_dir)
@@ -1112,7 +1115,9 @@ async def run_archsibench(
             seed0 = int(seeds[0])
             core_r0 = [r for r in core_records if int(r["repeat_idx"]) == 0]
 
-            perm_probes = generate_option_permutation_probes(items, per_subtask=10, seed=MANIFEST_SEED)
+            perm_probes = generate_option_permutation_probes(
+                items, per_subtask=probe_per_subtask, seed=MANIFEST_SEED
+            )
             perm_records = await asyncio.gather(
                 *[_eval_one(client, p, "probe_option_perm", 0, seed0) for p in perm_probes]
             )
@@ -1122,7 +1127,9 @@ async def run_archsibench(
                 core_r0, perm_records
             )
 
-            rot_probes = generate_rotation_probes(items, max_per_subtask=10, seed=MANIFEST_SEED)
+            rot_probes = generate_rotation_probes(
+                items, max_per_subtask=probe_per_subtask, seed=MANIFEST_SEED
+            )
             if rot_probes:
                 rot_records = await asyncio.gather(
                     *[_eval_one(client, p, "probe_rot90", 0, seed0) for p in rot_probes]
@@ -1158,6 +1165,8 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--base-url", type=str, default="http://127.0.0.1:8000/v1")
     ap.add_argument("--model", type=str, default="")
     ap.add_argument("--full", action="store_true", help="Run all 3,000 items instead of Stratified-510.")
+    ap.add_argument("--per-subtask", type=int, default=DEFAULT_PER_SUBTASK)
+    ap.add_argument("--probe-per-subtask", type=int, default=10)
     ap.add_argument("--seeds", type=int, nargs="+", default=list(DEFAULT_SEEDS))
     ap.add_argument("--max-long-side", type=int, default=DEFAULT_MAX_LONG_SIDE)
     ap.add_argument("--concurrency", type=int, default=8)
@@ -1174,8 +1183,9 @@ def main(argv: Sequence[str] | None = None) -> None:
             materialize_archsibench(
                 data_dir=args.data_dir,
                 manifest_path=args.manifest,
+                per_subtask=args.per_subtask,
                 full=args.full,
-                concurrency=max(8, args.concurrency),
+                concurrency=max(4, min(args.concurrency, 8)),
             )
         )
         print(
@@ -1205,6 +1215,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 out_dir=args.out_dir,
                 manifest_path=args.manifest,
                 full=args.full,
+                per_subtask=args.per_subtask,
+                probe_per_subtask=args.probe_per_subtask,
                 seeds=args.seeds,
                 sampling_config=resolved_sampling,
                 max_long_side=args.max_long_side,
