@@ -1728,10 +1728,17 @@ class NomicStirrupAgent:
                         http_client, messages, seed=seed, remaining_timeout=remaining
                     )
                 except httpx.TimeoutException as exc:
-                    stop_reason = "request_timeout"
-                    error_detail = f"{type(exc).__name__}: {exc}"
-                    is_transport_error = True
-                    transport_error_count += 1
+                    # Distinguish legitimate per-trial wall-clock budget expiry on a healthy
+                    # server (turn_idx > 0 and trial deadline reached) from a real transport crash.
+                    if turn_idx > 0 and not isinstance(exc, httpx.ConnectTimeout) and (deadline - time.perf_counter()) <= 2.5:
+                        stop_reason = "wall_clock_timeout"
+                        error_detail = None
+                        is_transport_error = False
+                    else:
+                        stop_reason = "request_timeout"
+                        error_detail = f"{type(exc).__name__}: {exc}"
+                        is_transport_error = True
+                        transport_error_count += 1
                     break
                 except httpx.TransportError as exc:
                     stop_reason = "api_error"
