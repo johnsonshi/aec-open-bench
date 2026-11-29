@@ -1,0 +1,10 @@
+queue_id: wave1_node1
+description: "Wave 1 Node 1 queue: dense 27B-31B BF16/FP8 parity + InternVL3.5 MoE"
+node_slot: node1
+profiles:
+  - qwen3.8-27b-thinking
+  - qwen3.8-27b-non-thinking
+  - qwen3.8-27b-fp8
+  - gemma-4-31b-it
+  - muse-glimmer-30b
+  - internvl3.5-30b-a3b-hf

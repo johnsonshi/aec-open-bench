@@ -1,0 +1,35 @@
+profile_id: glm-4.6v-awq-4bit
+model_name: GLM-4.6V-AWQ-4bit
+lab: Zhipu AI
+arch_kind: quant_moe
+total_params_b: 107.7
+effective_active_params_b: 12.0
+hf_repository: cyankiwi/GLM-4.6V-AWQ-4bit
+hf_revision: "bae3b086"
+license: MIT
+precision: W4A16-AWQ
+loaded_vram_gib: 60.65
+max_model_len: 32768
+reduced_context: true
+apc_safe_sm80: true
+wave: 2
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "glm45"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "glm45"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.94"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Wave 2 107.7B/12B W4A16 Marlin MoE; capped at 32768 context (reduced_context=true) to preserve BF16 KV headroom on 80 GiB A100."

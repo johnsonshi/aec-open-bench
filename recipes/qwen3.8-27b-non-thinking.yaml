@@ -1,0 +1,36 @@
+profile_id: qwen3.8-27b-non-thinking
+model_name: Qwen3.8-27B (Non-Thinking)
+lab: Alibaba Qwen
+arch_kind: dense
+total_params_b: 27.8
+effective_active_params_b: 27.8
+hf_repository: Qwen/Qwen3.8-27B
+hf_revision: "37561816"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 51.75
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+pilot: true
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "qwen3"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "qwen3_coder"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  enable_thinking: false
+notes: "Pilot #2 (Node 1): Dense hybrid 27.8B BF16 with enable_thinking=false via chat_template_kwargs on identical server."

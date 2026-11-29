@@ -1,0 +1,37 @@
+profile_id: ernie-4.5-vl-28b-a3b-thinking
+model_name: ERNIE-4.5-VL-28B-A3B-Thinking
+lab: Baidu
+arch_kind: sparse_moe
+total_params_b: 29.7
+effective_active_params_b: 3.0
+hf_repository: baidu/ERNIE-4.5-VL-28B-A3B-Thinking
+hf_revision: "e7487b6f"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 55.27
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--trust-remote-code"
+  - "--enforce-eager"
+  - "--reasoning-parser"
+  - "ernie45"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "ernie45"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Heterogeneous Text+Vision MoE; requires --trust-remote-code and --enforce-eager on SM 8.0."

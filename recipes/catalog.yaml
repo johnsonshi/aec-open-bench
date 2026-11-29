@@ -1,0 +1,178 @@
+schema_version: "1.0"
+hardware_envelope: "single-a100-80gb-sm80"
+engine: "vllm"
+status_default: "candidate_pending_live_qualification"
+
+models:
+  # --- Wave 1: 10 Priority Models / 12 Profiles across 8 Major Labs ---
+  - profile_id: inkling-2-mini
+    model_name: Inkling-2-Mini
+    lab: Thinking Machines
+    hf_repository: thinkingmachines/Inkling-2-Mini
+    hf_revision: c9d02830
+    wave: 1
+    pilot: true
+    recipe: inkling-2-mini.yaml
+
+  - profile_id: qwen3.8-27b-thinking
+    model_name: Qwen3.8-27B (Thinking)
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.8-27B
+    hf_revision: "37561816"
+    wave: 1
+    pilot: true
+    recipe: qwen3.8-27b-thinking.yaml
+
+  - profile_id: qwen3.8-27b-non-thinking
+    model_name: Qwen3.8-27B (Non-Thinking)
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.8-27B
+    hf_revision: "37561816"
+    wave: 1
+    pilot: true
+    recipe: qwen3.8-27b-non-thinking.yaml
+
+  - profile_id: qwen3.8-27b-fp8
+    model_name: Qwen3.8-27B-FP8
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.8-27B-FP8
+    hf_revision: c3a462cc
+    wave: 1
+    recipe: qwen3.8-27b-fp8.yaml
+
+  - profile_id: qwen3.6-35b-a3b-fp8-thinking
+    model_name: Qwen3.6-35B-A3B-FP8 (Thinking)
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.6-35B-A3B-FP8
+    hf_revision: c653bba4
+    wave: 1
+    recipe: qwen3.6-35b-a3b-fp8-thinking.yaml
+
+  - profile_id: qwen3.6-35b-a3b-fp8-non-thinking
+    model_name: Qwen3.6-35B-A3B-FP8 (Non-Thinking)
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.6-35B-A3B-FP8
+    hf_revision: c653bba4
+    wave: 1
+    recipe: qwen3.6-35b-a3b-fp8-non-thinking.yaml
+
+  - profile_id: gemma-4-31b-it
+    model_name: Gemma-4-31B-IT
+    lab: Google
+    hf_repository: google/gemma-4-31B-it
+    hf_revision: 842da379
+    wave: 1
+    recipe: gemma-4-31b-it.yaml
+
+  - profile_id: gemma-4-26b-a4b-it
+    model_name: Gemma-4-26B-A4B-IT
+    lab: Google
+    hf_repository: google/gemma-4-26B-A4B-it
+    hf_revision: 4d7ae498
+    wave: 1
+    recipe: gemma-4-26b-a4b-it.yaml
+
+  - profile_id: muse-glimmer-30b
+    model_name: Muse-Glimmer-30B
+    lab: Meta
+    hf_repository: meta-models/Muse-Glimmer-30B
+    hf_revision: 1297fd7d
+    wave: 1
+    recipe: muse-glimmer-30b.yaml
+
+  - profile_id: minicpm-v-4.7-35b-a3b-fp8
+    model_name: MiniCPM-V-4.7-35B-A3B-FP8
+    lab: OpenBMB
+    hf_repository: openbmb/MiniCPM-V-4.7-35B-A3B-FP8
+    hf_revision: 4b7b0537
+    wave: 1
+    recipe: minicpm-v-4.7-35b-a3b-fp8.yaml
+
+  - profile_id: ernie-4.5-vl-28b-a3b-thinking
+    model_name: ERNIE-4.5-VL-28B-A3B-Thinking
+    lab: Baidu
+    hf_repository: baidu/ERNIE-4.5-VL-28B-A3B-Thinking
+    hf_revision: e7487b6f
+    wave: 1
+    recipe: ernie-4.5-vl-28b-a3b-thinking.yaml
+
+  - profile_id: internvl3.5-30b-a3b-hf
+    model_name: InternVL3.5-30B-A3B-HF
+    lab: Shanghai AI Lab
+    hf_repository: OpenGVLab/InternVL3_5-30B-A3B-HF
+    hf_revision: 647fbc96
+    wave: 1
+    recipe: internvl3.5-30b-a3b-hf.yaml
+
+  # --- Wave 2: 9 Compact Lab Anchors & 100B+ 4-Bit MoEs ---
+  - profile_id: glm-4.6v-flash
+    model_name: GLM-4.6V-Flash
+    lab: Zhipu AI
+    hf_repository: zai-org/GLM-4.6V-Flash
+    hf_revision: 411bb4d7
+    wave: 2
+    recipe: glm-4.6v-flash.yaml
+
+  - profile_id: kimi-vl-a3b-thinking-2506
+    model_name: Kimi-VL-A3B-Thinking-2506
+    lab: Moonshot AI
+    hf_repository: moonshotai/Kimi-VL-A3B-Thinking-2506
+    hf_revision: aa173098
+    wave: 2
+    recipe: kimi-vl-a3b-thinking-2506.yaml
+
+  - profile_id: glm-4.6v-awq-4bit
+    model_name: GLM-4.6V-AWQ-4bit
+    lab: Zhipu AI
+    hf_repository: cyankiwi/GLM-4.6V-AWQ-4bit
+    hf_revision: bae3b086
+    wave: 2
+    recipe: glm-4.6v-awq-4bit.yaml
+
+  - profile_id: llama-4-scout-w4a16
+    model_name: Llama-4-Scout-W4A16
+    lab: Meta
+    hf_repository: RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16
+    hf_revision: e8b8a7ca
+    wave: 2
+    recipe: llama-4-scout-w4a16.yaml
+
+  - profile_id: step3-vl-10b
+    model_name: Step3-VL-10B
+    lab: StepFun
+    hf_repository: stepfun-ai/Step3-VL-10B
+    hf_revision: 5026053b
+    wave: 2
+    recipe: step3-vl-10b.yaml
+
+  - profile_id: mimo-v2.6-distill-qwen-9b
+    model_name: MiMo-V2.6-Distill-Qwen-9B
+    lab: Xiaomi MiMo
+    hf_repository: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B
+    hf_revision: 4ebd5043
+    wave: 2
+    recipe: mimo-v2.6-distill-qwen-9b.yaml
+
+  - profile_id: qwen3.5-9b
+    model_name: Qwen3.5-9B
+    lab: Alibaba Qwen
+    hf_repository: Qwen/Qwen3.5-9B
+    hf_revision: c2022362
+    wave: 2
+    recipe: qwen3.5-9b.yaml
+
+  - profile_id: ministral-3-14b-reasoning-2512
+    model_name: Ministral-3-14B-Reasoning-2512
+    lab: Mistral AI
+    hf_repository: mistralai/Ministral-3-14B-Reasoning-2512
+    hf_revision: 5d85865c
+    wave: 2
+    recipe: ministral-3-14b-reasoning-2512.yaml
+
+  - profile_id: deepseek-vl2
+    model_name: DeepSeek-VL2
+    lab: DeepSeek
+    hf_repository: deepseek-ai/deepseek-vl2
+    hf_revision: f363772d
+    wave: 2
+    recipe: deepseek-vl2.yaml

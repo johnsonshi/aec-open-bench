@@ -1,0 +1,35 @@
+profile_id: ministral-3-14b-reasoning-2512
+model_name: Ministral-3-14B-Reasoning-2512
+lab: Mistral AI
+arch_kind: dense
+total_params_b: 14.0
+effective_active_params_b: 14.0
+hf_repository: mistralai/Ministral-3-14B-Reasoning-2512
+hf_revision: "5d85865c"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 25.97
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 2
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "mistral"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "mistral"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Wave 2 14B European reasoning anchor from Mistral AI; uses [THINK]...[/THINK] reasoning blocks."

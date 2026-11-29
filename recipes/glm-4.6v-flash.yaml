@@ -1,0 +1,35 @@
+profile_id: glm-4.6v-flash
+model_name: GLM-4.6V-Flash
+lab: Zhipu AI
+arch_kind: dense
+total_params_b: 10.3
+effective_active_params_b: 10.3
+hf_repository: zai-org/GLM-4.6V-Flash
+hf_revision: "411bb4d7"
+license: MIT
+precision: BF16
+loaded_vram_gib: 19.17
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 2
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "glm45"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "glm45"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Wave 2 compact 10.3B BF16 dense anchor from Zhipu AI."

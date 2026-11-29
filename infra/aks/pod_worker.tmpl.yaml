@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __POD_NAME__
+  namespace: __NAMESPACE__
+  labels:
+    app.kubernetes.io/part-of: aec-open-bench
+    app.kubernetes.io/component: gpu-worker
+    aec-open-bench/worker-slot: "__WORKER_SLOT__"
+spec:
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 30
+  nodeSelector:
+    kubernetes.io/hostname: __NODE__
+  imagePullSecrets:
+    - name: __PULL_SECRET__
+  containers:
+    - name: vllm-worker
+      image: __IMAGE__
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: HF_HOME
+          value: /mnt/nvme/hf
+        - name: HUGGINGFACE_HUB_CACHE
+          value: /mnt/nvme/hf/hub
+        - name: TRANSFORMERS_CACHE
+          value: /mnt/nvme/hf/transformers
+        - name: VLLM_CACHE_ROOT
+          value: /mnt/nvme/vllm-cache
+        - name: TMPDIR
+          value: /mnt/nvme/tmp
+        - name: AEC_VENV
+          value: /mnt/nvme/aec-venv
+        - name: BENCH_WORKER_SLOT
+          value: "__WORKER_SLOT__"
+        - name: BENCH_IMAGE_DIGEST
+          value: "__IMAGE_DIGEST__"
+      securityContext:
+        capabilities:
+          add:
+            - SYS_ADMIN
+      resources:
+        requests:
+          cpu: "16"
+          memory: "140Gi"
+          nvidia.com/gpu: "1"
+        limits:
+          cpu: "22"
+          memory: "200Gi"
+          nvidia.com/gpu: "1"
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+          mkdir -p /mnt/nvme/hf/hub /mnt/nvme/vllm-cache /mnt/nvme/tmp /mnt/nvme/results /mnt/nvme/datasets
+          rm -f /mnt/nvme/worker-ready
+          printf '%s\n' "${BENCH_IMAGE_DIGEST}" > /mnt/nvme/results/cluster_image_digest.txt
+
+          if ! command -v pdftoppm >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends poppler-utils jq
+            rm -rf /var/lib/apt/lists/*
+          fi
+
+          if [ ! -x /mnt/nvme/aec-venv/bin/python3 ]; then
+            python3 -m venv --system-site-packages /mnt/nvme/aec-venv
+          fi
+
+          if ! /mnt/nvme/aec-venv/bin/python3 -c "import fitz, shapely" >/dev/null 2>&1; then
+            /mnt/nvme/aec-venv/bin/pip install --quiet --no-cache-dir pymupdf shapely
+          fi
+
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > /mnt/nvme/worker-ready
+          exec sleep infinity
+      readinessProbe:
+        exec:
+          command:
+            - test
+            - -f
+            - /mnt/nvme/worker-ready
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 60
+      volumeMounts:
+        - name: nvme
+          mountPath: /mnt/nvme
+        - name: dshm
+          mountPath: /dev/shm
+  volumes:
+    - name: nvme
+      hostPath:
+        path: /mnt/nvme
+        type: DirectoryOrCreate
+    - name: dshm
+      emptyDir:
+        medium: Memory
+        sizeLimit: 32Gi

@@ -1,0 +1,8 @@
+queue_id: wave2_node1
+description: "Wave 2 Node 1 queue: Llama-4-Scout-W4A16 + compact 9B-14B anchors"
+node_slot: node1
+profiles:
+  - llama-4-scout-w4a16
+  - mimo-v2.6-distill-qwen-9b
+  - qwen3.5-9b
+  - ministral-3-14b-reasoning-2512

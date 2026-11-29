@@ -1,0 +1,37 @@
+profile_id: gemma-4-31b-it
+model_name: Gemma-4-31B-IT
+lab: Google
+arch_kind: dense
+total_params_b: 31.3
+effective_active_params_b: 31.3
+hf_repository: google/gemma-4-31B-it
+hf_revision: "842da379"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 58.25
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "gemma4"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "gemma4"
+  - "--mm-processor-kwargs"
+  - '{"max_soft_tokens":1120}'
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.94"
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 64
+  enable_thinking: true
+notes: "High-res visual token budget max_soft_tokens=1120 for fine architectural blueprint legibility; uses bundled HF chat_template.jinja (no unverified examples/*.jinja path)."

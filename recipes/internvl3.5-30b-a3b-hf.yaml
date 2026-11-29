@@ -1,0 +1,32 @@
+profile_id: internvl3.5-30b-a3b-hf
+model_name: InternVL3.5-30B-A3B-HF
+lab: Shanghai AI Lab
+arch_kind: sparse_moe
+total_params_b: 30.8
+effective_active_params_b: 3.6
+hf_repository: OpenGVLab/InternVL3_5-30B-A3B-HF
+hf_revision: "647fbc96"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 57.46
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "qwen3"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Native -HF variant (auto_map=False, zero trust_remote_code) with InternViT + qwen3 reasoning parser."

@@ -1,0 +1,38 @@
+profile_id: qwen3.6-35b-a3b-fp8-non-thinking
+model_name: Qwen3.6-35B-A3B-FP8 (Non-Thinking)
+lab: Alibaba Qwen
+arch_kind: quant_moe
+total_params_b: 35.9
+effective_active_params_b: 3.0
+hf_repository: Qwen/Qwen3.6-35B-A3B-FP8
+hf_revision: "c653bba4"
+license: Apache-2.0
+precision: FP8
+loaded_vram_gib: 34.89
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+env:
+  VLLM_USE_DEEP_GEMM: "0"
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--moe-backend"
+  - "marlin"
+  - "--reasoning-parser"
+  - "qwen3"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "qwen3_coder"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  enable_thinking: false
+notes: "SM 8.0 FP8 MoE in non-thinking mode via chat_template_kwargs; requires --moe-backend marlin and VLLM_USE_DEEP_GEMM=0."

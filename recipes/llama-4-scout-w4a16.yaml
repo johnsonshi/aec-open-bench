@@ -1,0 +1,33 @@
+profile_id: llama-4-scout-w4a16
+model_name: Llama-4-Scout-W4A16
+lab: Meta
+arch_kind: quant_moe
+total_params_b: 109.4
+effective_active_params_b: 17.0
+hf_repository: RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16
+hf_revision: "e8b8a7ca"
+license: Llama-4-Community
+precision: W4A16
+loaded_vram_gib: 60.42
+max_model_len: 32768
+reduced_context: true
+apc_safe_sm80: true
+wave: 2
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "llama4_pythonic"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.94"
+sampling:
+  temperature: 0.6
+  top_p: 0.9
+  top_k: 40
+  enable_thinking: false
+notes: "Wave 2 109.4B/17B W4A16 Marlin MoE; capped at 32768 context (reduced_context=true) for 80 GiB A100 BF16 KV headroom."

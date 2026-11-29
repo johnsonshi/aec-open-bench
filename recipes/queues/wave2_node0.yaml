@@ -1,0 +1,9 @@
+queue_id: wave2_node0
+description: "Wave 2 Node 0 queue: compact lab anchors + GLM-4.6V-AWQ-4bit + DeepSeek-VL2"
+node_slot: node0
+profiles:
+  - glm-4.6v-flash
+  - kimi-vl-a3b-thinking-2506
+  - glm-4.6v-awq-4bit
+  - step3-vl-10b
+  - deepseek-vl2

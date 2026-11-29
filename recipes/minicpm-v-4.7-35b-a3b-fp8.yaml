@@ -1,0 +1,38 @@
+profile_id: minicpm-v-4.7-35b-a3b-fp8
+model_name: MiniCPM-V-4.7-35B-A3B-FP8
+lab: OpenBMB
+arch_kind: quant_moe
+total_params_b: 35.2
+effective_active_params_b: 3.0
+hf_repository: openbmb/MiniCPM-V-4.7-35B-A3B-FP8
+hf_revision: "4b7b0537"
+license: Apache-2.0
+precision: FP8
+loaded_vram_gib: 35.40
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 1
+env:
+  VLLM_USE_DEEP_GEMM: "0"
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--moe-backend"
+  - "marlin"
+  - "--reasoning-parser"
+  - "qwen3"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "qwen3_coder"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Native MiniCPMV4_7 (zero trust_remote_code); SM 8.0 FP8 MoE requires --moe-backend marlin and VLLM_USE_DEEP_GEMM=0; Qwen3.5-compatible chat_template.jinja uses qwen3 reasoning and qwen3_coder XML tool parsers."

@@ -1,0 +1,35 @@
+profile_id: step3-vl-10b
+model_name: Step3-VL-10B
+lab: StepFun
+arch_kind: dense
+total_params_b: 10.2
+effective_active_params_b: 10.2
+hf_repository: stepfun-ai/Step3-VL-10B
+hf_revision: "5026053b"
+license: Apache-2.0
+precision: BF16
+loaded_vram_gib: 18.95
+max_model_len: 65536
+reduced_context: false
+apc_safe_sm80: true
+wave: 2
+env: {}
+vllm_args:
+  - "--no-enable-prefix-caching"
+  - "--reasoning-parser"
+  - "deepseek_r1"
+  - "--enable-auto-tool-choice"
+  - "--tool-call-parser"
+  - "hermes"
+  - "--limit-mm-per-prompt"
+  - '{"image":16,"video":0,"audio":0}'
+  - "--kv-cache-dtype"
+  - "auto"
+  - "--gpu-memory-utilization"
+  - "0.92"
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 40
+  enable_thinking: true
+notes: "Wave 2 compact 10.2B + 1.8B PE-Encoder dense VLM from StepFun; uses deepseek_r1 reasoning and hermes JSON tool-call parsers."

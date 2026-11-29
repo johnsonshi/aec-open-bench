@@ -1,0 +1,8 @@
+queue_id: pilot
+description: "Phase 4 two-node pilot: fast looped MoE on Node 0 + dense 27B BF16 on Node 1"
+nodes:
+  node0:
+    - inkling-2-mini
+  node1:
+    - qwen3.8-27b-thinking
+    - qwen3.8-27b-non-thinking

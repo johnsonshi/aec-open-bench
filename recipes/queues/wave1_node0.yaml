@@ -1,0 +1,10 @@
+queue_id: wave1_node0
+description: "Wave 1 Node 0 queue: looped/FP8/sparse MoEs (balanced runtime with Node 1)"
+node_slot: node0
+profiles:
+  - inkling-2-mini
+  - qwen3.6-35b-a3b-fp8-thinking
+  - qwen3.6-35b-a3b-fp8-non-thinking
+  - gemma-4-26b-a4b-it
+  - minicpm-v-4.7-35b-a3b-fp8
+  - ernie-4.5-vl-28b-a3b-thinking

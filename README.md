@@ -4,7 +4,7 @@ An independent, Artificial Analysis–style benchmark suite evaluating **open-we
 
 The suite measures five dimensions simultaneously on identical pinned model builds:
 
-1. **Domain Intelligence** across three deterministic public AEC benchmarks (`ArchSIBench`, `AECV-Bench UC1`, and `Nomic AEC-Bench` inside a constant `Stirrup` agent harness).
+1. **Domain Intelligence** across three deterministic public AEC benchmarks (`ArchSIBench`, `AECV-Bench UC1`, and `Nomic AEC-Bench` inside our pinned `Stirrup`-protocol constant agent harness `NomicStirrupAgent` in `evals/nomic_aec.py`, mirroring `ArtificialAnalysis/Stirrup`'s 3-tool [`code_exec`, `view_image`, `finish`] & 70%-compaction contract with hardened sandbox isolation rather than importing the upstream PyPI `stirrup` wheel).
 2. **Anti-Benchmaxing & Generalization Integrity** via rotation/flip/permutation invariance probes, clean-vs-broken false-positive checks, and a freshly synthesized zero-contamination floorplan held-out suite.
 3. **Multi-Run Reliability** (`pass@1`, `pass@3`, `pass^3`, and 95% Student-t confidence intervals).
 4. **Real-World Inference Performance** (`TTFT`, `TTFA`, `Output TPS`, `AA-SLT` concurrency scaling, `aa-agentperf`-style AEC trajectory replay, and live GPU power draw).
