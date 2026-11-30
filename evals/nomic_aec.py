@@ -1155,7 +1155,7 @@ class TrialSandbox:
         ws_str = str(self.workspace_dir.resolve())
         return _VIRTUAL_WORKSPACE_RE.sub(lambda _m: ws_str, command)
 
-    async def code_exec(self, command: str) -> dict[str, Any]:
+    async def code_exec(self, command: str, *, timeout_sec: float | None = None) -> dict[str, Any]:
         """Run a bash command inside the sandboxed workspace with rlimits & stripped env."""
         if not self._started:
             raise RuntimeError("TrialSandbox must be set up before calling code_exec")
@@ -1205,9 +1205,10 @@ class TrialSandbox:
         stdout_b = b""
         stderr_b = b""
         exit_code = 1
+        eff_timeout = self.cmd_timeout_sec if timeout_sec is None else max(0.5, float(timeout_sec))
         try:
             stdout_b, stderr_b = await asyncio.wait_for(
-                proc.communicate(), timeout=self.cmd_timeout_sec
+                proc.communicate(), timeout=eff_timeout
             )
             exit_code = int(proc.returncode or 0)
         except asyncio.TimeoutError:
@@ -1798,6 +1799,7 @@ class NomicStirrupAgent:
                 turn_taxonomy: Counter[str] = Counter()
                 tool_delay_ms_sum = 0.0
                 finished_now = False
+                timed_out_in_tools = False
 
                 if not raw_tool_calls:
                     # Strictly NO prompt-mode rescue parsing! Log commentary_noop cleanly.
@@ -1809,6 +1811,11 @@ class NomicStirrupAgent:
                     deferred_image_blocks: list[tuple[str, str, dict[str, Any]]] = []
 
                     for action_idx, tc in enumerate(raw_tool_calls):
+                        remaining_tool = deadline - time.perf_counter()
+                        if remaining_tool <= 0:
+                            stop_reason = "wall_clock_timeout"
+                            timed_out_in_tools = True
+                            break
                         tc_id = str(tc.get("id") or f"call_{turn_idx}_{action_idx}")
                         fn = tc.get("function") or {}
                         fn_name = str(fn.get("name") or "")
@@ -1842,7 +1849,10 @@ class NomicStirrupAgent:
                             action_obj: dict[str, Any] = {"name": fn_name, "raw_arguments": str(raw_args)}
                         elif fn_name == "code_exec":
                             cmd = str(parsed_args.get("command", ""))
-                            res = await sandbox.code_exec(cmd)
+                            res = await sandbox.code_exec(
+                                cmd,
+                                timeout_sec=max(1.0, min(self.config.cmd_timeout_sec, remaining_tool)),
+                            )
                             tool_ms = float(res.get("duration_ms", 0.0))
                             rc = int(res.get("exit_code", 0))
                             tool_content = (
@@ -1956,6 +1966,8 @@ class NomicStirrupAgent:
 
                 if finished_now:
                     stop_reason = "finish_tool"
+                    break
+                if timed_out_in_tools:
                     break
 
                 if not raw_tool_calls:
