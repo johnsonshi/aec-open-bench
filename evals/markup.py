@@ -160,6 +160,8 @@ def rewrite_reasoning_markup(text: str) -> str:
     text = text.replace("<ifm|think>", "<think>").replace("</ifm|think>", "</think>")
     text = _inkling2_thought_to_think(text)
     text = text.replace("◁think▷", "<think>").replace("◁/think▷", "</think>")
+    # Z.ai GLM-4.6V wraps final answers in <|begin_of_box|>...<|end_of_box|> special delimiters.
+    text = text.replace("<|begin_of_box|>", "").replace("<|end_of_box|>", "")
     text = _THINKING_TAG_RE.sub(lambda m: "</think>" if m.group(1) else "<think>", text)
     return _peel_section_wrappers(text)
 
