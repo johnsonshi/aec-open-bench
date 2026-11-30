@@ -16,6 +16,7 @@ wave: 2
 env: {}
 vllm_args:
   - "--no-enable-prefix-caching"
+  - "--trust-remote-code"
   - "--reasoning-parser"
   - "deepseek_r1"
   - "--enable-auto-tool-choice"
