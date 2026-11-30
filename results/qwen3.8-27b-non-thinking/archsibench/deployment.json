@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "enable_thinking": false,
+  "max_long_side": 1024,
+  "model": "qwen3.8-27b-non-thinking",
+  "sampling": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "enable_thinking": false,
+    "extra_body": {},
+    "max_tokens": 4096,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+  }
+}

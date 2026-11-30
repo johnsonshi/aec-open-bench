@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-11-30T06:54:52Z",
+  "engine": "vllm",
+  "hardware_envelope": "single-a100-80gb-sm80",
+  "profile_id": "llama-4-scout-w4a16",
+  "model_name": "Llama-4-Scout-W4A16",
+  "lab": "Meta",
+  "arch_kind": "quant_moe",
+  "total_params_b": 109.4,
+  "effective_active_params_b": 17.0,
+  "hf_repository": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+  "hf_revision": "e8b8a7ca",
+  "license": "Llama-4-Community",
+  "precision": "W4A16",
+  "loaded_vram_gib": 60.42,
+  "target_max_model_len": 32768,
+  "observed_max_model_len": 32768,
+  "reduced_context": true,
+  "served_model_id": "llama-4-scout-w4a16",
+  "vllm_args": [
+    "--no-enable-prefix-caching",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "llama4_pythonic",
+    "--limit-mm-per-prompt",
+    "{\"image\":16,\"video\":0,\"audio\":0}",
+    "--kv-cache-dtype",
+    "auto",
+    "--gpu-memory-utilization",
+    "0.94"
+  ],
+  "env": {},
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 40,
+    "enable_thinking": false,
+    "repetition_penalty": null
+  },
+  "wave": 2,
+  "container_image": null,
+  "container_digest": "sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797",
+  "gpu_hardware": {
+    "available": true,
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "memory_total_mib": 81920,
+    "driver_version": "580.159.04",
+    "compute_capability": "8.0"
+  }
+}

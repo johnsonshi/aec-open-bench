@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "glm-4.6v-awq-4bit",
+  "model_name": "GLM-4.6V-AWQ-4bit",
+  "lab": "Zhipu AI",
+  "hf_repository": "cyankiwi/GLM-4.6V-AWQ-4bit",
+  "hf_revision": "bae3b086",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": true,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "skipped_cached",
+    "aecv_bench": "skipped_cached",
+    "floorplanqa_fresh": "skipped_cached",
+    "nomic_aec": "skipped_cached",
+    "nomic_counterfactual": "completed",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 20.01,
+    "vllm_startup_sec": 62.07,
+    "qualification_sec": 5.37,
+    "archsibench_sec": 0.0,
+    "aecv_bench_sec": 0.0,
+    "floorplanqa_fresh_sec": 0.0,
+    "nomic_aec_sec": 0.0,
+    "nomic_counterfactual_sec": 720.99,
+    "perf_sec": 599.54,
+    "total_wall_sec": 1411.14,
+    "total_gpu_sec": 1387.97
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-11-30T04:04:26.383108+00:00"
+}

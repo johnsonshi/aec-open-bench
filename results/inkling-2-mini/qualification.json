@@ -1,0 +1,108 @@
+{
+  "profile_id": "inkling-2-mini",
+  "served_model_id": "inkling-2-mini",
+  "observed_max_model_len": 65536,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": true,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "native_tool_calling",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": true,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "",
+    "answer_preview": "",
+    "reasoning_preview": "We need answer image inspection. Need count rooms and door openings visible.\n\nLet's examine image carefully.\n\nFloorplan: outer rectangle black border. Inside: left section divided by horizontal wall from left border to vertical wall around ",
+    "recommended_reasoning_handling": "server_parser"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.025368696005898528,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "inkling-2-mini",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.9830040400847793e-6,
+      "details": {
+        "target_max_model_len": 65536,
+        "observed_max_model_len": 65536,
+        "reduced_context": false
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 1.231629463,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.122529467,
+        "ttfa_s": null,
+        "completion_tokens": 128,
+        "finish_reason": "length",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": true,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "",
+          "answer_preview": "",
+          "reasoning_preview": "We need answer image inspection. Need count rooms and door openings visible.\n\nLet's examine image carefully.\n\nFloorplan: outer rectangle black border. Inside: left section divided by horizontal wall from left border to vertical wall around ",
+          "recommended_reasoning_handling": "server_parser"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 0.593399037,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 64,
+        "ttft_s": 0.052465203,
+        "prompt_tokens": 37,
+        "completion_tokens": 64,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": true,
+      "latency_s": 1.049854590994073,
+      "details": {
+        "http_status": 200,
+        "tool_call_count": 1,
+        "parsed_arguments": {
+          "length_m": 6,
+          "room_id": "A-101",
+          "width_m": 4.5
+        },
+        "finish_reason": "tool_calls",
+        "mode": "non_streaming"
+      },
+      "error": null
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 0.591462912,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-11-29T13:20:19Z"
+}

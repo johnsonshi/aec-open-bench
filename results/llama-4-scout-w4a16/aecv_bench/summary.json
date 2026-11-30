@@ -1,0 +1,191 @@
+{
+  "blanked_truncated_count": 0,
+  "blanked_truncated_rate": 0.0,
+  "cluster_bootstrap_mean_check": 0.4044444444444444,
+  "element_pass_at_1": 0.40444444444444444,
+  "element_pass_at_k": 0.43666666666666665,
+  "element_pass_pow_k": 0.37666666666666665,
+  "element_repeat_metrics": {
+    "instability_gap": 0.06,
+    "k": 3,
+    "n_items": 300,
+    "pass_at_1": 0.40444444444444444,
+    "pass_at_k": 0.43666666666666665,
+    "pass_count_histogram": {
+      "0": 169,
+      "1": 11,
+      "2": 7,
+      "3": 113
+    },
+    "pass_pow_k": 0.37666666666666665,
+    "repeat_sd": 0.006938886664887101
+  },
+  "mae_by_field": {
+    "Bedroom": 0.3333333333333333,
+    "Door": 3.6055555555555556,
+    "Space": 2.6222222222222222,
+    "Toilet": 0.35,
+    "Window": 2.6777777777777776
+  },
+  "mae_overall": 1.9177777777777778,
+  "mean_accuracy": 0.40444444444444444,
+  "mean_accuracy_blanked": 0.4044444444444444,
+  "mean_accuracy_blanked_ci95": [
+    0.3511111111111111,
+    0.45780555555555524
+  ],
+  "mean_accuracy_ci95": [
+    0.3511111111111111,
+    0.45780555555555524
+  ],
+  "mean_accuracy_se": 0.027370099993553536,
+  "n_attempts": 180,
+  "n_plans": 60,
+  "native_mape_skipping_zero_fp": {
+    "by_field": {
+      "Bedroom": 0.10263653483992466,
+      "Door": 0.41300191449611584,
+      "Space": 0.2418271892926624,
+      "Toilet": 0.18472222222222223,
+      "Window": 0.4129621075960023
+    },
+    "mean_mape": 0.2710299936893855,
+    "note": "Matches upstream visualizer.py: skips entries where ground_truth == 0 and pred != 0",
+    "skipped_zero_fp_by_field": {
+      "Bedroom": 3,
+      "Door": 3,
+      "Space": 0,
+      "Toilet": 0,
+      "Window": 0
+    },
+    "skipped_zero_fp_total": 6
+  },
+  "parse_failure_count": 0,
+  "parse_failure_rate": 0.0,
+  "per_field_accuracy": {
+    "Bedroom": 0.8333333333333334,
+    "Door": 0.1111111111111111,
+    "Space": 0.2111111111111111,
+    "Toilet": 0.7222222222222222,
+    "Window": 0.14444444444444443
+  },
+  "plan_exact_5of5": 0.016666666666666666,
+  "plan_pass_at_k": 0.016666666666666666,
+  "plan_pass_pow_k": 0.016666666666666666,
+  "plan_repeat_metrics": {
+    "instability_gap": 0.0,
+    "k": 3,
+    "n_items": 60,
+    "pass_at_1": 0.016666666666666666,
+    "pass_at_k": 0.016666666666666666,
+    "pass_count_histogram": {
+      "0": 59,
+      "1": 0,
+      "2": 0,
+      "3": 1
+    },
+    "pass_pow_k": 0.016666666666666666,
+    "repeat_sd": 0.0
+  },
+  "robustness": {
+    "acc_orig": 0.4066666666666666,
+    "acc_perturbed": 0.3466666666666667,
+    "accuracy_ratio": 1.173076923076923,
+    "accuracy_ratio_ci95": [
+      1.0353982300884954,
+      1.3483276718055919
+    ],
+    "by_perturbation": {
+      "flip180": {
+        "acc_orig": 0.41,
+        "acc_perturbed": 0.32999999999999996,
+        "element_count_flip_rate": 0.4,
+        "n_plans": 20,
+        "plan_count_flip_rate": 0.85,
+        "robustness_drop": 0.08000000000000002
+      },
+      "rot90": {
+        "acc_orig": 0.41000000000000003,
+        "acc_perturbed": 0.36000000000000004,
+        "element_count_flip_rate": 0.37,
+        "n_plans": 20,
+        "plan_count_flip_rate": 0.95,
+        "robustness_drop": 0.04999999999999999
+      },
+      "style_inv": {
+        "acc_orig": 0.4,
+        "acc_perturbed": 0.35000000000000003,
+        "element_count_flip_rate": 0.33,
+        "n_plans": 20,
+        "plan_count_flip_rate": 0.75,
+        "robustness_drop": 0.04999999999999999
+      }
+    },
+    "element_count_flip_rate": 0.36666666666666664,
+    "framing": "orientation_and_ocr_robustness",
+    "n_plans": 60,
+    "note": "Door/Window/Space/Bedroom/Toilet counts are geometrically invariant under rotation and contrast inversion; drops reflect combined orientation and rotated-label OCR robustness.",
+    "plan_count_flip_rate": 0.85,
+    "robustness_drop": 0.05999999999999994,
+    "robustness_drop_ci95": [
+      0.013333333333333308,
+      0.10999999999999999
+    ]
+  },
+  "zero_target_fpr": {
+    "by_field": {
+      "Bedroom": {
+        "fp_count": 3,
+        "rate": 0.2,
+        "wilson_ci95": [
+          0.07047549346981563,
+          0.45185448715169363
+        ],
+        "zero_target_count": 15
+      },
+      "Door": {
+        "fp_count": 3,
+        "rate": 1.0,
+        "wilson_ci95": [
+          0.43850296824495455,
+          1.0
+        ],
+        "zero_target_count": 3
+      },
+      "Space": {
+        "fp_count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          1.0
+        ],
+        "zero_target_count": 0
+      },
+      "Toilet": {
+        "fp_count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.5614970317550455
+        ],
+        "zero_target_count": 3
+      },
+      "Window": {
+        "fp_count": 0,
+        "rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          1.0
+        ],
+        "zero_target_count": 0
+      }
+    },
+    "fp_count": 6,
+    "rate": 0.2857142857142857,
+    "wilson_ci95": [
+      0.1381386295212213,
+      0.49956380716085597
+    ],
+    "zero_target_count": 21
+  }
+}

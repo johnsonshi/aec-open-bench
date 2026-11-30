@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "qwen3.6-35b-a3b-fp8-non-thinking",
+  "model_name": "Qwen3.6-35B-A3B-FP8 (Non-Thinking)",
+  "lab": "Alibaba Qwen",
+  "hf_repository": "Qwen/Qwen3.6-35B-A3B-FP8",
+  "hf_revision": "c653bba4",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": true,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "completed",
+    "aecv_bench": "completed",
+    "floorplanqa_fresh": "completed",
+    "nomic_aec": "completed",
+    "nomic_counterfactual": "completed",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 10.01,
+    "vllm_startup_sec": 78.06,
+    "qualification_sec": 2.42,
+    "archsibench_sec": 265.79,
+    "aecv_bench_sec": 47.48,
+    "floorplanqa_fresh_sec": 630.17,
+    "nomic_aec_sec": 826.76,
+    "nomic_counterfactual_sec": 169.12,
+    "perf_sec": 342.53,
+    "total_wall_sec": 2375.92,
+    "total_gpu_sec": 2362.33
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-11-29T19:05:51.627982+00:00"
+}

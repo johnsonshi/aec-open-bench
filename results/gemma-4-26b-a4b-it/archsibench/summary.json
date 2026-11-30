@@ -1,0 +1,228 @@
+{
+  "blanked_truncated_count": 19,
+  "blanked_truncated_rate": 0.06209150326797386,
+  "macro_acc": 0.6470588235294117,
+  "macro_acc_blanked": 0.6470588235294117,
+  "macro_blanked_ci95": [
+    0.5751633986928104,
+    0.7189542483660132
+  ],
+  "macro_blanked_se": 0.036567328380609075,
+  "macro_ci95": [
+    0.5751633986928104,
+    0.7189542483660132
+  ],
+  "macro_se": 0.036567328380609075,
+  "manifest": {
+    "hf_revision": "96c8aeef3f17cb73be511b29310767f8a13ff8a4",
+    "manifest_sha256": "20773f59b4c663c42b6f436bbea3762a6563aa037e4ddca7449d01eb2d601136",
+    "mode": "stratified_102"
+  },
+  "n_attempts": 306,
+  "n_items": 102,
+  "per_subtask": {
+    "Absolute_Distance": {
+      "accuracy": 0.5,
+      "accuracy_blanked": 0.5,
+      "n_items": 6,
+      "population_size": 200
+    },
+    "Composition_Completion": {
+      "accuracy": 0.611111111111111,
+      "accuracy_blanked": 0.611111111111111,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Different_Angle": {
+      "accuracy": 0.9444444444444443,
+      "accuracy_blanked": 0.9444444444444443,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Different_Dimensional": {
+      "accuracy": 0.7777777777777777,
+      "accuracy_blanked": 0.7777777777777777,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Drawing_to_Real_Scene": {
+      "accuracy": 0.611111111111111,
+      "accuracy_blanked": 0.611111111111111,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Functional_Speculation": {
+      "accuracy": 0.8333333333333334,
+      "accuracy_blanked": 0.8333333333333334,
+      "n_items": 6,
+      "population_size": 50
+    },
+    "Grouping_by_Use": {
+      "accuracy": 0.611111111111111,
+      "accuracy_blanked": 0.611111111111111,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Optimizing_Spatial_Use": {
+      "accuracy": 0.5,
+      "accuracy_blanked": 0.5,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Relative_Distance": {
+      "accuracy": 0.888888888888889,
+      "accuracy_blanked": 0.888888888888889,
+      "n_items": 6,
+      "population_size": 400
+    },
+    "Relative_Position": {
+      "accuracy": 0.2222222222222222,
+      "accuracy_blanked": 0.2222222222222222,
+      "n_items": 6,
+      "population_size": 300
+    },
+    "Relative_Size": {
+      "accuracy": 0.5555555555555556,
+      "accuracy_blanked": 0.5555555555555556,
+      "n_items": 6,
+      "population_size": 450
+    },
+    "Room_to_Room": {
+      "accuracy": 0.5555555555555555,
+      "accuracy_blanked": 0.5555555555555555,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Route_Planning": {
+      "accuracy": 0.7222222222222222,
+      "accuracy_blanked": 0.7222222222222222,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Same_Dimensional": {
+      "accuracy": 0.611111111111111,
+      "accuracy_blanked": 0.611111111111111,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Spatial_Scale": {
+      "accuracy": 0.7222222222222222,
+      "accuracy_blanked": 0.7222222222222222,
+      "n_items": 6,
+      "population_size": 200
+    },
+    "Spatial_Semantics_to_Real_Scene": {
+      "accuracy": 1.0,
+      "accuracy_blanked": 1.0,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Topological_Depth": {
+      "accuracy": 0.3333333333333333,
+      "accuracy_blanked": 0.3333333333333333,
+      "n_items": 6,
+      "population_size": 100
+    }
+  },
+  "pop_weighted_acc": 0.6361111111111111,
+  "pop_weighted_acc_blanked": 0.6361111111111111,
+  "pop_weighted_blanked_ci95": [
+    0.5518518518518517,
+    0.7203703703703703
+  ],
+  "pop_weighted_blanked_se": 0.04286848477117629,
+  "pop_weighted_ci95": [
+    0.5518518518518517,
+    0.7203703703703703
+  ],
+  "pop_weighted_se": 0.04286848477117629,
+  "position_prior_chi2": {
+    "chi2": 6.820003353454062,
+    "df": 3,
+    "expected": {
+      "A": 97.45098039215686,
+      "B": 77.9607843137255,
+      "C": 58.470588235294116,
+      "D": 50.117647058823536
+    },
+    "observed": {
+      "A": 110,
+      "B": 69,
+      "C": 67,
+      "D": 38
+    },
+    "p_value": 0.07786162406749303,
+    "total_pred": 284
+  },
+  "probes": {
+    "option_permutation": {
+      "acc_orig": 0.6862745098039216,
+      "acc_perm": 0.6274509803921569,
+      "accuracy_drop": 0.05882352941176461,
+      "accuracy_drop_ci95": [
+        -0.05882352941176472,
+        0.15686274509803932
+      ],
+      "accuracy_ratio": 1.0937499999999998,
+      "accuracy_ratio_ci95": [
+        0.9166666666666666,
+        1.2962962962962958
+      ],
+      "flip_count": 16,
+      "image_option_flip_rate": 0.25,
+      "n_paired": 51,
+      "option_permutation_flip_rate": 0.3137254901960784,
+      "position_prior_chi2": {
+        "chi2": 4.411168981481483,
+        "df": 3,
+        "expected": {
+          "A": 25.411764705882355,
+          "B": 22.588235294117645,
+          "C": 25.411764705882355,
+          "D": 22.588235294117645
+        },
+        "observed": {
+          "A": 29,
+          "B": 29,
+          "C": 20,
+          "D": 18
+        },
+        "p_value": 0.2203519950205937,
+        "total_pred": 96
+      },
+      "text_option_flip_rate": 0.3333333333333333
+    },
+    "rotation_90": {
+      "acc_orig": 0.5555555555555556,
+      "acc_rot90": 0.5185185185185185,
+      "accuracy_drop": 0.03703703703703709,
+      "accuracy_drop_ci95": [
+        -0.14814814814814814,
+        0.18518518518518534
+      ],
+      "accuracy_ratio": 1.0714285714285716,
+      "accuracy_ratio_ci95": [
+        0.75,
+        1.4545454545454546
+      ],
+      "flip_count": 12,
+      "n_paired": 27,
+      "rotation_flip_rate": 0.4444444444444444
+    }
+  },
+  "repeat_metrics": {
+    "instability_gap": 0.23529411764705876,
+    "k": 3,
+    "n_items": 102,
+    "pass_at_1": 0.6470588235294118,
+    "pass_at_k": 0.7647058823529411,
+    "pass_count_histogram": {
+      "0": 24,
+      "1": 12,
+      "2": 12,
+      "3": 54
+    },
+    "pass_pow_k": 0.5294117647058824,
+    "repeat_sd": 0.03396178054056623
+  }
+}

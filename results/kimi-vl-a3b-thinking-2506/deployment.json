@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-11-29T23:35:47Z",
+  "engine": "vllm",
+  "hardware_envelope": "single-a100-80gb-sm80",
+  "profile_id": "kimi-vl-a3b-thinking-2506",
+  "model_name": "Kimi-VL-A3B-Thinking-2506",
+  "lab": "Moonshot AI",
+  "arch_kind": "sparse_moe",
+  "total_params_b": 16.4,
+  "effective_active_params_b": 2.8,
+  "hf_repository": "moonshotai/Kimi-VL-A3B-Thinking-2506",
+  "hf_revision": "aa173098",
+  "license": "MIT",
+  "precision": "BF16",
+  "loaded_vram_gib": 30.56,
+  "target_max_model_len": 65536,
+  "observed_max_model_len": 65536,
+  "reduced_context": false,
+  "served_model_id": "kimi-vl-a3b-thinking-2506",
+  "vllm_args": [
+    "--no-enable-prefix-caching",
+    "--trust-remote-code",
+    "--limit-mm-per-prompt",
+    "{\"image\":16,\"video\":0,\"audio\":0}",
+    "--kv-cache-dtype",
+    "auto",
+    "--gpu-memory-utilization",
+    "0.92"
+  ],
+  "env": {},
+  "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 40,
+    "enable_thinking": true,
+    "repetition_penalty": null
+  },
+  "wave": 2,
+  "container_image": null,
+  "container_digest": "sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797",
+  "gpu_hardware": {
+    "available": true,
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "memory_total_mib": 81920,
+    "driver_version": "580.159.04",
+    "compute_capability": "8.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "gemma-4-31b-it",
+  "model_name": "Gemma-4-31B-IT",
+  "lab": "Google",
+  "hf_repository": "google/gemma-4-31B-it",
+  "hf_revision": "842da379",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": true,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "completed",
+    "aecv_bench": "completed",
+    "floorplanqa_fresh": "completed",
+    "nomic_aec": "completed",
+    "nomic_counterfactual": "completed",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 34.01,
+    "vllm_startup_sec": 168.09,
+    "qualification_sec": 19.12,
+    "archsibench_sec": 4104.71,
+    "aecv_bench_sec": 4196.59,
+    "floorplanqa_fresh_sec": 12658.1,
+    "nomic_aec_sec": 2502.21,
+    "nomic_counterfactual_sec": 720.85,
+    "perf_sec": 876.6,
+    "total_wall_sec": 25283.98,
+    "total_gpu_sec": 25246.27
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-11-30T07:35:20.110184+00:00"
+}

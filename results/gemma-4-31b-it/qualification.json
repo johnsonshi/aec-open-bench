@@ -1,0 +1,108 @@
+{
+  "profile_id": "gemma-4-31b-it",
+  "served_model_id": "gemma-4-31b-it",
+  "observed_max_model_len": 65536,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": true,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "native_tool_calling",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": true,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "",
+    "answer_preview": "",
+    "reasoning_preview": "Okay, let's count the rooms and door openings in this floorplan.\n\n1.  **Rooms:**\n    *   There's a small room in the top-left corner: `{\"point\": [277, 263], \"label\": \"room\"}`.\n    *   There's another small room in the bottom-left corner: `{",
+    "recommended_reasoning_handling": "server_parser"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.023986249027075246,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "gemma-4-31b-it",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.5430268831551075e-6,
+      "details": {
+        "target_max_model_len": 65536,
+        "observed_max_model_len": 65536,
+        "reduced_context": false
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 7.826799791,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 2.421821178,
+        "ttfa_s": null,
+        "completion_tokens": 128,
+        "finish_reason": "length",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": true,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "",
+          "answer_preview": "",
+          "reasoning_preview": "Okay, let's count the rooms and door openings in this floorplan.\n\n1.  **Rooms:**\n    *   There's a small room in the top-left corner: `{\"point\": [277, 263], \"label\": \"room\"}`.\n    *   There's another small room in the bottom-left corner: `{",
+          "recommended_reasoning_handling": "server_parser"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 3.352379748,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 44,
+        "ttft_s": 0.782401846,
+        "prompt_tokens": 34,
+        "completion_tokens": 64,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": true,
+      "latency_s": 4.8619261819985695,
+      "details": {
+        "http_status": 200,
+        "tool_call_count": 1,
+        "parsed_arguments": {
+          "length_m": 6,
+          "room_id": "A-101",
+          "width_m": 4.5
+        },
+        "finish_reason": "tool_calls",
+        "mode": "non_streaming"
+      },
+      "error": null
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 2.787210353,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-11-30T00:37:39Z"
+}

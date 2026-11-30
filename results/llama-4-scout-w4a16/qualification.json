@@ -1,0 +1,104 @@
+{
+  "profile_id": "llama-4-scout-w4a16",
+  "served_model_id": "llama-4-scout-w4a16",
+  "observed_max_model_len": 32768,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": false,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "tool_calling_unsupported",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": false,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "The floorplan drawing shows 5 rooms and 3 door openings.",
+    "answer_preview": "The floorplan drawing shows 5 rooms and 3 door openings.",
+    "reasoning_preview": "",
+    "recommended_reasoning_handling": "none_observed"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.027498448005644605,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "llama-4-scout-w4a16",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.5829864423722029e-6,
+      "details": {
+        "target_max_model_len": 32768,
+        "observed_max_model_len": 32768,
+        "reduced_context": true
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 0.495777117,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.256063701,
+        "ttfa_s": 0.256063701,
+        "completion_tokens": 15,
+        "finish_reason": "stop",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": false,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "The floorplan drawing shows 5 rooms and 3 door openings.",
+          "answer_preview": "The floorplan drawing shows 5 rooms and 3 door openings.",
+          "reasoning_preview": "",
+          "recommended_reasoning_handling": "none_observed"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 0.476986302,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 29,
+        "ttft_s": 0.058406647,
+        "prompt_tokens": 27,
+        "completion_tokens": 27,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": false,
+      "latency_s": 0.735894832003396,
+      "details": {
+        "http_status": 200,
+        "tool_call_count": 0,
+        "parsed_arguments": null,
+        "finish_reason": "stop",
+        "mode": "non_streaming"
+      },
+      "error": "no valid structured tool call emitted"
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 1.050542625,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-11-30T06:54:52Z"
+}

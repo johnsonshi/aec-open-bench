@@ -1,0 +1,25 @@
+{
+  "benchmark": "nomic_counterfactual",
+  "agent_harness": "pinned_stirrup_protocol_v1",
+  "model": "qwen3.6-35b-a3b-fp8-thinking",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "seed": 101,
+  "workers": 8,
+  "max_turns": 15,
+  "trial_timeout_sec": 240.0,
+  "max_model_len": 65536,
+  "sampling": {
+    "temperature": 0.6,
+    "max_tokens": 6144,
+    "top_p": 0.95,
+    "top_k": 20,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "network_isolation": "unshare_net",
+  "require_net_isolation": true,
+  "clean_manifest_sha256": "3697aaed0dab9260b0382a71a8c85d9121054beffa024845bd5e81f5fc035c6c",
+  "fresh_manifest_sha256": "50842f1804ab74453c267edf252ac27b0fba5139cba9dae6bb6b02f53cb8bd55",
+  "started_at": "2026-11-29T18:12:03.749661+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "glm-4.6v-flash",
+  "model_name": "GLM-4.6V-Flash",
+  "lab": "Zhipu AI",
+  "hf_repository": "zai-org/GLM-4.6V-Flash",
+  "hf_revision": "411bb4d7",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": true,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "completed",
+    "aecv_bench": "completed",
+    "floorplanqa_fresh": "completed",
+    "nomic_aec": "completed",
+    "nomic_counterfactual": "completed",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 34.02,
+    "vllm_startup_sec": 78.08,
+    "qualification_sec": 19.36,
+    "archsibench_sec": 284.2,
+    "aecv_bench_sec": 443.0,
+    "floorplanqa_fresh_sec": 901.1,
+    "nomic_aec_sec": 2034.72,
+    "nomic_counterfactual_sec": 517.99,
+    "perf_sec": 651.58,
+    "total_wall_sec": 4967.4,
+    "total_gpu_sec": 4930.03
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-11-29T23:33:25.853672+00:00"
+}

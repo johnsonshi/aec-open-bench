@@ -1,0 +1,505 @@
+{
+  "schema_version": "nomic_aec_summary_v1",
+  "status": "completed",
+  "total_eligible_population": 180,
+  "excluded_broken_verifiers_count": 16,
+  "num_tasks_evaluated": 27,
+  "num_trials": 81,
+  "macro_native_reward": 0.049383,
+  "macro_schema_valid_reward": 0.037037,
+  "macro_pass_at_1": 0.049383,
+  "macro_pass_at_3": 0.148148,
+  "macro_pass_pow_3": 0.0,
+  "macro_schema_pass_pow_3": 0.0,
+  "pop_weighted_native_reward": 0.048148,
+  "pop_weighted_schema_valid_reward": 0.039506,
+  "pop_weighted_pass_at_1": 0.048148,
+  "pop_weighted_pass_at_3": 0.144444,
+  "pop_weighted_pass_pow_3": 0.0,
+  "pop_weighted_schema_pass_pow_3": 0.0,
+  "bootstrap_95ci": {
+    "macro_native_reward": {
+      "mean": 0.049383,
+      "ci_low": 0.012346,
+      "ci_high": 0.08642,
+      "n_resamples": 10000
+    },
+    "pop_weighted_native_reward": {
+      "mean": 0.048148,
+      "ci_low": 0.008642,
+      "ci_high": 0.092593,
+      "n_resamples": 10000
+    },
+    "macro_schema_valid_reward": {
+      "mean": 0.037037,
+      "ci_low": 0.012346,
+      "ci_high": 0.074074,
+      "n_resamples": 10000
+    },
+    "macro_pass_pow_3": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_resamples": 10000
+    }
+  },
+  "per_family": {
+    "intradrawing/cross-reference-resolution": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 51,
+      "population_weight": 0.283333,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intradrawing/cross-reference-tracing": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 8,
+      "population_weight": 0.044444,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intradrawing/sheet-index-consistency": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 14,
+      "population_weight": 0.077778,
+      "mean_native_reward": 0.111111,
+      "mean_schema_valid_reward": 0.111111,
+      "pass_at_1": 0.111111,
+      "pass_at_3": 0.333333,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intraproject/drawing-navigation": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 12,
+      "population_weight": 0.066667,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intraproject/spec-drawing-sync": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 16,
+      "population_weight": 0.088889,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intraproject/submittal-review": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 36,
+      "population_weight": 0.2,
+      "mean_native_reward": 0.111111,
+      "mean_schema_valid_reward": 0.111111,
+      "pass_at_1": 0.111111,
+      "pass_at_3": 0.333333,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intrasheet/detail-technical-review": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 14,
+      "population_weight": 0.077778,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intrasheet/detail-title-accuracy": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 15,
+      "population_weight": 0.083333,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "intrasheet/note-callout-accuracy": {
+      "n_tasks_evaluated": 3,
+      "eligible_stratum_size_N_h": 14,
+      "population_weight": 0.077778,
+      "mean_native_reward": 0.222222,
+      "mean_schema_valid_reward": 0.111111,
+      "pass_at_1": 0.222222,
+      "pass_at_3": 0.666667,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    }
+  },
+  "per_task": {
+    "lear-theater-landscape-02-02": {
+      "task_id": "lear-theater-landscape-02-02",
+      "family_key": "intradrawing/cross-reference-resolution",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "rees-rtc-addendum-structural-01": {
+      "task_id": "rees-rtc-addendum-structural-01",
+      "family_key": "intradrawing/cross-reference-resolution",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "usu-aspire-multi-discipline-01": {
+      "task_id": "usu-aspire-multi-discipline-01",
+      "family_key": "intradrawing/cross-reference-resolution",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "rees-2-s601-easy": {
+      "task_id": "rees-2-s601-easy",
+      "family_key": "intradrawing/cross-reference-tracing",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "uccs-3-t611-easy": {
+      "task_id": "uccs-3-t611-easy",
+      "family_key": "intradrawing/cross-reference-tracing",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "wpl-14-a702-medium": {
+      "task_id": "wpl-14-a702-medium",
+      "family_key": "intradrawing/cross-reference-tracing",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "darrington-library": {
+      "task_id": "darrington-library",
+      "family_key": "intradrawing/sheet-index-consistency",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "reid-hall-permit-bid": {
+      "task_id": "reid-hall-permit-bid",
+      "family_key": "intradrawing/sheet-index-consistency",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "sta-cooling-tower": {
+      "task_id": "sta-cooling-tower",
+      "family_key": "intradrawing/sheet-index-consistency",
+      "n_repeats": 3,
+      "mean_native_reward": 0.333333,
+      "mean_schema_valid_reward": 0.333333,
+      "pass_at_1": 0.333333,
+      "pass_at_3": 1.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "easy-holabird-gym-sound": {
+      "task_id": "easy-holabird-gym-sound",
+      "family_key": "intraproject/drawing-navigation",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "easy-lcad-saferoom": {
+      "task_id": "easy-lcad-saferoom",
+      "family_key": "intraproject/drawing-navigation",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "medium-wenatchee-vrf": {
+      "task_id": "medium-wenatchee-vrf",
+      "family_key": "intraproject/drawing-navigation",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "uccs-gypsum-board-easy": {
+      "task_id": "uccs-gypsum-board-easy",
+      "family_key": "intraproject/spec-drawing-sync",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "wcu-gypsum-board-clean": {
+      "task_id": "wcu-gypsum-board-clean",
+      "family_key": "intraproject/spec-drawing-sync",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "wcu-unit-masonry-medium": {
+      "task_id": "wcu-unit-masonry-medium",
+      "family_key": "intraproject/spec-drawing-sync",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "easy-approved-painting": {
+      "task_id": "easy-approved-painting",
+      "family_key": "intraproject/submittal-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.333333,
+      "mean_schema_valid_reward": 0.333333,
+      "pass_at_1": 0.333333,
+      "pass_at_3": 1.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "hard-approved-hardware": {
+      "task_id": "hard-approved-hardware",
+      "family_key": "intraproject/submittal-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "hard-rejected-panelboard": {
+      "task_id": "hard-rejected-panelboard",
+      "family_key": "intraproject/submittal-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "nmrc-performance-01": {
+      "task_id": "nmrc-performance-01",
+      "family_key": "intrasheet/detail-technical-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "usu-constructability-01": {
+      "task_id": "usu-constructability-01",
+      "family_key": "intrasheet/detail-technical-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "usu-performance-02": {
+      "task_id": "usu-performance-02",
+      "family_key": "intrasheet/detail-technical-review",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "chma-easton-partition-elevation-mislabel": {
+      "task_id": "chma-easton-partition-elevation-mislabel",
+      "family_key": "intrasheet/detail-title-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "north-macon-heat-pump-mislabel": {
+      "task_id": "north-macon-heat-pump-mislabel",
+      "family_key": "intrasheet/detail-title-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "usu-aspire-stair-framing-mislabel": {
+      "task_id": "usu-aspire-stair-framing-mislabel",
+      "family_key": "intrasheet/detail-title-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "gfiaa-footing-gradebeam-mismatch": {
+      "task_id": "gfiaa-footing-gradebeam-mismatch",
+      "family_key": "intrasheet/note-callout-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.0,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "reidhall-roof-deck-mismatch": {
+      "task_id": "reidhall-roof-deck-mismatch",
+      "family_key": "intrasheet/note-callout-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.333333,
+      "mean_schema_valid_reward": 0.333333,
+      "pass_at_1": 0.333333,
+      "pass_at_3": 1.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    },
+    "reidhall-structural-details-clean": {
+      "task_id": "reidhall-structural-details-clean",
+      "family_key": "intrasheet/note-callout-accuracy",
+      "n_repeats": 3,
+      "mean_native_reward": 0.333333,
+      "mean_schema_valid_reward": 0.0,
+      "pass_at_1": 0.333333,
+      "pass_at_3": 1.0,
+      "pass_pow_3": 0.0,
+      "schema_pass_pow_3": 0.0
+    }
+  },
+  "tool_call_taxonomy": {
+    "total_calls": 1068,
+    "mean_calls_per_trial": 13.1852,
+    "by_category": {
+      "view_image": {
+        "count": 154,
+        "fraction": 0.144195,
+        "mean_per_trial": 1.9012
+      },
+      "crop_zoom_render": {
+        "count": 116,
+        "fraction": 0.108614,
+        "mean_per_trial": 1.4321
+      },
+      "ocr_text_extract": {
+        "count": 233,
+        "fraction": 0.218165,
+        "mean_per_trial": 2.8765
+      },
+      "measurement_calc": {
+        "count": 0,
+        "fraction": 0.0,
+        "mean_per_trial": 0.0
+      },
+      "file_inspect": {
+        "count": 495,
+        "fraction": 0.463483,
+        "mean_per_trial": 6.1111
+      },
+      "answer_write": {
+        "count": 55,
+        "fraction": 0.051498,
+        "mean_per_trial": 0.679
+      },
+      "commentary_noop": {
+        "count": 15,
+        "fraction": 0.014045,
+        "mean_per_trial": 0.1852
+      }
+    }
+  },
+  "runtime_stats": {
+    "mean_turns_per_trial": 13.185,
+    "total_compactions": 0,
+    "total_malformed_tool_calls": 0,
+    "total_prompt_tokens": 5177977,
+    "total_completion_tokens": 259076,
+    "total_reasoning_tokens": 0,
+    "mean_elapsed_sec_per_trial": 129.327
+  },
+  "model": "step3-vl-10b",
+  "manifest_sha256": "95762d6bb1fb3dbd4deaecd406a65ebc2bf7605aef0baf7f02cbea6d39ca5833",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "network_isolation": "unshare_net",
+  "generated_at": "2026-11-30T06:35:31.469407+00:00"
+}

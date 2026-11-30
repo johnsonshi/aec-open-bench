@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-11-30T03:42:24Z",
+  "engine": "vllm",
+  "hardware_envelope": "single-a100-80gb-sm80",
+  "profile_id": "glm-4.6v-awq-4bit",
+  "model_name": "GLM-4.6V-AWQ-4bit",
+  "lab": "Zhipu AI",
+  "arch_kind": "quant_moe",
+  "total_params_b": 107.7,
+  "effective_active_params_b": 12.0,
+  "hf_repository": "cyankiwi/GLM-4.6V-AWQ-4bit",
+  "hf_revision": "bae3b086",
+  "license": "MIT",
+  "precision": "W4A16-AWQ",
+  "loaded_vram_gib": 60.65,
+  "target_max_model_len": 32768,
+  "observed_max_model_len": 32768,
+  "reduced_context": true,
+  "served_model_id": "glm-4.6v-awq-4bit",
+  "vllm_args": [
+    "--no-enable-prefix-caching",
+    "--reasoning-parser",
+    "glm45",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "glm45",
+    "--limit-mm-per-prompt",
+    "{\"image\":16,\"video\":0,\"audio\":0}",
+    "--kv-cache-dtype",
+    "auto",
+    "--gpu-memory-utilization",
+    "0.94"
+  ],
+  "env": {},
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 40,
+    "enable_thinking": true,
+    "repetition_penalty": null
+  },
+  "wave": 2,
+  "container_image": null,
+  "container_digest": "sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797",
+  "gpu_hardware": {
+    "available": true,
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "memory_total_mib": 81920,
+    "driver_version": "580.159.04",
+    "compute_capability": "8.0"
+  }
+}

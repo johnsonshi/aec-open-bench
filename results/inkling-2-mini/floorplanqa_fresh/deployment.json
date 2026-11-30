@@ -1,0 +1,18 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "enable_thinking": true,
+  "model": "inkling-2-mini",
+  "sampling": {
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "enable_thinking": true,
+    "extra_body": {},
+    "max_tokens": 12288,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "temperature": 0.6,
+    "top_k": 40,
+    "top_p": 0.95
+  }
+}

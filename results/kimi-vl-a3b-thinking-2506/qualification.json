@@ -1,0 +1,108 @@
+{
+  "profile_id": "kimi-vl-a3b-thinking-2506",
+  "served_model_id": "kimi-vl-a3b-thinking-2506",
+  "observed_max_model_len": 65536,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": false,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "tool_calling_unsupported",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": false,
+    "inline_reasoning_styles_observed": [
+      "kimi_triangle_think"
+    ],
+    "raw_content_preview": "◁think▷So, let's look at the floorplan. First, count the rooms. There are three distinct areas: the left small upper room, the left lower room, and the large right room. Now check door openings. The red curved line likely indicates an open ",
+    "answer_preview": "The floorplan contains 3 rooms and 1 visible door opening (indicated by the red curved line).",
+    "reasoning_preview": "So, let's look at the floorplan. First, count the rooms. There are three distinct areas: the left small upper room, the left lower room, and the large right room. Now check door openings. The red curved line likely indicates an open door. L",
+    "recommended_reasoning_handling": "client_inline_normalizer"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.025420133024454117,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "kimi-vl-a3b-thinking-2506",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.7739948816597462e-6,
+      "details": {
+        "target_max_model_len": 65536,
+        "observed_max_model_len": 65536,
+        "reduced_context": false
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 0.846382835,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.114636735,
+        "ttfa_s": 0.697621988,
+        "completion_tokens": 114,
+        "finish_reason": "stop",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": false,
+          "inline_reasoning_styles_observed": [
+            "kimi_triangle_think"
+          ],
+          "raw_content_preview": "◁think▷So, let's look at the floorplan. First, count the rooms. There are three distinct areas: the left small upper room, the left lower room, and the large right room. Now check door openings. The red curved line likely indicates an open ",
+          "answer_preview": "The floorplan contains 3 rooms and 1 visible door opening (indicated by the red curved line).",
+          "reasoning_preview": "So, let's look at the floorplan. First, count the rooms. There are three distinct areas: the left small upper room, the left lower room, and the large right room. Now check door openings. The red curved line likely indicates an open door. L",
+          "recommended_reasoning_handling": "client_inline_normalizer"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 0.419005042,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 66,
+        "ttft_s": 0.033292165,
+        "prompt_tokens": 33,
+        "completion_tokens": 64,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": false,
+      "latency_s": 0.002931049995822832,
+      "details": {
+        "http_status": 400,
+        "tool_call_count": 0,
+        "parsed_arguments": null,
+        "finish_reason": null,
+        "mode": "non_streaming"
+      },
+      "error": "{\"error\":{\"message\":\"\\\"auto\\\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 0.411207434,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-11-29T23:35:47Z"
+}

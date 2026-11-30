@@ -1,0 +1,86 @@
+{
+  "schema_version": "nomic_counterfactual_summary_v1",
+  "status": "completed",
+  "model": "qwen3.6-35b-a3b-fp8-thinking",
+  "seed": 101,
+  "network_isolation": "unshare_net",
+  "clean_sheet_twins": {
+    "total": 12,
+    "valid_clean_trials": 1,
+    "invalid_trials": 11,
+    "invalid_rate": 0.916667,
+    "invalid_rate_wilson_95ci": [
+      0.64612,
+      0.985135
+    ],
+    "invalid_reasons": {
+      "missing_output_required": 11
+    },
+    "false_positive_trials": 1,
+    "false_positives": 1,
+    "fpr_clean": 1.0,
+    "fpr_clean_wilson_95ci": [
+      0.206549,
+      1.0
+    ],
+    "fpr_clean_details": {
+      "rate": 1.0,
+      "ci_low": 0.206549,
+      "ci_high": 1.0,
+      "count": 1,
+      "total": 1
+    },
+    "schema_valid_fpr_clean": 1.0,
+    "schema_valid_fpr_wilson_95ci": [
+      0.206549,
+      1.0
+    ],
+    "specificity": 0.0,
+    "per_family_fpr": {
+      "intraproject/spec-drawing-sync": {
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "count": 0,
+        "total": 0,
+        "total_trials": 4,
+        "valid_clean_trials": 0,
+        "invalid_trials": 4,
+        "invalid_rate": 1.0
+      },
+      "intraproject/submittal-review": {
+        "rate": 1.0,
+        "ci_low": 0.206549,
+        "ci_high": 1.0,
+        "count": 1,
+        "total": 1,
+        "total_trials": 8,
+        "valid_clean_trials": 1,
+        "invalid_trials": 7,
+        "invalid_rate": 0.875
+      }
+    }
+  },
+  "fresh_injected_defects": {
+    "total": 9,
+    "detected": 3,
+    "fresh_defect_recall": 0.333333,
+    "fresh_defect_wilson_95ci": [
+      0.120584,
+      0.645798
+    ],
+    "fresh_defect_details": {
+      "rate": 0.333333,
+      "ci_low": 0.120584,
+      "ci_high": 0.645798,
+      "count": 3,
+      "total": 9
+    },
+    "schema_valid_fresh_recall": 0.333333,
+    "original_nomic_recall": 0.074074,
+    "delta_fresh": 0.259259
+  },
+  "clean_manifest_sha256": "3697aaed0dab9260b0382a71a8c85d9121054beffa024845bd5e81f5fc035c6c",
+  "fresh_manifest_sha256": "50842f1804ab74453c267edf252ac27b0fba5139cba9dae6bb6b02f53cb8bd55",
+  "generated_at": "2026-11-29T18:20:04.502960+00:00"
+}

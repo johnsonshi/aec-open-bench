@@ -1,0 +1,21 @@
+{
+  "schema_version": "nomic_aec_summary_v1",
+  "status": "tool_calling_unsupported",
+  "model": "llama-4-scout-w4a16",
+  "reason": "Q5a native tool-calling gate failed",
+  "total_eligible_population": 180,
+  "excluded_broken_verifiers_count": 16,
+  "num_tasks_evaluated": 0,
+  "num_trials": 0,
+  "macro_native_reward": 0.0,
+  "macro_schema_valid_reward": 0.0,
+  "macro_pass_at_1": 0.0,
+  "macro_pass_at_3": 0.0,
+  "macro_pass_pow_3": 0.0,
+  "pop_weighted_native_reward": 0.0,
+  "pop_weighted_schema_valid_reward": 0.0,
+  "pop_weighted_pass_at_1": 0.0,
+  "pop_weighted_pass_at_3": 0.0,
+  "pop_weighted_pass_pow_3": 0.0,
+  "generated_at": "2026-11-30T07:17:53.025815+00:00"
+}
