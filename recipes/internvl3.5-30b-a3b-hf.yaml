@@ -16,8 +16,8 @@ wave: 1
 env: {}
 vllm_args:
   - "--no-enable-prefix-caching"
-  - "--reasoning-parser"
-  - "qwen3"
+  - "--encoder-cache-size"
+  - "16384"
   - "--limit-mm-per-prompt"
   - '{"image":16,"video":0,"audio":0}'
   - "--kv-cache-dtype"
@@ -28,5 +28,5 @@ sampling:
   temperature: 0.6
   top_p: 0.95
   top_k: 40
-  enable_thinking: true
-notes: "Native -HF variant (auto_map=False, zero trust_remote_code) with InternViT + qwen3 reasoning parser."
+  enable_thinking: false
+notes: "Native -HF variant (auto_map=False, zero trust_remote_code) with InternViT; native 40960 context, non-thinking chat template (no <think> block), and --encoder-cache-size 16384 for dynamic-tiled architectural plans."
