@@ -16,6 +16,8 @@ wave: 1
 env: {}
 vllm_args:
   - "--no-enable-prefix-caching"
+  - "--max-num-batched-tokens"
+  - "16384"
   - "--encoder-cache-size"
   - "16384"
   - "--limit-mm-per-prompt"
