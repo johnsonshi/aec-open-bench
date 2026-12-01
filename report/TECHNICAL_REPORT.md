@@ -1,6 +1,12 @@
-# Open-Weight Multimodal Models for Physical Architecture and AEC on a Single A100 (vLLM)
+# Open-Weight Multimodal Models for Physical Architecture and AEC on a Single A100 (vLLM): In-Depth Technical Report
 
-**By Johnson Shi** · **Benchmark Release:** `v1.0.0` · **Interactive Explorer:** [`index.html`](index.html) · **Methodology:** [`METHODOLOGY.md`](../METHODOLOGY.md) · **vLLM Recipes:** [`recipes/`](../recipes/)
+*By Johnson Shi*
+
+- **Benchmark Release:** `v1.0.0`
+- **High-Level AEC Article:** [`ARTICLE.md`](ARTICLE.md)
+- **Interactive Explorer:** [`index.html`](index.html)
+- **Methodology:** [`METHODOLOGY.md`](../METHODOLOGY.md)
+- **vLLM Recipes:** [`recipes/`](../recipes/)
 
 Architectural and engineering drawings are a tough stress test for multimodal models. A floorplan or construction sheet packs vector geometry, symbol conventions, room topologies, schedules, and cross-sheet callouts into dense visual layouts. Unlike natural photographs, a single misread door arc, rotated north arrow, or skipped keynote changes the physical meaning of the drawing.
 
@@ -17,6 +23,8 @@ I built **AEC Open-Bench v1.0** to evaluate self-hostable open-weight vision-lan
 5. **FP8 Marlin W8A16 quantization on A100 `SM 8.0` preserves single-turn spatial accuracy and halves VRAM.** Comparing `Qwen3.8-27B` in native BF16 (`51.75 GiB`) against `Qwen3.8-27B-FP8` (`28.75 GiB`) on identical frozen items yields `59.8%` vs. `59.8%` on `ArchSIBench`, `27.1%` vs. `27.0%` on `AECV-Bench UC1`, and `72.9%` vs. `77.1%` (1st overall) on `FloorplanQA-Fresh (Image-Only)`. Because `SM 8.0` lacks native FP8 Tensor Cores and executes FP8 weights via Marlin W8A16 dequantization kernels, FP8 speeds up memory-bandwidth-bound `c=1` decode by `+69%` (`46.3` vs. `27.4 tok/s`), yet its clean Layer B peak aggregate throughput (`193.8 tok/s` at `c=16`, `197.0 tok/s` raw at `c=32`) plateaus `7.3%` below native BF16 (`209.2 tok/s` at `c=16`).
 6. **Public benchmark scores correlate with unseen synthetic floorplans ($\rho = 0.764$), but expose sharp visual bottlenecks in compact models.** Across all 18 models, public `ArchSIBench` accuracy correlates at Spearman $\rho = 0.764$ ($p = 0.00022$) with zero-contamination `FloorplanQA-Fresh (Image-Only)`. However, several models with high public MCQ scores collapse when reading metric coordinates directly from unseen images: `Step3-VL-10B` drops from `63.1%` on `ArchSIBench` to `23.3%` on `FloorplanQA-Fresh (Image-Only)` (`+32.9` point JSON-to-Image modality gap), and `Llama-4-Scout-W4A16` drops to `15.8%` (`+34.2` point modality gap).
 7. **Multi-turn agentic PDF construction review remains an open frontier, peaking at `8.4%`.** On `Nomic AEC-Bench` inside the sandboxed `NomicStirrupAgent` harness (`15` turns max, `240s` trial wall-clock timeout), `Ministral-3-14B-Reasoning-2512` (`8.4%`) and `Qwen3.6-35B-A3B-FP8 (Thinking)` (`7.4%`) beat every 30B dense model. Dense 30B models spend 25 to 45 seconds per turn and exhaust the 240-second deadline before writing `/workspace/output.jsonl`. Furthermore, on verified clean-sheet counterfactuals, `80%` to `100%` of trials that emitted JSONL across `Step3-VL-10B`, `Ministral-3-14B`, `MiMo-v2.6-9B`, `Qwen3.5-9B`, and `Qwen3.6-35B (Thinking)` fabricated non-existent defects.
+
+How to read the two Pareto charts below: **upper-left is better** (higher AEC Open Intelligence Index at lower self-hosted cost in the first chart, and higher index with shorter single-agent replay time in the second chart).
 
 ![Cost vs. Intelligence Pareto Frontier](charts/01_hero_pareto_cost.png)
 
@@ -329,7 +337,11 @@ I benchmarked every qualified model on the exact same A100 GPU across three syst
 
 ![Layer A Single-Stream Decode Speed and Multi-Sheet E2E Latency](charts/07_latency_speed_dashboard.png)
 
+How to read the concurrency and GPU power frontier below: **upper-right is better** (faster per-agent decode speed and higher aggregate throughput per GPU and per kilowatt).
+
 ![Layer B Stepped Concurrency Scaling and GPU Power Efficiency](charts/08_concurrency_power_pareto.png)
+
+How to read the compute proxy scatter plot on the left below: **upper-left is better** (higher AEC Open Intelligence Index using fewer active parameter-tokens per task).
 
 ![Token Anatomy and Compute Proxy Efficiency](charts/09_compute_proxy_tokens.png)
 

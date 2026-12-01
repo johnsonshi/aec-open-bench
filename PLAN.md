@@ -1,6 +1,6 @@
 # Master Plan: Open-Weight Multimodal Models for Physical Architecture & AEC on vLLM
 
-**Status:** Complete (`21/21` profiles evaluated: `18` qualified across all 6 stages + `3` documented `infeasible_on_a100_vllm`; canonical `results/warehouse.json`, 11 bespoke SVG/2× PNG charts, interactive `report/index.html`, and flagship `report/BLOG.md` published and audited)  
+**Status:** Complete (`21/21` profiles evaluated: `18` qualified across all 6 stages + `3` documented `infeasible_on_a100_vllm`; canonical `results/warehouse.json`, 7 high-level article charts + 11 in-depth technical charts, interactive `report/index.html`, accessible `report/ARTICLE.md`, and in-depth `report/TECHNICAL_REPORT.md` published and audited)  
 **Core Question:** *Among the most widely used open-weight multimodal models fitting an accessible **Single 80GB GPU (`vLLM`, `TP=1`)**, which models sit on the true Pareto frontier of **architectural intelligence, multi-run consistency (`pass^3`), robustness & held-out generalization, interactive studio budget retention, speed (`TTFT`/`TTFA`/`TPS`), GPU power efficiency, and self-hosted cost per task**?*
 
 **Non-Negotiable Scope & Framing:**
@@ -77,7 +77,7 @@ All 21 profiles are pinned by exact Hugging Face commit SHA in `recipes/<profile
 | **Phase 3 — Harness & Viz Build** | **Done** | Built 21 pinned recipes, AKS/ACR/Blob scripts, all 4 deterministic eval + perturbation/counterfactual runners, 3-layer vLLM perf/power suite, orchestrator, and 11-chart bespoke SVG/Chrome PNG/HTML viz engine (89/89 unit & contract tests passing after Review Gate #2 & #3). |
 | **Phase 4 — Infra & Pilot** | **Done** | Provisioned SFI-compliant supporting storage, pull-only ACR scope map/token, pinned-digest A100 workers, verified `unshare` sandbox isolation, and calibrated token/batch budgets via live 2-node pilot. |
 | **Phase 5 — Parallel Waves** | **Done (21/21)** | Executed all 21 profiles across both A100 nodes (`18` qualified 6/6 + `3` documented infeasible), reconciled within `1e-6`, and cleared worker pods. |
-| **Phase 6 — Visuals, Blog & Gate #3** | **Done** | Reconciled `results/warehouse.json`, rendered 11 bespoke SVG + 2× Retina PNG charts + interactive `report/index.html`, published `report/BLOG.md` & `README.md`, and passed independent Review Gate #3 + full history zero-leak scan. |
+| **Phase 6 — Visuals, Reports & Gate #3** | **Done** | Reconciled `results/warehouse.json`, rendered 7 accessible article charts (`report/article_charts/`) + 11 technical SVG/2× PNG charts (`report/charts/`) + interactive `report/index.html`, published `report/ARTICLE.md`, `report/TECHNICAL_REPORT.md`, & `README.md`, and passed independent reviews + full history zero-leak scan. |
 
 ---
 

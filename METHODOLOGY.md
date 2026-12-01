@@ -1,10 +1,12 @@
 # Open-Weight Physical Architecture & AEC Benchmark Methodology (v1.0)
 
-**Version:** `1.0.0`  
-**Inference Engine Standard:** Strictly **`vLLM`** (`vllm/vllm-openai@sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797`, `vllm 0.34.1rc1.dev319+g70b67cf80`, `torch 2.14.0+cu130`, `CUDA 13.0`; `TP=1`, no SGLang, no llama.cpp)  
-**Hardware Envelope:** **Single NVIDIA A100 80GB PCIe (`SM 8.0`, `81,920 MiB = 80.00 GiB` HBM2e, driver `580.159.04`)**  
-**Scope:** Open-weight multimodal models only. Closed/consumer API surfaces (Claude, OpenAI/GPT/ChatGPT, Gemini, and third-party serverless API platforms) are explicitly excluded; every comparison is strictly among self-hostable open-weight models under one equal 80 GiB GPU ceiling.  
-**Methodology Lineage:** Synthesized from Artificial Analysis (*Mobile Device Benchmark Set*, *Intelligence Index v5.0.2*, *API Performance v3.0*, *System Load Test [AA-SLT]*, *AA-AgentPerf*, *Endpoint Accuracy Index v1.1*, *VIALS-AA*) and Liquid AI (*Pipette Scores / Calibration*).
+*By Johnson Shi*
+
+- **Version:** `1.0.0`
+- **Inference Engine Standard:** Strictly **`vLLM`** (`vllm/vllm-openai@sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797`, `vllm 0.34.1rc1.dev319+g70b67cf80`, `torch 2.14.0+cu130`, `CUDA 13.0`; `TP=1`, no SGLang, no llama.cpp)
+- **Hardware Envelope:** **Single NVIDIA A100 80GB PCIe (`SM 8.0`, `81,920 MiB = 80.00 GiB` HBM2e, driver `580.159.04`)**
+- **Scope:** Open-weight multimodal models only. Closed/consumer API surfaces (Claude, OpenAI/GPT/ChatGPT, Gemini, and third-party serverless API platforms) are explicitly excluded; every comparison is strictly among self-hostable open-weight models under one equal 80 GiB GPU ceiling.
+- **Methodology Lineage:** Synthesized from Artificial Analysis (*Mobile Device Benchmark Set*, *Intelligence Index v5.0.2*, *API Performance v3.0*, *System Load Test [AA-SLT]*, *AA-AgentPerf*, *Endpoint Accuracy Index v1.1*, *VIALS-AA*) and Liquid AI (*Pipette Scores / Calibration*).
 
 ---
 

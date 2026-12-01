@@ -24,7 +24,7 @@ GALLERY_SECTIONS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
     (
         "sec-pareto",
         "1. Executive Pareto Frontiers",
-        "Cost-vs-intelligence and latency-vs-intelligence frontiers under one equal 1× A100 80GB (SM 8.0) vLLM envelope.",
+        "Cost-vs-intelligence and latency-vs-intelligence frontiers under one equal 1× A100 80GB (SM 8.0) vLLM envelope. In both charts below, upper-left is better.",
         ("01_hero_pareto_cost.svg", "02_hero_pareto_speed.svg"),
     ),
     (
@@ -42,7 +42,7 @@ GALLERY_SECTIONS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
     (
         "sec-inference",
         "4. vLLM Inference Speed, Concurrency, GPU Power & Unit Economics",
-        "Multimodal drawing payload scaling (1/5/15 sheets), AA-SLT concurrency & power efficiency (TPS/kW), compute proxy, and utilization × commitment curves.",
+        "Multimodal drawing payload scaling (1/5/15 sheets), AA-SLT concurrency & power efficiency (upper-right is better), compute proxy (upper-left is better), and utilization × commitment curves.",
         (
             "07_latency_speed_dashboard.svg",
             "08_concurrency_power_pareto.svg",
@@ -57,6 +57,14 @@ GALLERY_SECTIONS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
         ("11_diagnostic_panels.svg",),
     ),
 )
+
+
+CHART_QUADRANT_GUIDE: dict[str, tuple[str, str]] = {
+    "01_hero_pareto_cost.svg": ("Upper-left is better", "higher AEC Open Intelligence Index at lower self-hosted cost per 100 tasks."),
+    "02_hero_pareto_speed.svg": ("Upper-left is better", "higher AEC Open Intelligence Index with shorter single-agent replay time."),
+    "08_concurrency_power_pareto.svg": ("Upper-right is better", "faster per-agent decode speed and higher total throughput per GPU and per kilowatt."),
+    "09_compute_proxy_tokens.svg": ("Upper-left is better (left scatter)", "higher AEC Open Intelligence Index using fewer active parameter-tokens per task."),
+}
 
 
 def _inline_svg(svg_path: Path) -> str:
@@ -89,7 +97,14 @@ def build_interactive_html(
         cards: list[str] = []
         for fname in files:
             svg_markup = _inline_svg(charts_dir / fname)
+            guide = CHART_QUADRANT_GUIDE.get(fname)
+            guide_html = (
+                f'<p class="chart-guide"><strong>{html.escape(guide[0])}:</strong> {html.escape(guide[1])}</p>'
+                if guide
+                else ""
+            )
             cards.append(
+                f'{guide_html}'
                 f'<figure class="chart-card" id="chart-{html.escape(fname[:-4])}">'
                 f'<div class="svg-wrap">{svg_markup}</div>'
                 f'<figcaption class="chart-cap mono">{html.escape(fname)}</figcaption>'
@@ -119,154 +134,244 @@ def build_interactive_html(
 <title>AEC-Open-Bench v1.0 · Open-Weight Multimodal Benchmark Explorer</title>
 <style>
   :root {{
-    --bg: #F8FAFC;
-    --card: {COLORS["card_bg"]};
-    --border: {COLORS["card_border"]};
-    --ink: {COLORS["ink_primary"]};
-    --ink2: {COLORS["ink_secondary"]};
-    --muted: {COLORS["ink_muted"]};
-    --subtle: {COLORS["ink_subtle"]};
-    --accent: {COLORS["pareto_line"]};
-    --accent-soft: {COLORS["pareto_pill_bg"]};
+    --bg: #FFFFFF;
+    --surface: #F9FAFB;
+    --card: #FFFFFF;
+    --border: #E5E7EB;
+    --ink: #111827;
+    --ink2: #374151;
+    --muted: #6B7280;
+    --subtle: #9CA3AF;
+    --accent: #111827;
+    --accent-soft: #F3F4F6;
+    --link: #1D4ED8;
     --pos: {COLORS["positive"]};
     --warn: {COLORS["warning"]};
     --danger: {COLORS["danger"]};
+    --font-serif: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
     --font-sans: {FONT_SANS};
     --font-mono: {FONT_MONO};
   }}
-  * {{ box-sizing: border-box; }}
-  html {{ scroll-behavior: smooth; }}
+  *, *::before, *::after {{ box-sizing: border-box; }}
+  html {{ scroll-behavior: smooth; scroll-padding-top: 76px; }}
   body {{
     margin: 0;
     background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    line-height: 1.5;
+    color: #1F2937;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
   }}
   .mono {{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }}
-  .container {{ max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }}
-  header.hero {{
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 32px;
-    margin-bottom: 20px;
+  .explorer-shell {{
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 40px 24px 88px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
   }}
-  .eyebrow {{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  .explorer-sidebar {{
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding-right: 12px;
+  }}
+  .sidebar-title {{
     font-size: 11.5px;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: 1px solid #C7D2FE;
-    padding: 4px 12px;
-    border-radius: 999px;
-  }}
-  header.hero h1 {{
-    margin: 12px 0 8px;
-    font-size: 28px;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }}
-  header.hero p.lead {{
-    margin: 0 0 18px;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: 14.5px;
-    max-width: 920px;
+    margin: 0 0 12px;
+    padding-left: 12px;
   }}
-  .nav-pills {{
+  .nav-vertical {{
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid var(--border);
   }}
-  .nav-pills a, .btn-export {{
+  .nav-vertical a {{
+    display: block;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 13.2px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: #4B5563;
+    padding: 6px 10px 6px 12px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }}
+  .nav-vertical a:hover {{
+    color: var(--ink);
+    border-left-color: #9CA3AF;
+    background: var(--surface);
+  }}
+  .nav-vertical a.active {{
+    color: var(--ink);
+    font-weight: 650;
+    border-left-color: var(--ink);
+    background: var(--surface);
+  }}
+  .btn-export {{
+    margin-top: 18px;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--ink2);
-    background: var(--bg);
+    background: var(--card);
     border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 8px;
+    padding: 8px 12px;
+    border-radius: 7px;
     cursor: pointer;
-    transition: all 0.12s ease;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }}
-  .nav-pills a:hover, .btn-export:hover {{
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
+  .btn-export:hover {{
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--surface);
+  }}
+  .container {{ min-width: 0; width: 100%; }}
+  @media (max-width: 1080px) {{
+    .explorer-shell {{
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 28px 20px 64px;
+    }}
+    .explorer-sidebar {{
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }}
+    .sidebar-title {{ padding-left: 0; margin-bottom: 8px; }}
+  }}
+  header.hero {{
+    padding: 0 0 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }}
+  header.hero h1 {{
+    font-family: var(--font-serif);
+    font-size: clamp(1.95rem, 3.6vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }}
+  header.hero .byline {{
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0 0 16px;
+  }}
+  header.hero ul.hero-bullets {{
+    margin: 0;
+    padding-left: 22px;
+    color: var(--ink2);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }}
+  header.hero ul.hero-bullets li {{
+    margin: 0 0 6px;
+  }}
+  header.hero ul.hero-bullets li:last-child {{
+    margin-bottom: 0;
+  }}
+  header.hero strong {{
+    color: var(--ink);
+    font-weight: 650;
+  }}
+  header.hero code {{
+    font-family: var(--font-mono);
+    font-size: 0.87em;
+    background: #F3F4F6;
+    color: var(--ink);
+    padding: 2px 6px;
+    border-radius: 5px;
   }}
   .kpi-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px 24px;
+    padding: 0 0 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
   }}
   .kpi-card {{
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
+    background: transparent;
+    border: none;
+    padding: 2px 0;
   }}
-  .kpi-label {{ font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-  .kpi-value {{ font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; }}
-  .kpi-sub {{ font-size: 12px; color: var(--muted); margin-top: 2px; }}
+  .kpi-label {{ font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }}
+  .kpi-value {{ font-family: var(--font-serif); font-size: 24px; font-weight: 400; color: var(--ink); margin-top: 3px; line-height: 1.25; letter-spacing: -0.01em; }}
+  .kpi-sub {{ font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }}
 
   .controls-card {{
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 0 0 22px;
+    margin-bottom: 28px;
   }}
   .controls-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px 22px;
     align-items: start;
   }}
   .ctrl-group label.ctrl-title {{
     display: block;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--ink2);
+    color: var(--muted);
     margin-bottom: 8px;
   }}
   .seg-group {{ display: flex; flex-wrap: wrap; gap: 6px; }}
   .seg-btn {{
     font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 500;
     padding: 6px 11px;
-    border-radius: 8px;
+    border-radius: 7px;
     border: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--card);
     color: var(--ink2);
     cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
   }}
+  .seg-btn:hover {{ border-color: #9CA3AF; color: var(--ink); }}
   .seg-btn.active {{
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #FFFFFF;
+    font-weight: 600;
   }}
   .slider-row {{ display: flex; align-items: center; gap: 12px; }}
-  .slider-row input[type=range] {{ flex: 1; accent-color: var(--accent); }}
+  .slider-row input[type=range] {{ flex: 1; accent-color: var(--ink); }}
   .lab-pills {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }}
   .lab-pill {{
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    font-weight: 600;
-    padding: 5px 11px;
+    font-weight: 500;
+    padding: 5px 10px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--card);
@@ -274,16 +379,17 @@ def build_interactive_html(
     cursor: pointer;
     user-select: none;
   }}
-  .lab-pill.active {{ border-color: var(--ink); background: #F1F5F9; color: var(--ink); }}
-  .lab-pill.dim {{ opacity: 0.42; }}
-  .lab-dot {{ width: 9px; height: 9px; border-radius: 50%; display: inline-block; }}
+  .lab-pill.active {{ border-color: #D1D5DB; background: var(--card); color: var(--ink); }}
+  .lab-pill.dim {{ opacity: 0.38; }}
+  .lab-dot {{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }}
 
   .explorer-card {{
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 20px;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    padding: 18px 20px;
+    margin-bottom: 34px;
     position: relative;
   }}
   .explorer-head {{
@@ -292,20 +398,27 @@ def build_interactive_html(
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }}
-  .explorer-head h2 {{ margin: 0; font-size: 18px; letter-spacing: -0.015em; }}
+  .explorer-head h2 {{
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }}
   #live-pareto-svg {{ width: 100%; height: auto; display: block; }}
   #tooltip {{
     position: fixed;
     pointer-events: none;
-    background: rgba(15, 23, 42, 0.96);
-    color: #F8FAFC;
+    background: rgba(17, 24, 39, 0.96);
+    color: #F9FAFB;
     padding: 10px 13px;
-    border-radius: 9px;
+    border-radius: 8px;
     font-size: 12px;
     line-height: 1.45;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.22);
     z-index: 999;
     display: none;
     max-width: 300px;
@@ -314,97 +427,106 @@ def build_interactive_html(
   .table-card {{
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 28px;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 32px;
     overflow-x: auto;
   }}
-  .table-card h2 {{ margin: 0 0 4px; font-size: 18px; }}
-  .table-sub {{ margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }}
-  table.bench-table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
+  .table-card h2 {{
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    color: var(--ink);
+  }}
+  .table-sub {{ margin: 0 0 14px; font-size: 13px; color: var(--muted); }}
+  table.bench-table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
   table.bench-table th {{
     text-align: right;
     padding: 10px 8px;
-    border-bottom: 2px solid var(--border);
-    color: var(--ink2);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
   }}
   table.bench-table th:first-child {{ text-align: left; }}
-  table.bench-table th:hover {{ color: var(--accent); }}
-  table.bench-table th.sorted {{ color: var(--accent); }}
+  table.bench-table th:hover {{ color: var(--link); }}
+  table.bench-table th.sorted {{ color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }}
   table.bench-table td {{
     text-align: right;
     padding: 10px 8px;
-    border-bottom: 1px solid #F1F5F9;
+    border-bottom: 1px solid #F3F4F6;
     white-space: nowrap;
   }}
   table.bench-table td:first-child {{ text-align: left; white-space: normal; min-width: 210px; }}
-  table.bench-table tbody tr:hover {{ background: #F8FAFC; }}
-  .model-name {{ font-weight: 700; color: var(--ink); }}
-  .model-meta {{ font-size: 11px; color: var(--muted); }}
+  table.bench-table tbody tr:hover {{ background: #FAFAFA; }}
+  .model-name {{ font-weight: 650; color: var(--ink); }}
+  .model-meta {{ font-size: 11.5px; color: var(--muted); }}
   .badge {{
     display: inline-block;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     padding: 2px 6px;
     border-radius: 999px;
     margin-left: 4px;
   }}
-  .badge-pareto {{ background: var(--accent-soft); color: #3730A3; border: 1px solid #C7D2FE; }}
+  .badge-pareto {{ background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }}
   .badge-warn {{ background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }}
-  .badge-inf {{ background: #F1F5F9; color: #475569; border: 1px dashed #94A3B8; }}
+  .badge-inf {{ background: #F3F4F6; color: #4B5563; border: 1px dashed #9CA3AF; }}
 
-  .report-section {{ margin-top: 32px; }}
-  .sec-head h2 {{ margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }}
-  .sec-head p {{ margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }}
-  .chart-stack {{ display: flex; flex-direction: column; gap: 18px; }}
+  .report-section {{ margin-top: 40px; }}
+  .sec-head h2 {{
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }}
+  .sec-head p {{ margin: 0 0 16px; font-size: 14px; color: var(--muted); }}
+  .chart-guide {{
+    margin: 8px 0 -8px;
+    font-size: 13.5px;
+    color: var(--ink2);
+  }}
+  .chart-guide strong {{ color: var(--ink); font-weight: 650; }}
+  .chart-stack {{ display: flex; flex-direction: column; gap: 20px; }}
   figure.chart-card {{
     margin: 0;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid #F1F5F9;
+    border-radius: 12px;
     padding: 12px;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
   }}
   .svg-wrap svg {{ width: 100%; height: auto; display: block; }}
   figcaption.chart-cap {{
-    margin-top: 6px;
-    font-size: 11px;
-    color: var(--subtle);
-    text-align: right;
-    padding-right: 8px;
-  }}
-  footer.page-footer {{
-    margin-top: 40px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    margin-top: 8px;
     font-size: 12px;
     color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
+    text-align: right;
+    padding-right: 6px;
+  }}
+  footer.page-footer {{
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding: 28px 24px 44px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
   }}
 </style>
 </head>
 <body>
 <div id="tooltip"></div>
-<div class="container">
-  <header class="hero">
-    <span class="eyebrow">AEC-Open-Bench v1.0 · Open-Weight Single-80GB GPU Study</span>
-    <h1>Open-Weight Multimodal Models for Physical Architecture &amp; AEC on vLLM</h1>
-    <p class="lead">
-      End-to-end empirical benchmark comparing self-hostable open-weight multimodal models on an identical
-      <strong>1× NVIDIA A100 80GB (SM 8.0) · vLLM</strong> envelope across domain intelligence,
-      anti-benchmaxing generalization, multi-run consistency (<code>pass^3</code>), inference speed,
-      GPU power efficiency, and self-hosted unit economics ({sku}, Azure <code>{region}</code>).
-    </p>
-    <nav class="nav-pills">
+<div class="explorer-shell">
+  <aside class="explorer-sidebar" aria-label="Explorer sections">
+    <div class="sidebar-title">On this page</div>
+    <nav class="nav-vertical">
       <a href="#interactive-explorer">Interactive Explorer</a>
       <a href="#full-table">Full Leaderboard Table</a>
       <a href="#sec-pareto">Pareto Frontiers</a>
@@ -412,9 +534,20 @@ def build_interactive_html(
       <a href="#sec-robustness">Anti-Benchmaxing</a>
       <a href="#sec-inference">vLLM Speed &amp; Cost</a>
       <a href="#sec-diagnostics">Diagnostics</a>
-      <button type="button" class="btn-export" id="btn-download-json">Download warehouse.json</button>
     </nav>
-  </header>
+    <button type="button" class="btn-export" id="btn-download-json">Download full dataset (JSON)</button>
+  </aside>
+  <div class="container">
+    <header class="hero">
+      <h1>Open-Weight Multimodal Models for Physical Architecture &amp; AEC on vLLM</h1>
+      <p class="byline">By Johnson Shi</p>
+      <ul class="hero-bullets">
+        <li><strong>Benchmark Release:</strong> <code>v1.0.0</code> (open-weight multimodal models only)</li>
+        <li><strong>Hardware &amp; Engine:</strong> Single NVIDIA A100 80GB (<code>SM 8.0</code>) running pinned <code>vLLM</code></li>
+        <li><strong>What Is Measured:</strong> Domain intelligence, anti-benchmaxing generalization, multi-run consistency (<code>pass^3</code>), inference speed, GPU power efficiency, and self-hosted unit economics</li>
+        <li><strong>Compute Cost Reference:</strong> <code>{sku}</code>, Azure <code>{region}</code></li>
+      </ul>
+    </header>
 
   <section class="kpi-grid" id="kpi-grid"></section>
 
@@ -506,12 +639,11 @@ def build_interactive_html(
   </section>
 
   {"".join(gallery_blocks)}
-
-  <footer class="page-footer">
-    <span>{html.escape(METHODOLOGY_FOOTER)}</span>
-    <span class="mono">Generated {generated_utc} · Zero-CDN Standalone Report</span>
-  </footer>
+  </div>
 </div>
+<footer class="page-footer">
+  AEC Open Bench (2026) by Johnson Shi
+</footer>
 
 <script id="warehouse-data" type="application/json">{warehouse_json_script}</script>
 <script>
@@ -696,7 +828,7 @@ def build_interactive_html(
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "warehouse.json";
+      a.download = "aec-open-bench-dataset.json";
       a.click();
       URL.revokeObjectURL(url);
     }});
@@ -765,9 +897,12 @@ def build_interactive_html(
       fmtX = fmtUsd;
       titleTxt = `Live Pareto Explorer: AEC Index vs. $/100 Tasks (${{tierObj.label}} @ ${{utilPct}}%)`;
     }}
+    let modeGoal = "higher score at lower cost";
+    if (state.xmode === "speed") modeGoal = "higher score in less time";
+    else if (state.xmode === "proxy") modeGoal = "higher score with less active-parameter compute";
     document.getElementById("explorer-title").textContent = titleTxt;
-    document.getElementById("explorer-subtitle").textContent =
-      `${{state.weight === "pop" ? "Eligible-Pop-Weighted" : "Macro-Balanced"}} AEC Index · Hover any marker for full metrics · Up-left is better`;
+    document.getElementById("explorer-subtitle").innerHTML =
+      `<strong>Upper-left is better</strong> (${{modeGoal}}) · ${{state.weight === "pop" ? "Eligible-Pop-Weighted" : "Macro-Balanced"}} AEC Index · Hover any marker for details`;
 
     const valid = models.filter(m => isNum(getX(m)) && getX(m) > 0 && isNum(scoreOf(m)));
     const W = 1160, H = 480, px = 72, py = 26, pw = 1054, ph = 386;
@@ -960,6 +1095,24 @@ def build_interactive_html(
 
   initControls();
   renderAll();
+
+  // Match Technical Report & Methodology vertical TOC scroll-spy highlighting
+  const sideLinks = Array.from(document.querySelectorAll(".nav-vertical a"));
+  if (sideLinks.length) {{
+    const sideSections = sideLinks
+      .map(a => document.getElementById(a.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    const updateSideActive = () => {{
+      let current = sideSections[0];
+      const y = window.scrollY + 110;
+      for (const sec of sideSections) {{
+        if (sec.offsetTop <= y) current = sec;
+      }}
+      sideLinks.forEach(a => a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id));
+    }};
+    window.addEventListener("scroll", updateSideActive, {{ passive: true }});
+    updateSideActive();
+  }}
 }})();
 </script>
 </body>

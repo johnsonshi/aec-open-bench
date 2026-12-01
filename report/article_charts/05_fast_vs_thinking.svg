@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510">
+<style>
+  .ed-title { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif; font-weight: 400; fill: #111827; letter-spacing: -0.01em; }
+  .ed-subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #6B7280; }
+  .ed-subhead { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif; font-size: 17.5px; font-weight: 400; fill: #111827; }
+  .ed-mark { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif; font-size: 12.5px; font-weight: 400; fill: #6B7280; }
+  .ed-xlabel { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 600; fill: #1F2937; }
+  .ed-xlabel-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 400; fill: #6B7280; }
+  .ed-axis-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #374151; }
+  .ed-tick { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #6B7280; }
+  .ed-legend { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; fill: #374151; }
+  .ed-note { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #6B7280; }
+  .ed-bar-in { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #FFFFFF; }
+  .ed-bar-out { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #1F2937; }
+  .ed-dot-lbl { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: #1F2937; }
+  .ed-dot-lbl-bold { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #111827; }
+</style>
+<defs>
+<symbol id="logo-qwen" viewBox="0 0 128 128"><image href="data:image/png;base64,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" x="0" y="0" width="128" height="128" preserveAspectRatio="xMidYMid meet"/></symbol>
+</defs>
+<rect x="0" y="0" width="1200" height="510" fill="#FFFFFF"/>
+<text x="40.00" y="44.00" class="ed-title" font-size="24.0">Fast Direct Mode vs. Step-by-Step Thinking Mode</text>
+<text x="40.00" y="68.00" class="ed-subtitle">Same two AI models tested with quick direct answers vs. long step-by-step reasoning · One setting does not fit every task</text>
+<text x="1160.00" y="44.00" text-anchor="end" class="ed-mark">AEC Open Bench · 2026</text>
+<rect x="40" y="90.0" width="14" height="12" rx="2" fill="#0EA5E9"/>
+<text x="60" y="100.0" class="ed-legend">Fast Direct Mode (answers right away)</text>
+<rect x="332" y="90.0" width="14" height="12" rx="2" fill="#6366F1"/>
+<text x="352" y="100.0" class="ed-legend">Step-by-Step Mode (takes extra steps before answering)</text>
+<text x="58.0" y="148" class="ed-subhead">Counting Doors, Windows &amp; Rooms</text>
+<text x="58.0" y="168" class="ed-note">Long reasoning makes models second-guess counts and run out of space</text>
+<line x1="58.0" y1="350.6" x2="574.0" y2="350.6" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="48.0" y="354.6" text-anchor="end" class="ed-tick">20%</text>
+<line x1="58.0" y1="273.2" x2="574.0" y2="273.2" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="48.0" y="277.2" text-anchor="end" class="ed-tick">40%</text>
+<line x1="58.0" y1="195.7" x2="574.0" y2="195.7" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="48.0" y="199.7" text-anchor="end" class="ed-tick">60%</text>
+<line x1="58.0" y1="428.0" x2="574.0" y2="428.0" stroke="#D1D5DB" stroke-width="1"/>
+<path d="M 106.00,428.00 L 106.00,273.86 Q 106.00,268.86 111.00,268.86 L 173.00,268.86 Q 178.00,268.86 178.00,273.86 L 178.00,428.00 Z" fill="#0EA5E9"/>
+<path d="M 196.00,428.00 L 196.00,374.51 Q 196.00,369.51 201.00,369.51 L 263.00,369.51 Q 268.00,369.51 268.00,374.51 L 268.00,428.00 Z" fill="#6366F1"/>
+<text x="142.0" y="260.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369A1">41%</text>
+<text x="232.0" y="361.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#4338CA">15%</text>
+<text x="142.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Fast</text>
+<text x="232.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Thinking</text>
+<rect x="130.0" y="222.9" width="114.0" height="24" rx="12" fill="#E0F2FE"/>
+<text x="187.0" y="238.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369A1">Fast +26 pts</text>
+<use href="#logo-qwen" x="121.00" y="439.00" width="20.00" height="20.00"/>
+<text x="195.0" y="454.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">Qwen3.6 35B</text>
+<path d="M 364.00,428.00 L 364.00,268.27 Q 364.00,263.27 369.00,263.27 L 431.00,263.27 Q 436.00,263.27 436.00,268.27 L 436.00,428.00 Z" fill="#0EA5E9"/>
+<path d="M 454.00,428.00 L 454.00,328.05 Q 454.00,323.05 459.00,323.05 L 521.00,323.05 Q 526.00,323.05 526.00,328.05 L 526.00,428.00 Z" fill="#6366F1"/>
+<text x="400.0" y="255.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369A1">43%</text>
+<text x="490.0" y="315.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#4338CA">27%</text>
+<text x="400.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Fast</text>
+<text x="490.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Thinking</text>
+<rect x="388.0" y="217.3" width="114.0" height="24" rx="12" fill="#E0F2FE"/>
+<text x="445.0" y="233.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369A1">Fast +15 pts</text>
+<use href="#logo-qwen" x="379.00" y="439.00" width="20.00" height="20.00"/>
+<text x="453.0" y="454.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">Qwen3.8 27B</text>
+<text x="626.0" y="148" class="ed-subhead">Measuring Brand-New Floorplans</text>
+<text x="626.0" y="168" class="ed-note">Step-by-step work helps models calculate exact room distances and paths</text>
+<line x1="626.0" y1="379.0" x2="1142.0" y2="379.0" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="616.0" y="383.0" text-anchor="end" class="ed-tick">20%</text>
+<line x1="626.0" y1="330.0" x2="1142.0" y2="330.0" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="616.0" y="334.0" text-anchor="end" class="ed-tick">40%</text>
+<line x1="626.0" y1="281.1" x2="1142.0" y2="281.1" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="616.0" y="285.1" text-anchor="end" class="ed-tick">60%</text>
+<line x1="626.0" y1="232.1" x2="1142.0" y2="232.1" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="2.5,3.5"/>
+<text x="616.0" y="236.1" text-anchor="end" class="ed-tick">80%</text>
+<line x1="626.0" y1="428.0" x2="1142.0" y2="428.0" stroke="#D1D5DB" stroke-width="1"/>
+<path d="M 674.00,428.00 L 674.00,330.96 Q 674.00,325.96 679.00,325.96 L 741.00,325.96 Q 746.00,325.96 746.00,330.96 L 746.00,428.00 Z" fill="#0EA5E9"/>
+<path d="M 764.00,428.00 L 764.00,299.33 Q 764.00,294.33 769.00,294.33 L 831.00,294.33 Q 836.00,294.33 836.00,299.33 L 836.00,428.00 Z" fill="#6366F1"/>
+<text x="710.0" y="318.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369A1">42%</text>
+<text x="800.0" y="286.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#4338CA">55%</text>
+<text x="710.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Fast</text>
+<text x="800.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Thinking</text>
+<rect x="698.0" y="248.3" width="114.0" height="24" rx="12" fill="#EEF2FF"/>
+<text x="755.0" y="264.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">Thinking +13 pts</text>
+<use href="#logo-qwen" x="689.00" y="439.00" width="20.00" height="20.00"/>
+<text x="763.0" y="454.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">Qwen3.6 35B</text>
+<path d="M 932.00,428.00 L 932.00,314.63 Q 932.00,309.63 937.00,309.63 L 999.00,309.63 Q 1004.00,309.63 1004.00,314.63 L 1004.00,428.00 Z" fill="#0EA5E9"/>
+<path d="M 1022.00,428.00 L 1022.00,254.43 Q 1022.00,249.43 1027.00,249.43 L 1089.00,249.43 Q 1094.00,249.43 1094.00,254.43 L 1094.00,428.00 Z" fill="#6366F1"/>
+<text x="968.0" y="301.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369A1">48%</text>
+<text x="1058.0" y="241.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#4338CA">73%</text>
+<text x="968.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Fast</text>
+<text x="1058.0" y="416.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FFFFFF">Thinking</text>
+<rect x="956.0" y="203.4" width="114.0" height="24" rx="12" fill="#EEF2FF"/>
+<text x="1013.0" y="219.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">Thinking +25 pts</text>
+<use href="#logo-qwen" x="947.00" y="439.00" width="20.00" height="20.00"/>
+<text x="1021.0" y="454.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827">Qwen3.8 27B</text>
+</svg>

@@ -4,9 +4,11 @@ An independent, Artificial Analysis-style benchmark suite and dataset evaluating
 
 Closed and consumer API platforms are excluded. Every accuracy score, invariance drop, repeatability rate (`pass^3`), token count, latency percentile, concurrency curve, GPU Watt measurement, and self-hosted cost figure comes from the exact same pinned `vLLM` container digest (`v0.34.1rc1.dev319+g70b67cf80`) and Hugging Face commit SHA.
 
-- **Read the full flagship report:** [`report/BLOG.md`](report/BLOG.md)
-- **Open the interactive explorer (zero CDN, offline HTML):** [`report/index.html`](report/index.html)
-- **Read the normative v1.0 methodology:** [`METHODOLOGY.md`](METHODOLOGY.md)
+- **Live site (Article homepage):** [https://johnsonshi.com/aec-open-bench/](https://johnsonshi.com/aec-open-bench/)
+- **Read the high-level AEC article (non-technical audience):** [`report/ARTICLE.md`](report/ARTICLE.md)
+- **Open the interactive explorer (zero CDN, offline HTML):** [`report/index.html`](report/index.html) ([live](https://johnsonshi.com/aec-open-bench/explorer.html))
+- **Read the in-depth technical report:** [`report/TECHNICAL_REPORT.md`](report/TECHNICAL_REPORT.md) ([live](https://johnsonshi.com/aec-open-bench/technical-report.html))
+- **Read the normative v1.0 methodology:** [`METHODOLOGY.md`](METHODOLOGY.md) ([live](https://johnsonshi.com/aec-open-bench/methodology.html))
 - **Inspect reconciled unrounded data:** [`results/warehouse.json`](results/warehouse.json)
 
 ![AEC Open Intelligence Index vs Self-Hosted Cost Pareto Frontier](report/charts/01_hero_pareto_cost.png)
@@ -82,7 +84,7 @@ All 11 charts are generated as pure vector SVGs and rendered to 2x Retina PNGs (
 - `perf/` — Live `Q1`–`Q5b` qualification probes, zero-in-loop-parsing SSE client, `1 Hz` `nvidia-smi` power telemetry, and 3-layer perf suite.
 - `infra/` — Parameterized Kubernetes GPU pod templates, ACR/Blob setup scripts, and pinned Azure `centralus` pricing snapshot (`infra/azure-centralus-pricing-2026-11-29.json`).
 - `results/` — Completed auditable run artifacts (`deployment.json`, `qualification.json`, `items.jsonl`, `summary.json`, `COMPLETE.json`, `infeasible/`) and canonical reconciled `results/warehouse.json`.
-- `viz/` & `report/` — Deterministic pure-SVG + headless Chrome 2× Retina PNG charting system (`11` Artificial Analysis–style charts), interactive explorer (`report/index.html`), and flagship report (`report/BLOG.md`).
+- `viz/` & `report/` — Deterministic pure-SVG + headless Chrome 2× Retina PNG charting system (`7` accessible article charts in `report/article_charts/` with official lab logos + `11` deep technical charts in `report/charts/`), interactive explorer (`report/index.html`), accessible AEC article (`report/ARTICLE.md`), and in-depth technical report (`report/TECHNICAL_REPORT.md`).
 
 ## Setup & Reproduction
 
@@ -95,10 +97,12 @@ python3 tools/check_leaks.py --worktree
 # Run unit and schema contract tests
 python -m unittest discover -s tests -p "test_*.py"
 
-# Reconcile results/ into canonical warehouse.json and regenerate all 11 charts + HTML
+# Reconcile results/ into canonical warehouse.json and regenerate all charts + HTML
 python -m viz.warehouse --results-dir results --verify-reconciliation
 python -m viz.charts --warehouse results/warehouse.json --out-dir report/charts
 python -m viz.render_png --in-dir report/charts --out-dir report/charts --scale 2
+python -m viz.article_charts --warehouse results/warehouse.json --out-dir report/article_charts
+python -m viz.render_png --in-dir report/article_charts --out-dir report/article_charts --scale 2
 python -m viz.build_interactive --warehouse results/warehouse.json --out report/index.html
 ```
 

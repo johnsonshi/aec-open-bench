@@ -1900,6 +1900,91 @@ class TestVizSystem(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 _build_infeasible_record(override, fallback_profile_id="deepseek-vl2")
 
+    def test_article_charts_generation_and_embedded_logos(self) -> None:
+        from viz.article_charts import (
+            ARTICLE_CHART_FILENAMES,
+            LAB_LOGO_SLUG,
+            LOGOS_DIR,
+            generate_all_article_charts,
+        )
+
+        # Every active lab logo asset must exist cleanly in viz/logos/
+        for lab, slug in LAB_LOGO_SLUG.items():
+            logo_file = LOGOS_DIR / f"{slug}.png"
+            self.assertTrue(logo_file.is_file(), f"Missing logo asset for {lab}: {logo_file}")
+            self.assertGreater(logo_file.stat().st_size, 200)
+
+        wh_path = REPO_ROOT / "results" / "warehouse.json"
+        if not wh_path.is_file():
+            self.skipTest("Canonical results/warehouse.json not present")
+        wh = json.loads(wh_path.read_text(encoding="utf-8"))
+
+        out_dir = self.scratch / "article_charts"
+        written = generate_all_article_charts(wh, out_dir)
+        self.assertEqual(set(written.keys()), set(ARTICLE_CHART_FILENAMES))
+
+        for fname in ARTICLE_CHART_FILENAMES:
+            svg_text = (out_dir / fname).read_text(encoding="utf-8")
+            root = ET.fromstring(svg_text)
+            self.assertTrue(root.tag.endswith("svg"))
+            self.assertNotIn("NaN", svg_text, f"NaN leak in {fname}")
+            self.assertNotIn(">None<", svg_text, f"None leak in {fname}")
+            if fname != "02_score_vs_cost.svg":
+                self.assertIn("data:image/png;base64,", svg_text, f"Expected embedded company logos in {fname}")
+
+    def test_github_pages_site_builder_article_homepage_and_links(self) -> None:
+        from viz.build_pages import build_pages_site
+
+        out_dir = self.scratch / "site"
+        written = build_pages_site(repo_root=REPO_ROOT, out_dir=out_dir)
+        self.assertEqual(
+            set(written.keys()),
+            {"index.html", "explorer.html", "technical-report.html", "methodology.html"},
+        )
+        self.assertTrue((out_dir / ".nojekyll").is_file())
+
+        # Root homepage MUST render ARTICLE.md (NOT interactive explorer!)
+        home_html = (out_dir / "index.html").read_text(encoding="utf-8")
+        self.assertIn("article_charts/01_overall_score.png", home_html)
+        self.assertIn("href=\"explorer.html\"", home_html)
+        self.assertIn("href=\"technical-report.html\"", home_html)
+        self.assertIn("href=\"methodology.html\"", home_html)
+        self.assertNotIn("live-pareto-svg", home_html)
+
+        # Interactive explorer lives at explorer.html AND report/index.html
+        exp_html = (out_dir / "explorer.html").read_text(encoding="utf-8")
+        self.assertIn("live-pareto-svg", exp_html)
+        self.assertIn("AEC Open Bench", exp_html)
+        self.assertTrue((out_dir / "report" / "index.html").is_file())
+        self.assertTrue((out_dir / "og-preview.png").is_file())
+
+        # Every built page includes Open Graph & Twitter Card metadata with absolute og-preview.png
+        for page_name in ("index.html", "explorer.html", "technical-report.html", "methodology.html"):
+            page_txt = (out_dir / page_name).read_text(encoding="utf-8")
+            self.assertIn('property="og:image" content="https://johnsonshi.com/aec-open-bench/og-preview.png"', page_txt)
+            self.assertIn('name="twitter:card" content="summary_large_image"', page_txt)
+
+        # Technical report & methodology render cleanly with zero broken local assets
+        for page_name in ("index.html", "technical-report.html", "methodology.html"):
+            page_txt = (out_dir / page_name).read_text(encoding="utf-8")
+            for src in re.findall(r'<img[^>]+src="([^"]+)"', page_txt):
+                if src.startswith(("http://", "https://", "data:")):
+                    continue
+                self.assertTrue(
+                    (out_dir / src).is_file(),
+                    f"Broken image src {src!r} in {page_name}",
+                )
+            for href in re.findall(r'<a[^>]+href="([^"]+)"', page_txt):
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                clean = href.split("#", 1)[0]
+                if clean in ("", "./"):
+                    continue
+                self.assertTrue(
+                    (out_dir / clean).exists(),
+                    f"Broken internal link {href!r} in {page_name}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
