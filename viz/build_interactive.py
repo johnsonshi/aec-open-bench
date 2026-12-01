@@ -751,9 +751,9 @@ def build_interactive_html(
     let getX, xLabel, fmtX, titleTxt;
     if (state.xmode === "speed") {{
       getX = m => m.performance.e2e_task_sec;
-      xLabel = "Median End-to-End Time per Task (seconds, log scale)";
+      xLabel = "Single-Agent Replay Time per Task (c=1, seconds, log scale)";
       fmtX = v => isNum(v) ? (v >= 10 ? v.toFixed(0) + "s" : v.toFixed(1) + "s") : "N/A";
-      titleTxt = "Live Pareto Explorer: AEC Index vs. End-to-End Speed";
+      titleTxt = "Live Pareto Explorer: AEC Index vs. Single-Agent Replay Time";
     }} else if (state.xmode === "proxy") {{
       getX = m => m.tokens.compute_proxy;
       xLabel = "Compute Proxy (Eff. Active Params B × Mean OutTok/Task, log scale)";
@@ -761,7 +761,7 @@ def build_interactive_html(
       titleTxt = "Live Pareto Explorer: AEC Index vs. Compute Proxy";
     }} else {{
       getX = m => cost100(m, state.tier, state.util);
-      xLabel = `Self-Hosted Cost per 100 AEC Tasks (${{tierObj.label}} $${{tierObj.rate.toFixed(2)}}/hr @ ${{utilPct}}% util, log scale)`;
+      xLabel = `Self-Hosted Replay Cost per 100 AEC Tasks (${{tierObj.label}} $${{tierObj.rate.toFixed(2)}}/hr @ ${{utilPct}}% util, log scale)`;
       fmtX = fmtUsd;
       titleTxt = `Live Pareto Explorer: AEC Index vs. $/100 Tasks (${{tierObj.label}} @ ${{utilPct}}%)`;
     }}

@@ -911,7 +911,7 @@ class SVGCanvas:
             (ARCH_DENSE, "Dense"),
             (ARCH_SPARSE_MOE, "Sparse MoE"),
             (ARCH_LOOPED_MOE, "Looped MoE"),
-            (ARCH_QUANTIZED_100B_MOE, "Quantized 100B+ MoE (W4A16)"),
+            (ARCH_QUANTIZED_100B_MOE, "Quantized MoE (FP8/W4A16)"),
         ]
         for arch, label in items:
             self.add(svg_marker(cx + 6.0, y - 3.5, arch, "#475569", size=5.0))

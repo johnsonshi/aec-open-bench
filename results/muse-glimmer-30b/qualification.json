@@ -1,0 +1,108 @@
+{
+  "profile_id": "muse-glimmer-30b",
+  "served_model_id": "muse-glimmer-30b",
+  "observed_max_model_len": 65536,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": true,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "native_tool_calling",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": true,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "",
+    "answer_preview": "",
+    "reasoning_preview": "Inspect this architectural floorplan drawing. Briefly state how many rooms and door openings are visible.\n\nThe drawing shows a big rectangle with a partition. Let's parse: outer rectangle. Inside left side has a vertical wall dividing left ",
+    "recommended_reasoning_handling": "server_parser"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.02483166503952816,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "muse-glimmer-30b",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.6929698176681995e-6,
+      "details": {
+        "target_max_model_len": 65536,
+        "observed_max_model_len": 65536,
+        "reduced_context": false
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 4.86735497,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.278681071,
+        "ttfa_s": null,
+        "completion_tokens": 128,
+        "finish_reason": "length",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": true,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "",
+          "answer_preview": "",
+          "reasoning_preview": "Inspect this architectural floorplan drawing. Briefly state how many rooms and door openings are visible.\n\nThe drawing shows a big rectangle with a partition. Let's parse: outer rectangle. Inside left side has a vertical wall dividing left ",
+          "recommended_reasoning_handling": "server_parser"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 2.374373932,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 63,
+        "ttft_s": 0.164909865,
+        "prompt_tokens": 73,
+        "completion_tokens": 64,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": true,
+      "latency_s": 5.653855725016911,
+      "details": {
+        "http_status": 200,
+        "tool_call_count": 1,
+        "parsed_arguments": {
+          "room_id": "A-101",
+          "width_m": 4.5,
+          "length_m": 6.0
+        },
+        "finish_reason": "tool_calls",
+        "mode": "non_streaming"
+      },
+      "error": null
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 2.404242792,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-12-01T11:50:27Z"
+}

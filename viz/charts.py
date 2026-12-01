@@ -427,10 +427,10 @@ def chart_02_hero_pareto_speed(warehouse: dict[str, Any]) -> str:
     canvas = SVGCanvas(
         width=w,
         height=h,
-        title="AEC Open Intelligence Index vs. End-to-End Time per Task",
+        title="AEC Open Intelligence Index vs. Agent Replay End-to-End Time",
         subtitle=(
-            "Macro-balanced index (0–100, k=3 repeats) vs. median end-to-end latency per task "
-            "(seconds, log scale, c=1) · Interactive 60s studio turn threshold · Up-left is better"
+            "Macro-balanced index (0–100, k=3 repeats) vs. Layer C c=1 multi-turn AEC trajectory replay E2E time "
+            "(seconds, log scale) · ≤ 60s fast-replay reference · Up-left is better"
         ),
         direction_badge="↖ Faster & smarter",
     )
@@ -479,7 +479,7 @@ def chart_02_hero_pareto_speed(warehouse: dict[str, Any]) -> str:
         obs = canvas.add_pill(
             x60 - 6.0,
             py + 12.0,
-            "≤ 60s Interactive Studio",
+            "≤ 60s Fast Agent Replay",
             bg=COLORS["positive_bg"],
             border=COLORS["positive_border"],
             ink=COLORS["positive"],
@@ -528,7 +528,7 @@ def chart_02_hero_pareto_speed(warehouse: dict[str, Any]) -> str:
     canvas.add_axes_l_spines(px, py, pw, ph)
     canvas.add(
         f'<text x="{px + pw * 0.5:.2f}" y="{py + ph + 44.0:.2f}" text-anchor="middle" class="axis-title">'
-        f'Median End-to-End Time per Task (seconds, log scale)</text>'
+        f'Single-Agent Replay Time per Task (c=1, seconds, log scale)</text>'
     )
     canvas.add(
         f'<text transform="translate(26,{py + ph * 0.5:.2f}) rotate(-90)" text-anchor="middle" class="axis-title">'

@@ -1585,6 +1585,9 @@ class TestVizSystem(unittest.TestCase):
                 "profile_id": "qwen3.5-122b-gptq-int4",
                 "model_name": "Qwen3.5-122B-A10B (GPTQ-Int4)",
                 "lab": "Alibaba Qwen",
+                "arch_kind": "quantized_100b_moe",
+                "total_params_b": 122.0,
+                "precision": "GPTQ-Int4",
                 "hf_repository": "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
                 "loaded_vram_gib": 73.45,
                 "max_model_len": 32768,
@@ -1811,6 +1814,91 @@ class TestVizSystem(unittest.TestCase):
             self.assertNotIn(">None<", txt, f"None leak in partial {fname}")
         p_html = build_html(wh_partial, charts_dir=p_charts, output_path=self.scratch / "partial_index.html")
         self.assertIn("Partial-One-Bench", p_html)
+
+    def test_infeasible_recipe_metadata_validation(self) -> None:
+        import sys
+        from unittest import mock
+
+        from viz.warehouse import (
+            _build_infeasible_record,
+            _load_recipe_metadata_fallback,
+        )
+
+        recipes_dir = self.scratch / "recipes"
+        recipes_dir.mkdir(parents=True, exist_ok=True)
+
+        # Valid recipe loads cleanly via PyYAML
+        valid_yaml = (
+            "profile_id: demo-moe\n"
+            "arch_kind: sparse_moe\n"
+            "total_params_b: 29.7\n"
+            "loaded_vram_gib: 55.27\n"
+            "precision: BF16\n"
+        )
+        (recipes_dir / "demo-moe.yaml").write_text(valid_yaml, encoding="utf-8")
+        loaded = _load_recipe_metadata_fallback("demo-moe", recipes_dir=recipes_dir)
+        self.assertAlmostEqual(loaded["total_params_b"], 29.7)
+        self.assertEqual(loaded["arch_kind"], "sparse_moe")
+        self.assertEqual(loaded["precision"], "BF16")
+
+        # Missing PyYAML raises RuntimeError explicitly (never silently produces 0B!)
+        with mock.patch.dict(sys.modules, {"yaml": None}):
+            with self.assertRaises(RuntimeError):
+                _load_recipe_metadata_fallback("demo-moe", recipes_dir=recipes_dir)
+
+        # Missing recipe raises RuntimeError (never returns {})
+        with self.assertRaises(RuntimeError):
+            _load_recipe_metadata_fallback("does-not-exist", recipes_dir=recipes_dir)
+
+        # Malformed YAML (standalone and alongside valid metadata) raises RuntimeError
+        bad_yaml_cases = {
+            "bad-yaml": "profile_id: [unclosed\n",
+            "bad-yaml-with-valid-meta": (
+                "arch_kind: dense\n"
+                "total_params_b: 14.0\n"
+                "precision: BF16\n"
+                "broken_field: [unclosed\n"
+            ),
+            "bad-collection": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: BF16\nextra: [x] trailing [y]\n",
+        }
+        for name, body in bad_yaml_cases.items():
+            (recipes_dir / f"{name}.yaml").write_text(body, encoding="utf-8")
+            with self.assertRaises(RuntimeError, msg=f"Expected RuntimeError for {name}"):
+                _load_recipe_metadata_fallback(name, recipes_dir=recipes_dir)
+
+        # NaN, inf, <= 0, bool total_params_b, and invalid arch_kind/precision/VRAM lists all raise RuntimeError
+        bad_cases = {
+            "nan-params": "arch_kind: dense\ntotal_params_b: .nan\nprecision: BF16\n",
+            "inf-params": "arch_kind: dense\ntotal_params_b: .inf\nprecision: BF16\n",
+            "zero-params": "arch_kind: dense\ntotal_params_b: 0\nprecision: BF16\n",
+            "bool-params": "arch_kind: dense\ntotal_params_b: true\nprecision: BF16\n",
+            "bad-arch": "arch_kind: [dense]\ntotal_params_b: 14.0\nprecision: BF16\n",
+            "bad-prec": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: 16\n",
+            "nan-vram": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: BF16\nloaded_vram_gib: .nan\n",
+            "null-vram": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: BF16\nloaded_vram_gib: null\n",
+            "overflow-params": f"arch_kind: dense\ntotal_params_b: {'9' * 400}\nprecision: BF16\n",
+            "list-vram": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: BF16\nloaded_vram_gib: [55.0]\n",
+            "block-list-vram": "arch_kind: dense\ntotal_params_b: 14.0\nprecision: BF16\nloaded_vram_gib:\n  - 55.0\n",
+        }
+        for name, body in bad_cases.items():
+            (recipes_dir / f"{name}.yaml").write_text(body, encoding="utf-8")
+            with self.assertRaises(RuntimeError, msg=f"Expected RuntimeError for {name}"):
+                _load_recipe_metadata_fallback(name, recipes_dir=recipes_dir)
+
+        # Invalid explicit overrides in raw infeasible.json must raise RuntimeError (never masked by recipe!)
+        huge_int = 1 << 20000
+        bad_overrides = [
+            {"profile_id": "deepseek-vl2", "total_params_b": float("nan")},
+            {"profile_id": "deepseek-vl2", "total_params_b": huge_int},
+            {"profile_id": "deepseek-vl2", "loaded_vram_gib": float("nan")},
+            {"profile_id": "deepseek-vl2", "loaded_vram_gib": huge_int},
+            {"profile_id": "deepseek-vl2", "loaded_vram_gib": None},
+            {"profile_id": "deepseek-vl2", "quantization": []},
+            {"profile_id": "deepseek-vl2", "arch_kind": ""},
+        ]
+        for override in bad_overrides:
+            with self.assertRaises(RuntimeError):
+                _build_infeasible_record(override, fallback_profile_id="deepseek-vl2")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="AEC Open Intelligence Index vs. Self-Hosted Cost per 100 Tasks">
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #64748B; }
+      .section-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .axis-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .tick { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; fill: #64748B; }
+      .footer { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748B; }
+    ]]></style>
+    <pattern id="hatch-infeasible" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="2"/>
+    </pattern>
+    
+  </defs>
+  <!-- Outer Pure-White Card -->
+  <rect x="0.5" y="0.5" width="1199" height="689" rx="12" ry="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="40" class="title">AEC Open Intelligence Index vs. Self-Hosted Cost per 100 Tasks</text>
+  <text x="32" y="61" class="subtitle">Macro-balanced index (0–100, k=3 repeats) vs. $/100 tasks on 1× A100 80GB · PAYG $4.15/hr @ 50% util (whisker to 3-Yr RI $1.54/hr) · Up-left is better</text>
+  <rect x="1061.81" y="22.00" width="106.19" height="22.0" rx="11.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="1114.90" y="36.50" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#334155">↖ Up-left is better</text>
+  <!-- Plot Content -->
+  <circle cx="38.00" cy="88.50" r="5.00" fill="#475569" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="48.00" y="92.00" class="sans" font-size="10.5" fill="#334155">Dense</text>
+  <polygon points="98.90,82.60 104.80,88.50 98.90,94.40 93.00,88.50" fill="#475569" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="108.90" y="92.00" class="sans" font-size="10.5" fill="#334155">Sparse MoE</text>
+  <polygon points="191.80,81.40 193.62,85.99 198.56,86.31 194.75,89.46 195.98,94.24 191.80,91.60 187.63,94.24 188.85,89.46 185.05,86.31 189.98,85.99" fill="#475569" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <text x="201.80" y="92.00" class="sans" font-size="10.5" fill="#334155">Looped MoE</text>
+  <polygon points="284.70,82.60 290.60,88.50 284.70,94.40 278.80,88.50" fill="#FFFFFF" stroke="#475569" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="294.70" y="92.00" class="sans" font-size="10.5" fill="#334155">Quantized MoE (FP8/W4A16)</text>
+  <line x1="459.79" y1="88.50" x2="479.79" y2="88.50" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="485.79" y="92.00" class="sans" font-size="10.5" font-weight="600" fill="#4F46E5">Pareto frontier</text>
+  <line x1="582.75" y1="88.50" x2="600.75" y2="88.50" stroke="#64748B" stroke-width="1.6"/><line x1="582.75" y1="85.00" x2="582.75" y2="92.00" stroke="#64748B" stroke-width="1.6"/><circle cx="600.75" cy="88.50" r="3.2" fill="#64748B"/>
+  <text x="608.75" y="92.00" class="sans" font-size="10.5" fill="#64748B">3-Yr RI ← PAYG @ 50% util</text>
+  <circle cx="36.50" cy="110.50" r="4.0" fill="#2563EB"/><text x="45.00" y="114.00" class="sans" font-size="10.5" fill="#334155">Google</text>
+  <circle cx="97.78" cy="110.50" r="4.0" fill="#0F766E"/><text x="106.28" y="114.00" class="sans" font-size="10.5" fill="#334155">Meta</text>
+  <circle cx="149.51" cy="110.50" r="4.0" fill="#E11D48"/><text x="158.01" y="114.00" class="sans" font-size="10.5" fill="#334155">StepFun</text>
+  <circle cx="217.83" cy="110.50" r="4.0" fill="#7C3AED"/><text x="226.33" y="114.00" class="sans" font-size="10.5" fill="#334155">Alibaba Qwen</text>
+  <circle cx="313.45" cy="110.50" r="4.0" fill="#059669"/><text x="321.95" y="114.00" class="sans" font-size="10.5" fill="#334155">Z.ai GLM</text>
+  <circle cx="387.76" cy="110.50" r="4.0" fill="#DC2626"/><text x="396.26" y="114.00" class="sans" font-size="10.5" fill="#334155">Mistral</text>
+  <circle cx="452.30" cy="110.50" r="4.0" fill="#EA580C"/><text x="460.80" y="114.00" class="sans" font-size="10.5" fill="#334155">Xiaomi MiMo</text>
+  <circle cx="545.08" cy="110.50" r="4.0" fill="#4F46E5"/><text x="553.58" y="114.00" class="sans" font-size="10.5" fill="#334155">Thinking Machines</text>
+  <circle cx="665.59" cy="110.50" r="4.0" fill="#0891B2"/><text x="674.09" y="114.00" class="sans" font-size="10.5" fill="#334155">Shanghai AI Lab</text>
+  <circle cx="774.33" cy="110.50" r="4.0" fill="#CA8A04"/><text x="782.83" y="114.00" class="sans" font-size="10.5" fill="#334155">Moonshot Kimi</text>
+  <rect x="86.00" y="134.00" width="1076.00" height="444.00" rx="6.0" fill="#F8FAFC" stroke="none"/>
+  <line x1="132.16" y1="134.00" x2="132.16" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="205.90" y1="134.00" x2="205.90" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="309.83" y1="134.00" x2="309.83" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="349.34" y1="134.00" x2="349.34" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="383.57" y1="134.00" x2="383.57" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="413.76" y1="134.00" x2="413.76" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="722.38" y1="134.00" x2="722.38" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="796.12" y1="134.00" x2="796.12" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="900.05" y1="134.00" x2="900.05" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="939.57" y1="134.00" x2="939.57" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="973.80" y1="134.00" x2="973.80" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="1003.99" y1="134.00" x2="1003.99" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="263.10" y1="134.00" x2="263.10" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="263.10" y="598.00" text-anchor="middle" class="tick">$0.50</text>
+  <line x1="440.77" y1="134.00" x2="440.77" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="440.77" y="598.00" text-anchor="middle" class="tick">$1.00</text>
+  <line x1="618.45" y1="134.00" x2="618.45" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="618.45" y="598.00" text-anchor="middle" class="tick">$2.00</text>
+  <line x1="853.32" y1="134.00" x2="853.32" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="853.32" y="598.00" text-anchor="middle" class="tick">$5.00</text>
+  <line x1="1030.99" y1="134.00" x2="1030.99" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="1030.99" y="598.00" text-anchor="middle" class="tick">$10.0</text>
+  <line x1="86.00" y1="578.00" x2="1162.00" y2="578.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="76.00" y="581.50" text-anchor="end" class="tick">10</text>
+  <line x1="86.00" y1="467.00" x2="1162.00" y2="467.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="76.00" y="470.50" text-anchor="end" class="tick">20</text>
+  <line x1="86.00" y1="356.00" x2="1162.00" y2="356.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="76.00" y="359.50" text-anchor="end" class="tick">30</text>
+  <line x1="86.00" y1="245.00" x2="1162.00" y2="245.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="76.00" y="248.50" text-anchor="end" class="tick">40</text>
+  <line x1="86.00" y1="134.00" x2="1162.00" y2="134.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="76.00" y="137.50" text-anchor="end" class="tick">50</text>
+  <line x1="86.00" y1="134.00" x2="86.00" y2="578.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="86.00" y1="578.00" x2="1162.00" y2="578.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="624.00" y="622.00" text-anchor="middle" class="axis-title">Self-Hosted Cost per 100 Completed AEC Tasks (USD, log scale · 50% GPU utilization)</text>
+  <text transform="translate(26,356.00) rotate(-90)" text-anchor="middle" class="axis-title">AEC Open Intelligence Index (0–100)</text>
+  <g><rect x="100.00" y="146.00" width="147.67" height="20.50" rx="10.25" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/><text x="173.83" y="159.93" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#3730A3">↖ Most attractive quadrant</text></g>
+  <polyline points="454.67,480.78 559.84,410.00 644.58,305.54 819.41,297.58 986.35,244.95 1013.35,241.06" fill="none" stroke="#4F46E5" stroke-width="2.0" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+  <g opacity="0.62"><line x1="759.28" y1="241.06" x2="1013.35" y2="241.06" stroke="#2563EB" stroke-width="1.8"/><line x1="759.28" y1="237.06" x2="759.28" y2="245.06" stroke="#2563EB" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="732.29" y1="244.95" x2="986.35" y2="244.95" stroke="#0F766E" stroke-width="1.8"/><line x1="732.29" y1="240.95" x2="732.29" y2="248.95" stroke="#0F766E" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="565.34" y1="297.58" x2="819.41" y2="297.58" stroke="#E11D48" stroke-width="1.8"/><line x1="565.34" y1="293.58" x2="565.34" y2="301.58" stroke="#E11D48" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="751.81" y1="301.45" x2="1005.87" y2="301.45" stroke="#2563EB" stroke-width="1.8"/><line x1="751.81" y1="297.45" x2="751.81" y2="305.45" stroke="#2563EB" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="390.52" y1="305.54" x2="644.58" y2="305.54" stroke="#7C3AED" stroke-width="1.8"/><line x1="390.52" y1="301.54" x2="390.52" y2="309.54" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="717.04" y1="312.02" x2="971.11" y2="312.02" stroke="#7C3AED" stroke-width="1.8"/><line x1="717.04" y1="308.02" x2="717.04" y2="316.02" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="688.71" y1="332.86" x2="942.77" y2="332.86" stroke="#059669" stroke-width="1.8"/><line x1="688.71" y1="328.86" x2="688.71" y2="336.86" stroke="#059669" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="410.11" y1="335.01" x2="664.17" y2="335.01" stroke="#0F766E" stroke-width="1.8"/><line x1="410.11" y1="331.01" x2="410.11" y2="339.01" stroke="#0F766E" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="603.47" y1="341.01" x2="857.54" y2="341.01" stroke="#059669" stroke-width="1.8"/><line x1="603.47" y1="337.01" x2="603.47" y2="345.01" stroke="#059669" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="690.74" y1="349.14" x2="944.81" y2="349.14" stroke="#7C3AED" stroke-width="1.8"/><line x1="690.74" y1="345.14" x2="690.74" y2="353.14" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="594.56" y1="352.37" x2="848.62" y2="352.37" stroke="#DC2626" stroke-width="1.8"/><line x1="594.56" y1="348.37" x2="594.56" y2="356.37" stroke="#DC2626" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="780.92" y1="358.69" x2="1034.99" y2="358.69" stroke="#7C3AED" stroke-width="1.8"/><line x1="780.92" y1="354.69" x2="780.92" y2="362.69" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="510.00" y1="386.45" x2="764.06" y2="386.45" stroke="#EA580C" stroke-width="1.8"/><line x1="510.00" y1="382.45" x2="510.00" y2="390.45" stroke="#EA580C" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="494.87" y1="390.45" x2="748.93" y2="390.45" stroke="#7C3AED" stroke-width="1.8"/><line x1="494.87" y1="386.45" x2="494.87" y2="394.45" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="563.82" y1="400.09" x2="817.88" y2="400.09" stroke="#4F46E5" stroke-width="1.8"/><line x1="563.82" y1="396.09" x2="563.82" y2="404.09" stroke="#4F46E5" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="497.40" y1="403.80" x2="751.46" y2="403.80" stroke="#7C3AED" stroke-width="1.8"/><line x1="497.40" y1="399.80" x2="497.40" y2="407.80" stroke="#7C3AED" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="305.77" y1="410.00" x2="559.84" y2="410.00" stroke="#0891B2" stroke-width="1.8"/><line x1="305.77" y1="406.00" x2="305.77" y2="414.00" stroke="#0891B2" stroke-width="1.8"/></g>
+  <g opacity="0.62"><line x1="200.61" y1="480.78" x2="454.67" y2="480.78" stroke="#CA8A04" stroke-width="1.8"/><line x1="200.61" y1="476.78" x2="200.61" y2="484.78" stroke="#CA8A04" stroke-width="1.8"/></g>
+  <circle cx="1013.35" cy="241.06" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <circle cx="1013.35" cy="241.06" r="7.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT | Index 40.4 | PAYG $9.33/100 tasks</title></circle>
+  <circle cx="986.35" cy="244.95" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <circle cx="986.35" cy="244.95" r="7.00" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B | Index 40.0 | PAYG $8.40/100 tasks</title></circle>
+  <circle cx="819.41" cy="297.58" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <circle cx="819.41" cy="297.58" r="7.00" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B | Index 35.3 | PAYG $4.38/100 tasks</title></circle>
+  <polygon points="1005.87,294.14 1013.19,301.45 1005.87,308.77 998.56,301.45" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT | Index 34.9 | PAYG $9.07/100 tasks</title></polygon>
+  <circle cx="644.58" cy="305.54" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="644.58,297.28 652.84,305.54 644.58,313.80 636.32,305.54" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) | Index 34.5 | PAYG $2.21/100 tasks</title></polygon>
+  <circle cx="971.11" cy="312.02" r="6.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) | Index 34.0 | PAYG $7.92/100 tasks</title></circle>
+  <polygon points="942.77,325.54 950.09,332.86 942.77,340.17 935.46,332.86" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit | Index 32.1 | PAYG $7.09/100 tasks</title></polygon>
+  <polygon points="664.17,327.69 671.49,335.01 664.17,342.33 656.86,335.01" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 | Index 31.9 | PAYG $2.39/100 tasks</title></polygon>
+  <circle cx="857.54" cy="341.01" r="6.20" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash | Index 31.4 | PAYG $5.08/100 tasks</title></circle>
+  <circle cx="944.81" cy="349.14" r="6.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) | Index 30.6 | PAYG $7.14/100 tasks</title></circle>
+  <circle cx="848.62" cy="352.37" r="6.20" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 | Index 30.3 | PAYG $4.91/100 tasks</title></circle>
+  <circle cx="1034.99" cy="358.69" r="6.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 | Index 29.8 | PAYG $10.2/100 tasks</title></circle>
+  <circle cx="764.06" cy="386.45" r="6.20" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B | Index 27.3 | PAYG $3.53/100 tasks</title></circle>
+  <polygon points="748.93,383.14 756.25,390.45 748.93,397.77 741.61,390.45" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) | Index 26.9 | PAYG $3.33/100 tasks</title></polygon>
+  <polygon points="817.88,391.29 820.14,396.98 826.26,397.37 821.54,401.28 823.06,407.21 817.88,403.94 812.71,407.21 814.23,401.28 809.51,397.37 815.62,396.98" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini | Index 26.0 | PAYG $4.35/100 tasks</title></polygon>
+  <circle cx="751.46" cy="403.80" r="6.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B | Index 25.7 | PAYG $3.36/100 tasks</title></circle>
+  <circle cx="559.84" cy="410.00" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="559.84,401.74 568.10,410.00 559.84,418.26 551.58,410.00" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF | Index 25.1 | PAYG $1.59/100 tasks</title></polygon>
+  <circle cx="454.67" cy="480.78" r="11.0" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="454.67,472.52 462.93,480.78 454.67,489.04 446.41,480.78" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 | Index 18.8 | PAYG $1.06/100 tasks</title></polygon>
+  <rect x="1027.85" y="227.31" width="80.53" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="1031.85" y="239.31" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">Gemma 4 31B</text>
+  <text x="1031.85" y="251.31" class="mono" font-size="9.5" fill="#64748B">40.4 · $9.33</text>
+  <rect x="854.36" y="231.20" width="117.49" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="858.36" y="243.20" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">Muse-Glimmer-30B</text>
+  <text x="858.36" y="255.20" class="mono" font-size="9.5" fill="#64748B">40.0 · $8.40</text>
+  <rect x="833.91" y="278.21" width="85.15" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="837.91" y="290.21" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">Step3-VL-10B</text>
+  <text x="837.91" y="302.21" class="mono" font-size="9.5" fill="#64748B">35.3 · $4.38</text>
+  <rect x="1020.35" y="285.79" width="106.78" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="1024.35" y="297.79" class="sans" font-size="11.0" font-weight="600" fill="#334155">Gemma 4 26B-A4B</text>
+  <text x="1024.35" y="309.79" class="mono" font-size="9.5" fill="#64748B">34.9 · $9.07</text>
+  <rect x="659.08" y="278.27" width="118.53" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="663.08" y="290.27" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">Qwen3.6-35B (Fast)</text>
+  <text x="663.08" y="302.27" class="mono" font-size="9.5" fill="#64748B">34.5 · $2.21</text>
+  <line x1="971.11" y1="312.02" x2="1041.73" y2="321.45" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="1041.73" y="321.45" width="113.27" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="1045.73" y="333.45" class="sans" font-size="11.0" font-weight="600" fill="#334155">Qwen3.8-27B (Fast)</text>
+  <text x="1045.73" y="345.45" class="mono" font-size="9.5" fill="#64748B">34.0 · $7.92</text>
+  <rect x="948.11" y="320.00" width="89.51" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="952.11" y="332.00" class="sans" font-size="11.0" font-weight="600" fill="#334155">GLM-4.6V AWQ</text>
+  <text x="952.11" y="344.00" class="mono" font-size="9.5" fill="#64748B">32.1 · $7.09</text>
+  <rect x="675.22" y="344.04" width="83.02" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="679.22" y="356.04" class="sans" font-size="11.0" font-weight="600" fill="#334155">Llama 4 Scout</text>
+  <text x="679.22" y="368.04" class="mono" font-size="9.5" fill="#64748B">31.9 · $2.39</text>
+  <rect x="747.88" y="311.46" width="96.66" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="751.88" y="323.46" class="sans" font-size="11.0" font-weight="600" fill="#334155">GLM-4.6V-Flash</text>
+  <text x="751.88" y="335.46" class="mono" font-size="9.5" fill="#64748B">31.4 · $5.08</text>
+  <line x1="944.81" y1="349.14" x2="964.96" y2="368.44" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="964.96" y="368.44" width="109.53" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="968.96" y="380.44" class="sans" font-size="11.0" font-weight="600" fill="#334155">Qwen3.8-27B (Thk)</text>
+  <text x="968.96" y="392.44" class="mono" font-size="9.5" fill="#64748B">30.6 · $7.14</text>
+  <rect x="800.80" y="362.49" width="91.71" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="804.80" y="374.49" class="sans" font-size="11.0" font-weight="600" fill="#334155">Ministral-3-14B</text>
+  <text x="804.80" y="386.49" class="mono" font-size="9.5" fill="#64748B">30.3 · $4.91</text>
+  <line x1="1034.99" y1="358.69" x2="1051.08" y2="400.94" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="1051.08" y="400.94" width="103.92" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="1055.08" y="412.94" class="sans" font-size="11.0" font-weight="600" fill="#334155">Qwen3.8-27B FP8</text>
+  <text x="1055.08" y="424.94" class="mono" font-size="9.5" fill="#64748B">29.8 · $10.2</text>
+  <line x1="764.06" y1="386.45" x2="827.79" y2="395.00" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="827.79" y="395.00" width="84.23" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="831.79" y="407.00" class="sans" font-size="11.0" font-weight="600" fill="#334155">MiMo-v2.6-9B</text>
+  <text x="831.79" y="419.00" class="mono" font-size="9.5" fill="#64748B">27.3 · $3.53</text>
+  <line x1="748.93" y1="390.45" x2="748.93" y2="413.50" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="683.86" y="413.50" width="109.53" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="687.86" y="425.50" class="sans" font-size="11.0" font-weight="600" fill="#334155">Qwen3.6-35B (Thk)</text>
+  <text x="687.86" y="437.50" class="mono" font-size="9.5" fill="#64748B">26.9 · $3.33</text>
+  <line x1="817.88" y1="400.09" x2="848.88" y2="427.50" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="848.88" y="427.50" width="83.90" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="852.88" y="439.50" class="sans" font-size="11.0" font-weight="600" fill="#334155">Inkling-2-Mini</text>
+  <text x="852.88" y="451.50" class="mono" font-size="9.5" fill="#64748B">26.0 · $4.35</text>
+  <line x1="751.46" y1="403.80" x2="720.46" y2="403.80" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="641.78" y="376.49" width="78.68" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="645.78" y="388.49" class="sans" font-size="11.0" font-weight="600" fill="#334155">Qwen3.5-9B</text>
+  <text x="645.78" y="400.49" class="mono" font-size="9.5" fill="#64748B">25.7 · $3.36</text>
+  <rect x="574.34" y="409.72" width="100.98" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="578.34" y="421.72" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">InternVL3.5-30B</text>
+  <text x="578.34" y="433.72" class="mono" font-size="9.5" fill="#64748B">25.1 · $1.59</text>
+  <rect x="469.17" y="467.03" width="83.42" height="27.50" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="473.17" y="479.03" class="sans" font-size="11.0" font-weight="700" fill="#0F172A">Kimi-VL-A3B</text>
+  <text x="473.17" y="491.03" class="mono" font-size="9.5" fill="#64748B">18.8 · $1.06</text>
+  <g><rect x="32" y="632.00" width="14" height="10" rx="2" fill="url(#hatch-infeasible)" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2,1"/><text x="52" y="640.50" class="sans" font-size="10.5" fill="#64748B">Infeasible on 1× A100 80GB vLLM: DeepSeek-VL2 (startup), ERNIE-4.5-VL-28B-A3B-Thinking (startup), MiniCPM-V-4.7-35B-A3B-FP8 (startup)</text></g>
+  <!-- Methodology Footer Stamp -->
+  <line x1="32" y1="652.00" x2="1168" y2="652.00" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="672.00" class="footer">AEC-Open-Bench v1.0 · vLLM on 1× A100 80GB (SM 8.0) · Azure centralus compute reference</text>
+  <text x="1168" y="672.00" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">open-weight · single-GPU envelope</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "enable_thinking": false,
+  "model": "internvl3.5-30b-a3b-hf",
+  "sampling": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "enable_thinking": false,
+    "extra_body": {},
+    "max_tokens": 4096,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "send_chat_template_kwargs": true,
+    "temperature": 0.6,
+    "top_k": 40,
+    "top_p": 0.95
+  }
+}

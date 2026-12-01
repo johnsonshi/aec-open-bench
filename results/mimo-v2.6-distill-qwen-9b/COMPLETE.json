@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "mimo-v2.6-distill-qwen-9b",
+  "model_name": "MiMo-V2.6-Distill-Qwen-9B",
+  "lab": "Xiaomi MiMo",
+  "hf_repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+  "hf_revision": "4ebd5043",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": true,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "skipped_cached",
+    "aecv_bench": "skipped_cached",
+    "floorplanqa_fresh": "completed",
+    "nomic_aec": "completed",
+    "nomic_counterfactual": "completed",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 16.01,
+    "vllm_startup_sec": 140.11,
+    "qualification_sec": 4.11,
+    "archsibench_sec": 0.0,
+    "aecv_bench_sec": 0.0,
+    "floorplanqa_fresh_sec": 1530.56,
+    "nomic_aec_sec": 1156.25,
+    "nomic_counterfactual_sec": 316.7,
+    "perf_sec": 418.57,
+    "total_wall_sec": 3585.96,
+    "total_gpu_sec": 3566.3
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-12-01T06:33:09.271288+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "benchmark": "nomic-ai/aec-bench",
+  "agent_harness": "pinned_stirrup_protocol_v1",
+  "model": "qwen3.5-9b",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "workers": 8,
+  "max_turns": 15,
+  "trial_timeout_sec": 240.0,
+  "cmd_timeout_sec": 60.0,
+  "max_model_len": 65536,
+  "compaction_fraction": 0.7,
+  "sampling": {
+    "temperature": 0.6,
+    "max_tokens": 6144,
+    "top_p": 0.95,
+    "top_k": 20,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "network_isolation": "unshare_net",
+  "require_net_isolation": true,
+  "manifest_sha256": "95762d6bb1fb3dbd4deaecd406a65ebc2bf7605aef0baf7f02cbea6d39ca5833",
+  "started_at": "2026-12-01T09:53:36.575897+00:00"
+}

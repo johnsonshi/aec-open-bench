@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Compute Proxy Efficiency &amp; Multimodal Token Economy">
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #64748B; }
+      .section-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .axis-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .tick { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; fill: #64748B; }
+      .footer { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748B; }
+    ]]></style>
+    <pattern id="hatch-infeasible" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="2"/>
+    </pattern>
+    
+  </defs>
+  <!-- Outer Pure-White Card -->
+  <rect x="0.5" y="0.5" width="1199" height="699" rx="12" ry="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="40" class="title">Compute Proxy Efficiency &amp; Multimodal Token Economy</text>
+  <text x="32" y="61" class="subtitle">Left: AEC Index vs. Compute Proxy (Eff. Active Params B × Mean OutTok/Task, log-X) · Right: Mean Tokens per Task Breakdown (Input Text, Image, Reasoning, Answer)</text>
+  <rect x="1056.66" y="22.00" width="111.34" height="22.0" rx="11.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="1112.33" y="36.50" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#334155">Compute Efficiency</text>
+  <!-- Plot Content -->
+  <circle cx="38.00" cy="88.50" r="5.00" fill="#475569" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="48.00" y="92.00" class="sans" font-size="10.5" fill="#334155">Dense</text>
+  <polygon points="98.90,82.60 104.80,88.50 98.90,94.40 93.00,88.50" fill="#475569" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="108.90" y="92.00" class="sans" font-size="10.5" fill="#334155">Sparse MoE</text>
+  <polygon points="191.80,81.40 193.62,85.99 198.56,86.31 194.75,89.46 195.98,94.24 191.80,91.60 187.63,94.24 188.85,89.46 185.05,86.31 189.98,85.99" fill="#475569" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <text x="201.80" y="92.00" class="sans" font-size="10.5" fill="#334155">Looped MoE</text>
+  <polygon points="284.70,82.60 290.60,88.50 284.70,94.40 278.80,88.50" fill="#FFFFFF" stroke="#475569" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="294.70" y="92.00" class="sans" font-size="10.5" fill="#334155">Quantized MoE (FP8/W4A16)</text>
+  <line x1="459.79" y1="88.50" x2="479.79" y2="88.50" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="485.79" y="92.00" class="sans" font-size="10.5" font-weight="600" fill="#4F46E5">Pareto frontier</text>
+  <rect x="696.00" y="83" width="11" height="11" rx="2" fill="#94A3B8"/><text x="711.00" y="92" class="sans" font-size="10.2" fill="#334155">Input Text</text>
+  <rect x="768.25" y="83" width="11" height="11" rx="2" fill="#0EA5E9"/><text x="783.25" y="92" class="sans" font-size="10.2" fill="#334155">Image</text>
+  <rect x="820.81" y="83" width="11" height="11" rx="2" fill="#6366F1"/><text x="835.81" y="92" class="sans" font-size="10.2" fill="#334155">Reasoning</text>
+  <rect x="893.66" y="83" width="11" height="11" rx="2" fill="#10B981"/><text x="908.66" y="92" class="sans" font-size="10.2" fill="#334155">Answer</text>
+  <text x="78.00" y="126.00" class="section-title">AEC Index vs. Compute Proxy (B-Params × OutTok)</text>
+  <rect x="78.00" y="136.00" width="560.00" height="472.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <line x1="105.06" y1="136.00" x2="105.06" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="122.56" y1="136.00" x2="122.56" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="136.86" y1="136.00" x2="136.86" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="148.94" y1="136.00" x2="148.94" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="159.42" y1="136.00" x2="159.42" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="168.65" y1="136.00" x2="168.65" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="231.28" y1="136.00" x2="231.28" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="285.63" y1="136.00" x2="285.63" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="303.13" y1="136.00" x2="303.13" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="317.43" y1="136.00" x2="317.43" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="329.52" y1="136.00" x2="329.52" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="339.99" y1="136.00" x2="339.99" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="349.23" y1="136.00" x2="349.23" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="411.85" y1="136.00" x2="411.85" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="466.21" y1="136.00" x2="466.21" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="483.71" y1="136.00" x2="483.71" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="498.01" y1="136.00" x2="498.01" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="510.10" y1="136.00" x2="510.10" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="520.57" y1="136.00" x2="520.57" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="529.81" y1="136.00" x2="529.81" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="592.43" y1="136.00" x2="592.43" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="1.5,3" opacity="0.45"/>
+  <line x1="82.50" y1="136.00" x2="82.50" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="82.50" y="626.00" text-anchor="middle" class="tick">300</text>
+  <line x1="176.92" y1="136.00" x2="176.92" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="176.92" y="626.00" text-anchor="middle" class="tick">1.0K</text>
+  <line x1="263.07" y1="136.00" x2="263.07" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="263.07" y="626.00" text-anchor="middle" class="tick">3.0K</text>
+  <line x1="357.49" y1="136.00" x2="357.49" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="357.49" y="626.00" text-anchor="middle" class="tick">10.0K</text>
+  <line x1="443.65" y1="136.00" x2="443.65" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="443.65" y="626.00" text-anchor="middle" class="tick">30.0K</text>
+  <line x1="538.07" y1="136.00" x2="538.07" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="538.07" y="626.00" text-anchor="middle" class="tick">100K</text>
+  <line x1="624.23" y1="136.00" x2="624.23" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="624.23" y="626.00" text-anchor="middle" class="tick">300K</text>
+  <line x1="78.00" y1="608.00" x2="638.00" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="611.50" text-anchor="end" class="tick">10</text>
+  <line x1="78.00" y1="491.50" x2="638.00" y2="491.50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="495.00" text-anchor="end" class="tick">20</text>
+  <line x1="78.00" y1="375.00" x2="638.00" y2="375.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="378.50" text-anchor="end" class="tick">30</text>
+  <line x1="78.00" y1="258.50" x2="638.00" y2="258.50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="262.00" text-anchor="end" class="tick">40</text>
+  <line x1="78.00" y1="142.00" x2="638.00" y2="142.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="145.50" text-anchor="end" class="tick">50</text>
+  <line x1="78.00" y1="136.00" x2="78.00" y2="608.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="78.00" y1="608.00" x2="638.00" y2="608.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="358.00" y="648.00" text-anchor="middle" class="axis-title">Compute Proxy = Eff. Active Params (B) × Mean Output Tokens/Task (log scale)</text>
+  <text transform="translate(24,372.00) rotate(-90)" text-anchor="middle" class="axis-title">AEC Open Intelligence Index (0–100)</text>
+  <g><rect x="90.00" y="146.00" width="135.60" height="20.00" rx="10.00" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/><text x="157.80" y="159.50" text-anchor="middle" class="sans" font-size="10.0" font-weight="600" fill="#3730A3">↖ More compute-efficient</text></g>
+  <polyline points="128.71,431.68 250.34,322.04 435.98,317.75 481.93,313.69 514.44,254.37" fill="none" stroke="#4F46E5" stroke-width="2.0" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+  <circle cx="514.44" cy="254.37" r="10.5" fill="#4F46E5" fill-opacity="0.11"/>
+  <circle cx="514.44" cy="254.37" r="6.60" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="535.05" cy="258.45" r="5.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="481.93" cy="313.69" r="10.5" fill="#4F46E5" fill-opacity="0.11"/>
+  <circle cx="481.93" cy="313.69" r="6.60" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="435.98" cy="317.75" r="10.5" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="435.98,309.96 443.77,317.75 435.98,325.54 428.19,317.75" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <circle cx="250.34" cy="322.04" r="10.5" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="250.34,314.25 258.13,322.04 250.34,329.83 242.56,322.04" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <circle cx="392.60" cy="328.84" r="5.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <polygon points="455.02,343.87 461.86,350.71 455.02,357.55 448.17,350.71" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <polygon points="266.04,346.13 272.88,352.97 266.04,359.81 259.20,352.97" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <circle cx="446.12" cy="359.27" r="5.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="579.58" cy="367.80" r="5.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="339.69" cy="371.19" r="5.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="577.63" cy="377.82" r="5.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="435.59" cy="406.96" r="5.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <polygon points="423.32,404.32 430.16,411.16 423.32,418.00 416.47,411.16" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <polygon points="449.83,413.04 451.95,418.37 457.67,418.73 453.25,422.39 454.68,427.94 449.83,424.87 444.99,427.94 446.41,422.39 442.00,418.73 447.72,418.37" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <circle cx="501.68" cy="425.16" r="5.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <circle cx="128.71" cy="431.68" r="10.5" fill="#4F46E5" fill-opacity="0.11"/>
+  <polygon points="128.71,423.89 136.50,431.68 128.71,439.46 120.92,431.68" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <polygon points="168.00,499.12 174.84,505.97 168.00,512.81 161.15,505.97" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <rect x="425.68" y="241.37" width="75.26" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="429.68" y="252.57" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Gemma 4 31B</text>
+  <text x="429.68" y="263.87" class="mono" font-size="8.8" fill="#64748B">31.3B×2.4K</text>
+  <rect x="526.30" y="222.45" width="104.70" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="530.30" y="233.65" class="sans" font-size="10.2" font-weight="600" fill="#334155">Muse-Glimmer-30B</text>
+  <text x="530.30" y="244.95" class="mono" font-size="8.8" fill="#64748B">29.8B×3.2K</text>
+  <line x1="481.93" y1="313.69" x2="495.43" y2="303.75" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="495.43" y="277.75" width="79.54" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="499.43" y="288.95" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Step3-VL-10B</text>
+  <text x="499.43" y="300.25" class="mono" font-size="8.8" fill="#64748B">10.2B×4.8K</text>
+  <rect x="320.33" y="285.67" width="104.18" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="324.33" y="296.87" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Gemma 4 26B-A4B</text>
+  <text x="324.33" y="308.17" class="mono" font-size="8.8" fill="#64748B">4.0B×6.8K</text>
+  <rect x="126.35" y="309.04" width="110.49" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="130.35" y="320.24" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Qwen3.6-35B (Fast)</text>
+  <text x="130.35" y="331.54" class="mono" font-size="8.8" fill="#64748B">3.0B×850</text>
+  <rect x="273.49" y="315.84" width="105.61" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="277.49" y="327.04" class="sans" font-size="10.2" font-weight="600" fill="#334155">Qwen3.8-27B (Fast)</text>
+  <text x="277.49" y="338.34" class="mono" font-size="8.8" fill="#64748B">27.8B×563</text>
+  <rect x="468.52" y="338.54" width="83.58" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="472.52" y="349.74" class="sans" font-size="10.2" font-weight="600" fill="#334155">GLM-4.6V AWQ</text>
+  <text x="472.52" y="361.04" class="mono" font-size="8.8" fill="#64748B">12.0B×2.9K</text>
+  <rect x="174.98" y="339.97" width="77.56" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="178.98" y="351.17" class="sans" font-size="10.2" font-weight="600" fill="#334155">Llama 4 Scout</text>
+  <text x="178.98" y="362.47" class="mono" font-size="8.8" fill="#64748B">17.0B×183</text>
+  <line x1="446.12" y1="359.27" x2="476.86" y2="369.76" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="476.86" y="369.76" width="90.21" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="480.86" y="380.96" class="sans" font-size="10.2" font-weight="600" fill="#334155">GLM-4.6V-Flash</text>
+  <text x="480.86" y="392.26" class="mono" font-size="8.8" fill="#64748B">10.3B×3.0K</text>
+  <line x1="579.58" y1="367.80" x2="579.58" y2="334.01" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="528.51" y="308.01" width="102.15" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="532.51" y="319.21" class="sans" font-size="10.2" font-weight="600" fill="#334155">Qwen3.8-27B (Thk)</text>
+  <text x="532.51" y="330.51" class="mono" font-size="8.8" fill="#64748B">27.8B×6.1K</text>
+  <rect x="242.59" y="377.26" width="85.62" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="246.59" y="388.46" class="sans" font-size="10.2" font-weight="600" fill="#334155">Ministral-3-14B</text>
+  <text x="246.59" y="399.76" class="mono" font-size="8.8" fill="#64748B">14.0B×569</text>
+  <line x1="577.63" y1="377.82" x2="577.63" y2="400.24" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="534.06" y="400.24" width="96.94" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="538.06" y="411.44" class="sans" font-size="10.2" font-weight="600" fill="#334155">Qwen3.8-27B FP8</text>
+  <text x="538.06" y="422.74" class="mono" font-size="8.8" fill="#64748B">27.8B×6.0K</text>
+  <line x1="435.59" y1="406.96" x2="404.09" y2="416.96" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="325.41" y="416.96" width="78.69" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="329.41" y="428.16" class="sans" font-size="10.2" font-weight="600" fill="#334155">MiMo-v2.6-9B</text>
+  <text x="329.41" y="439.46" class="mono" font-size="8.8" fill="#64748B">9.4B×2.9K</text>
+  <line x1="423.32" y1="411.16" x2="459.41" y2="435.29" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="459.41" y="435.29" width="102.15" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="463.41" y="446.49" class="sans" font-size="10.2" font-weight="600" fill="#334155">Qwen3.6-35B (Thk)</text>
+  <text x="463.41" y="457.79" class="mono" font-size="8.8" fill="#64748B">3.0B×7.7K</text>
+  <line x1="449.83" y1="421.28" x2="413.05" y2="409.73" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="334.67" y="383.73" width="78.38" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="338.67" y="394.93" class="sans" font-size="10.2" font-weight="600" fill="#334155">Inkling-2-Mini</text>
+  <text x="338.67" y="406.23" class="mono" font-size="8.8" fill="#64748B">5.4B×6.0K</text>
+  <line x1="501.68" y1="425.16" x2="533.18" y2="465.58" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="533.18" y="465.58" width="67.98" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="537.18" y="476.78" class="sans" font-size="10.2" font-weight="600" fill="#334155">Qwen3.5-9B</text>
+  <text x="537.18" y="488.08" class="mono" font-size="8.8" fill="#64748B">9.7B×6.5K</text>
+  <rect x="142.21" y="418.68" width="94.22" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="146.21" y="429.88" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">InternVL3.5-30B</text>
+  <text x="146.21" y="441.18" class="mono" font-size="8.8" fill="#64748B">3.6B×150</text>
+  <rect x="181.50" y="492.97" width="74.61" height="26.00" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="185.50" y="504.17" class="sans" font-size="10.2" font-weight="600" fill="#334155">Kimi-VL-A3B</text>
+  <text x="185.50" y="515.47" class="mono" font-size="8.8" fill="#64748B">2.8B×319</text>
+  <text x="696.00" y="126.00" class="section-title">Mean Token Economy per Task</text>
+  <rect x="848.00" y="136.00" width="320.00" height="472.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <line x1="852.00" y1="136.00" x2="852.00" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="852.00" y="626.00" text-anchor="middle" class="tick">0.0</text>
+  <line x1="940.00" y1="136.00" x2="940.00" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="940.00" y="626.00" text-anchor="middle" class="tick">20.0K</text>
+  <line x1="1028.00" y1="136.00" x2="1028.00" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="1028.00" y="626.00" text-anchor="middle" class="tick">40.0K</text>
+  <line x1="1116.00" y1="136.00" x2="1116.00" y2="608.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="1116.00" y="626.00" text-anchor="middle" class="tick">60.0K</text>
+  <line x1="848.00" y1="136.00" x2="848.00" y2="608.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="848.00" y1="608.00" x2="1168.00" y2="608.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="1008.00" y="648.00" text-anchor="middle" class="axis-title">Mean Tokens / Task (Input + Image + Reasoning + Answer)</text>
+  <circle cx="704.00" cy="149.11" r="4.60" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="152.61" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Gemma 4 31B</text>
+  <rect x="852.00" y="141.77" width="34.19" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="886.19" y="141.77" width="10.40" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="902.59" y="152.61" class="mono" font-size="10" font-weight="600" fill="#334155">10.1K</text>
+  <circle cx="704.00" cy="175.33" r="4.60" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="178.83" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Muse-Glimmer-30B</text>
+  <rect x="852.00" y="167.99" width="76.07" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="928.07" y="167.99" width="14.21" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="948.27" y="178.83" class="mono" font-size="10" font-weight="600" fill="#334155">20.5K</text>
+  <circle cx="704.00" cy="201.56" r="4.60" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="205.06" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Step3-VL-10B</text>
+  <rect x="852.00" y="194.21" width="96.11" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="948.11" y="194.21" width="21.09" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="975.20" y="205.06" class="mono" font-size="10" font-weight="600" fill="#334155">26.6K</text>
+  <polygon points="704.00,222.35 709.43,227.78 704.00,233.21 698.57,227.78" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="231.28" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Gemma 4 26B-A4B</text>
+  <rect x="852.00" y="220.44" width="72.68" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="924.68" y="220.44" width="29.92" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="960.60" y="231.28" class="mono" font-size="10" font-weight="600" fill="#334155">23.3K</text>
+  <polygon points="704.00,248.57 709.43,254.00 704.00,259.43 698.57,254.00" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="257.50" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.6-35B (Fast)</text>
+  <rect x="852.00" y="246.66" width="129.90" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="981.90" y="246.66" width="3.74" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="991.64" y="257.50" class="mono" font-size="10" font-weight="600" fill="#334155">30.4K</text>
+  <circle cx="704.00" cy="280.22" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="283.72" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.8-27B (Fast)</text>
+  <rect x="852.00" y="272.88" width="125.91" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="977.91" y="272.88" width="2.48" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="986.38" y="283.72" class="mono" font-size="10" font-weight="600" fill="#334155">29.2K</text>
+  <polygon points="704.00,301.02 709.43,306.44 704.00,311.87 698.57,306.44" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="309.94" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">GLM-4.6V AWQ</text>
+  <rect x="852.00" y="299.10" width="9.55" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="861.55" y="299.10" width="12.72" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="880.27" y="309.94" class="mono" font-size="10" font-weight="600" fill="#334155">5.1K</text>
+  <polygon points="704.00,327.24 709.43,332.67 704.00,338.09 698.57,332.67" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="336.17" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Llama 4 Scout</text>
+  <rect x="852.00" y="325.32" width="8.63" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="860.63" y="325.32" width="0.81" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="867.43" y="336.17" class="mono" font-size="10" font-weight="600" fill="#334155">2.1K</text>
+  <circle cx="704.00" cy="358.89" r="4.60" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="362.39" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">GLM-4.6V-Flash</text>
+  <rect x="852.00" y="351.55" width="13.67" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="865.67" y="351.55" width="13.23" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="884.90" y="362.39" class="mono" font-size="10" font-weight="600" fill="#334155">6.1K</text>
+  <circle cx="704.00" cy="385.11" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="388.61" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.8-27B (Thk)</text>
+  <rect x="852.00" y="377.77" width="80.75" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="932.75" y="377.77" width="26.87" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="965.62" y="388.61" class="mono" font-size="10" font-weight="600" fill="#334155">24.5K</text>
+  <circle cx="704.00" cy="411.33" r="4.60" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="414.83" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Ministral-3-14B</text>
+  <rect x="852.00" y="403.99" width="82.45" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="934.45" y="403.99" width="2.50" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="942.96" y="414.83" class="mono" font-size="10" font-weight="600" fill="#334155">19.3K</text>
+  <circle cx="704.00" cy="437.56" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="441.06" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.8-27B FP8</text>
+  <rect x="852.00" y="430.21" width="74.41" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="926.41" y="430.21" width="26.21" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="958.62" y="441.06" class="mono" font-size="10" font-weight="600" fill="#334155">22.9K</text>
+  <circle cx="704.00" cy="463.78" r="4.60" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="467.28" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">MiMo-v2.6-9B</text>
+  <rect x="852.00" y="456.44" width="152.53" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="1004.53" y="456.44" width="12.67" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="1023.20" y="467.28" class="mono" font-size="10" font-weight="600" fill="#334155">37.5K</text>
+  <polygon points="704.00,484.57 709.43,490.00 704.00,495.43 698.57,490.00" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="493.50" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.6-35B (Thk)</text>
+  <rect x="852.00" y="482.66" width="119.18" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="971.18" y="482.66" width="33.95" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="1011.13" y="493.50" class="mono" font-size="10" font-weight="600" fill="#334155">34.8K</text>
+  <polygon points="704.00,509.69 705.68,513.91 710.21,514.20 706.71,517.10 707.84,521.51 704.00,519.07 700.16,521.51 701.29,517.10 697.79,514.20 702.32,513.91" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="519.72" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Inkling-2-Mini</text>
+  <rect x="852.00" y="508.88" width="147.35" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="999.35" y="508.88" width="26.45" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="1031.80" y="519.72" class="mono" font-size="10" font-weight="600" fill="#334155">39.5K</text>
+  <circle cx="704.00" cy="542.44" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="716.00" y="545.94" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Qwen3.5-9B</text>
+  <rect x="852.00" y="535.10" width="141.48" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="993.48" y="535.10" width="28.67" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="1028.14" y="545.94" class="mono" font-size="10" font-weight="600" fill="#334155">38.7K</text>
+  <polygon points="704.00,563.24 709.43,568.67 704.00,574.09 698.57,568.67" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="572.17" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">InternVL3.5-30B</text>
+  <rect x="852.00" y="561.32" width="11.12" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="863.12" y="561.32" width="0.66" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="869.78" y="572.17" class="mono" font-size="10" font-weight="600" fill="#334155">2.7K</text>
+  <polygon points="704.00,589.46 709.43,594.89 704.00,600.32 698.57,594.89" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="716.00" y="598.39" class="sans" font-size="10.6" font-weight="600" fill="#0F172A">Kimi-VL-A3B</text>
+  <rect x="852.00" y="587.55" width="4.80" height="14.68" fill="#94A3B8" stroke="#FFFFFF" stroke-width="0.8"/>
+  <rect x="856.80" y="587.55" width="1.40" height="14.68" fill="#10B981" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="864.20" y="598.39" class="mono" font-size="10" font-weight="600" fill="#334155">1.4K</text>
+  <!-- Methodology Footer Stamp -->
+  <line x1="32" y1="662.00" x2="1168" y2="662.00" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="682.00" class="footer">AEC-Open-Bench v1.0 · vLLM on 1× A100 80GB (SM 8.0) · Azure centralus compute reference</text>
+  <text x="1168" y="682.00" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">open-weight · single-GPU envelope</text>
+</svg>

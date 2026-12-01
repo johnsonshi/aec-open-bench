@@ -1,0 +1,228 @@
+{
+  "blanked_truncated_count": 0,
+  "blanked_truncated_rate": 0.0,
+  "macro_acc": 0.5032679738562091,
+  "macro_acc_blanked": 0.5032679738562091,
+  "macro_blanked_ci95": [
+    0.43464052287581695,
+    0.5686274509803921
+  ],
+  "macro_blanked_se": 0.03449590950332825,
+  "macro_ci95": [
+    0.43464052287581695,
+    0.5686274509803921
+  ],
+  "macro_se": 0.03449590950332825,
+  "manifest": {
+    "hf_revision": "96c8aeef3f17cb73be511b29310767f8a13ff8a4",
+    "manifest_sha256": "20773f59b4c663c42b6f436bbea3762a6563aa037e4ddca7449d01eb2d601136",
+    "mode": "stratified_102"
+  },
+  "n_attempts": 306,
+  "n_items": 102,
+  "per_subtask": {
+    "Absolute_Distance": {
+      "accuracy": 0.38888888888888884,
+      "accuracy_blanked": 0.38888888888888884,
+      "n_items": 6,
+      "population_size": 200
+    },
+    "Composition_Completion": {
+      "accuracy": 0.2222222222222222,
+      "accuracy_blanked": 0.2222222222222222,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Different_Angle": {
+      "accuracy": 0.611111111111111,
+      "accuracy_blanked": 0.611111111111111,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Different_Dimensional": {
+      "accuracy": 0.7222222222222222,
+      "accuracy_blanked": 0.7222222222222222,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Drawing_to_Real_Scene": {
+      "accuracy": 0.5,
+      "accuracy_blanked": 0.5,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Functional_Speculation": {
+      "accuracy": 0.8333333333333334,
+      "accuracy_blanked": 0.8333333333333334,
+      "n_items": 6,
+      "population_size": 50
+    },
+    "Grouping_by_Use": {
+      "accuracy": 0.27777777777777773,
+      "accuracy_blanked": 0.27777777777777773,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Optimizing_Spatial_Use": {
+      "accuracy": 0.2222222222222222,
+      "accuracy_blanked": 0.2222222222222222,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Relative_Distance": {
+      "accuracy": 0.7222222222222222,
+      "accuracy_blanked": 0.7222222222222222,
+      "n_items": 6,
+      "population_size": 400
+    },
+    "Relative_Position": {
+      "accuracy": 0.3333333333333333,
+      "accuracy_blanked": 0.3333333333333333,
+      "n_items": 6,
+      "population_size": 300
+    },
+    "Relative_Size": {
+      "accuracy": 0.5555555555555555,
+      "accuracy_blanked": 0.5555555555555555,
+      "n_items": 6,
+      "population_size": 450
+    },
+    "Room_to_Room": {
+      "accuracy": 0.4444444444444444,
+      "accuracy_blanked": 0.4444444444444444,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Route_Planning": {
+      "accuracy": 0.49999999999999994,
+      "accuracy_blanked": 0.49999999999999994,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Same_Dimensional": {
+      "accuracy": 0.49999999999999994,
+      "accuracy_blanked": 0.49999999999999994,
+      "n_items": 6,
+      "population_size": 100
+    },
+    "Spatial_Scale": {
+      "accuracy": 0.38888888888888884,
+      "accuracy_blanked": 0.38888888888888884,
+      "n_items": 6,
+      "population_size": 200
+    },
+    "Spatial_Semantics_to_Real_Scene": {
+      "accuracy": 0.9444444444444443,
+      "accuracy_blanked": 0.9444444444444443,
+      "n_items": 6,
+      "population_size": 150
+    },
+    "Topological_Depth": {
+      "accuracy": 0.38888888888888884,
+      "accuracy_blanked": 0.38888888888888884,
+      "n_items": 6,
+      "population_size": 100
+    }
+  },
+  "pop_weighted_acc": 0.5101851851851852,
+  "pop_weighted_acc_blanked": 0.5101851851851852,
+  "pop_weighted_blanked_ci95": [
+    0.4212962962962963,
+    0.5953703703703703
+  ],
+  "pop_weighted_blanked_se": 0.04423038175247654,
+  "pop_weighted_ci95": [
+    0.4212962962962963,
+    0.5953703703703703
+  ],
+  "pop_weighted_se": 0.04423038175247654,
+  "position_prior_chi2": {
+    "chi2": 3.05396825396825,
+    "df": 3,
+    "expected": {
+      "A": 105.0,
+      "B": 84.00000000000001,
+      "C": 63.0,
+      "D": 54.0
+    },
+    "observed": {
+      "A": 97,
+      "B": 96,
+      "C": 65,
+      "D": 48
+    },
+    "p_value": 0.38337894927139193,
+    "total_pred": 306
+  },
+  "probes": {
+    "option_permutation": {
+      "acc_orig": 0.5098039215686274,
+      "acc_perm": 0.3137254901960784,
+      "accuracy_drop": 0.19607843137254904,
+      "accuracy_drop_ci95": [
+        0.058823529411764774,
+        0.31372549019607854
+      ],
+      "accuracy_ratio": 1.6250000000000002,
+      "accuracy_ratio_ci95": [
+        1.1873579545454545,
+        2.3333333333333335
+      ],
+      "flip_count": 26,
+      "image_option_flip_rate": 0.5,
+      "n_paired": 51,
+      "option_permutation_flip_rate": 0.5098039215686274,
+      "position_prior_chi2": {
+        "chi2": 3.023148148148148,
+        "df": 3,
+        "expected": {
+          "A": 27.0,
+          "B": 24.0,
+          "C": 27.0,
+          "D": 24.0
+        },
+        "observed": {
+          "A": 29,
+          "B": 30,
+          "C": 24,
+          "D": 19
+        },
+        "p_value": 0.38806993859441896,
+        "total_pred": 102
+      },
+      "text_option_flip_rate": 0.5128205128205128
+    },
+    "rotation_90": {
+      "acc_orig": 0.48148148148148145,
+      "acc_rot90": 0.25925925925925924,
+      "accuracy_drop": 0.2222222222222222,
+      "accuracy_drop_ci95": [
+        0.037037037037037035,
+        0.40740740740740744
+      ],
+      "accuracy_ratio": 1.8571428571428572,
+      "accuracy_ratio_ci95": [
+        1.1111111111111112,
+        3.5
+      ],
+      "flip_count": 14,
+      "n_paired": 27,
+      "rotation_flip_rate": 0.5185185185185185
+    }
+  },
+  "repeat_metrics": {
+    "instability_gap": 0.39215686274509803,
+    "k": 3,
+    "n_items": 102,
+    "pass_at_1": 0.5032679738562091,
+    "pass_at_k": 0.696078431372549,
+    "pass_count_histogram": {
+      "0": 31,
+      "1": 19,
+      "2": 21,
+      "3": 31
+    },
+    "pass_pow_k": 0.30392156862745096,
+    "repeat_sd": 0.03443024102239456
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-01T11:50:27Z",
+  "client_id": "direct-sse-no-retry-v1",
+  "endpoint_base_url": "http://127.0.0.1:8000/v1",
+  "prefix_caching_enabled": false,
+  "apc_safe_sm80": true,
+  "nomic_policy": "native_tool_calling",
+  "output_policy": "ignore_eos_exact",
+  "telemetry_interval_ms": 1000,
+  "pricing_snapshot_ref": "infra/azure-centralus-pricing-2026-11-29.json"
+}

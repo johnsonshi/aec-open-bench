@@ -1,0 +1,23 @@
+{
+  "benchmark": "floorplanqa_fresh",
+  "chat_template_kwargs": {},
+  "dataset_sha256": "2b9163b20cf27660dce90fb2b1426acbf985c236a065e764512b48d6a342b71b",
+  "enable_thinking": true,
+  "extra_body": {},
+  "k_all": false,
+  "max_tokens": 12288,
+  "presence_penalty": null,
+  "repeat_subset_size": 40,
+  "repetition_penalty": null,
+  "run_id": "floorplanqa-fresh-v1",
+  "seed": "2026-11-29",
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "temperature": 0.7,
+  "top_k": 40,
+  "top_p": 0.95,
+  "total_items": 80
+}

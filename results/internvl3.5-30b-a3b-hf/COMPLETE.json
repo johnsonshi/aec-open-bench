@@ -1,0 +1,40 @@
+{
+  "schema_version": "orchestrator_complete_v1",
+  "status": "completed",
+  "profile_id": "internvl3.5-30b-a3b-hf",
+  "model_name": "InternVL3.5-30B-A3B-HF",
+  "lab": "Shanghai AI Lab",
+  "hf_repository": "OpenGVLab/InternVL3_5-30B-A3B-HF",
+  "hf_revision": "647fbc96",
+  "qualification": {
+    "core_passed": true,
+    "q5a_passed": false,
+    "q5b_passed": true
+  },
+  "benchmark_statuses": {
+    "archsibench": "completed",
+    "aecv_bench": "completed",
+    "floorplanqa_fresh": "completed",
+    "nomic_aec": "tool_calling_unsupported",
+    "nomic_counterfactual": "tool_calling_unsupported",
+    "perf": "completed"
+  },
+  "timings_sec": {
+    "vllm_download_sec": 24.01,
+    "vllm_startup_sec": 78.08,
+    "qualification_sec": 2.12,
+    "archsibench_sec": 195.56,
+    "aecv_bench_sec": 52.54,
+    "floorplanqa_fresh_sec": 356.88,
+    "nomic_aec_sec": 0.0,
+    "nomic_counterfactual_sec": 0.0,
+    "perf_sec": 360.46,
+    "total_wall_sec": 1073.11,
+    "total_gpu_sec": 1045.64
+  },
+  "teardown": {
+    "gpu_drained": true,
+    "gpu_memory_used_mib": 0.0
+  },
+  "completed_at": "2026-12-01T07:07:21.162417+00:00"
+}

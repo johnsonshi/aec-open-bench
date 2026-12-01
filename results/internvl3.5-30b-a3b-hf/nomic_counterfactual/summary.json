@@ -1,0 +1,6 @@
+{
+  "schema_version": "nomic_counterfactual_summary_v1",
+  "status": "tool_calling_unsupported",
+  "model": "internvl3.5-30b-a3b-hf",
+  "generated_at": "2026-12-01T07:01:19.258173+00:00"
+}

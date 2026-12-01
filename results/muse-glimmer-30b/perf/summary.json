@@ -1,0 +1,1240 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-01T12:19:31Z",
+  "client_id": "direct-sse-no-retry-v1",
+  "profile_id": "muse-glimmer-30b",
+  "model_name": "Muse-Glimmer-30B",
+  "lab": "Meta",
+  "arch_kind": "dense",
+  "effective_active_params_b": 29.8,
+  "status": "completed",
+  "output_policy": "ignore_eos_exact",
+  "qualification_status": "skipped",
+  "pricing_rates_usd_per_hour": {
+    "payg": 4.15,
+    "savings_plan_1yr": 3.45446,
+    "reserved_1yr": 2.713128,
+    "savings_plan_3yr": 2.560135,
+    "reserved_3yr": 1.540259,
+    "spot": 0.84328
+  },
+  "power_summary": {
+    "phase_id": "suite_total",
+    "duration_s": 1021.612785817,
+    "interval_ms": 1000,
+    "sample_count": 1021,
+    "valid_power_samples": 1021,
+    "mean_power_w": 296.8163938575999,
+    "p95_power_w": 306.63,
+    "max_power_w": 369.14,
+    "energy_joules": 303116.78273301694,
+    "max_memory_mib": 74412.0,
+    "mean_gpu_util_pct": 99.33398628795298,
+    "max_temperature_c": 77.0,
+    "coverage_ratio": 0.9997627577812603,
+    "power_field_used": "power.draw",
+    "graceful": true,
+    "failure_code": null
+  },
+  "layers": {
+    "A": {
+      "shapes": {
+        "sheet_1": {
+          "status": "ok",
+          "target_prompt_tokens": 2000,
+          "num_images": 1,
+          "max_tokens": 512,
+          "warmup_requests": 1,
+          "measured_requests": 3,
+          "succeeded_requests": 3,
+          "error_rate": 0.0,
+          "ttft_s": {
+            "mean": 0.813739745,
+            "p25": 0.8118399295000001,
+            "p50": 0.812537865,
+            "p95": 0.8170392249,
+            "max": 0.817539376
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_tps": {
+            "mean": 25.83480415154297,
+            "p25": 25.817666609352962,
+            "p50": 25.81865822336518,
+            "p95": 25.86403713466721,
+            "max": 25.869079235922992
+          },
+          "output_tps": {
+            "mean": 24.84618259544439,
+            "p25": 24.844174029578816,
+            "p50": 24.846718645460168,
+            "p95": 24.849851619004003,
+            "max": 24.85019972717554
+          },
+          "e2e_s": {
+            "mean": 20.606787715,
+            "p25": 20.6048994295,
+            "p50": 20.606342725,
+            "p95": 20.610142129899998,
+            "max": 20.610564286
+          },
+          "prompt_tokens_median": 2567.0,
+          "completion_tokens_median": 512.0,
+          "power": {
+            "phase_id": "layerA_sheet_1",
+            "duration_s": 61.830217546,
+            "interval_ms": 1000,
+            "sample_count": 62,
+            "valid_power_samples": 62,
+            "mean_power_w": 297.0916647399492,
+            "p95_power_w": 306.63,
+            "max_power_w": 307.69,
+            "energy_joules": 18219.02380204644,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 99.8225806451613,
+            "max_temperature_c": 74.0,
+            "coverage_ratio": 0.999701584714848,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        "sheet_5": {
+          "status": "ok",
+          "target_prompt_tokens": 16000,
+          "num_images": 5,
+          "max_tokens": 512,
+          "warmup_requests": 1,
+          "measured_requests": 3,
+          "succeeded_requests": 3,
+          "error_rate": 0.0,
+          "ttft_s": {
+            "mean": 5.360890490666667,
+            "p25": 5.3578536295,
+            "p50": 5.360457747,
+            "p95": 5.3663135664,
+            "max": 5.366964213
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_tps": {
+            "mean": 25.69231257586888,
+            "p25": 25.691014153947087,
+            "p50": 25.69105932131776,
+            "p95": 25.694524409872997,
+            "max": 25.69490941971247
+          },
+          "output_tps": {
+            "mean": 20.27662600423142,
+            "p25": 20.27473295390218,
+            "p50": 20.2761253455714,
+            "p95": 20.279983428958058,
+            "max": 20.28041210488991
+          },
+          "e2e_s": {
+            "mean": 25.250749825333333,
+            "p25": 25.2487040515,
+            "p50": 25.251372798,
+            "p95": 25.2544945155,
+            "max": 25.254841373
+          },
+          "prompt_tokens_median": 19806.0,
+          "completion_tokens_median": 512.0,
+          "power": {
+            "phase_id": "layerA_sheet_5",
+            "duration_s": 75.760238089,
+            "interval_ms": 1000,
+            "sample_count": 76,
+            "valid_power_samples": 76,
+            "mean_power_w": 299.5026295691652,
+            "p95_power_w": 307.2825,
+            "max_power_w": 311.61,
+            "energy_joules": 22514.90590808355,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 75.0,
+            "coverage_ratio": 0.9986489149904763,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        "sheet_15": {
+          "status": "ok",
+          "target_prompt_tokens": 48000,
+          "num_images": 15,
+          "max_tokens": 512,
+          "warmup_requests": 1,
+          "measured_requests": 3,
+          "succeeded_requests": 3,
+          "error_rate": 0.0,
+          "ttft_s": {
+            "mean": 17.330998799333333,
+            "p25": 17.3272740345,
+            "p50": 17.327445565,
+            "p95": 17.3373480526,
+            "max": 17.338448329
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "decode_tps": {
+            "mean": 25.447140194059912,
+            "p25": 25.446186149136853,
+            "p50": 25.44652101234536,
+            "p95": 25.448795556749964,
+            "max": 25.44904828390603
+          },
+          "output_tps": {
+            "mean": 13.68515002422265,
+            "p25": 13.684528200146563,
+            "p50": 13.686088840995525,
+            "p95": 13.6863631892369,
+            "max": 13.68639367237483
+          },
+          "e2e_s": {
+            "mean": 37.412816494333335,
+            "p25": 37.4098330185,
+            "p50": 37.41024963,
+            "p95": 37.4179300644,
+            "max": 37.418783446
+          },
+          "prompt_tokens_median": 59307.0,
+          "completion_tokens_median": 512.0,
+          "power": {
+            "phase_id": "layerA_sheet_15",
+            "duration_s": 112.24749802,
+            "interval_ms": 1000,
+            "sample_count": 112,
+            "valid_power_samples": 112,
+            "mean_power_w": 298.9502591059567,
+            "p95_power_w": 307.1245,
+            "max_power_w": 315.06,
+            "energy_joules": 33431.74815732682,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 76.0,
+            "coverage_ratio": 0.9997691317895088,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        }
+      }
+    },
+    "B": {
+      "output_policy": "ignore_eos_exact",
+      "levels": [
+        {
+          "concurrency": 1,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 34.455239473,
+          "steady_requests": 2,
+          "succeeded_requests": 2,
+          "error_rate": 0.0,
+          "total_output_tokens": 1024,
+          "aggregate_output_tps": 29.719717977941567,
+          "per_request_output_tps": {
+            "mean": 24.122604461316847,
+            "p25": 24.121475778959336,
+            "p50": 24.122604461316847,
+            "p95": 24.124636089560358,
+            "max": 24.12486182603186
+          },
+          "per_request_decode_tps": {
+            "mean": 25.790001207690448,
+            "p25": 25.78900195333494,
+            "p50": 25.790001207690448,
+            "p95": 25.791799865530365,
+            "max": 25.791999716401467
+          },
+          "ttft_s": {
+            "mean": 1.410570814,
+            "p25": 1.410356298,
+            "p50": 1.410570814,
+            "p95": 1.4109569428,
+            "max": 1.410999846
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 99.70765748559394,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 155.15325934564888,
+              "u_50": 77.57662967282444,
+              "u_80": 48.48539354551527
+            },
+            "savings_plan_1yr": {
+              "u_25": 129.14957307931815,
+              "u_50": 64.57478653965907,
+              "u_80": 40.35924158728692
+            },
+            "reserved_1yr": {
+              "u_25": 101.43389210167268,
+              "u_50": 50.71694605083634,
+              "u_80": 31.698091281772715
+            },
+            "savings_plan_3yr": {
+              "u_25": 95.71404569033079,
+              "u_50": 47.857022845165396,
+              "u_80": 29.91063927822837
+            },
+            "reserved_3yr": {
+              "u_25": 57.58462749071561,
+              "u_50": 28.792313745357806,
+              "u_80": 17.99519609084863
+            },
+            "spot": {
+              "u_25": 31.527142299035855,
+              "u_50": 15.763571149517928,
+              "u_80": 9.852231968448704
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c1",
+            "duration_s": 34.455239473,
+            "interval_ms": 1000,
+            "sample_count": 34,
+            "valid_power_samples": 34,
+            "mean_power_w": 298.06856090501935,
+            "p95_power_w": 301.7345,
+            "max_power_w": 306.46,
+            "energy_joules": 10011.479300222576,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 99.61764705882354,
+            "max_temperature_c": 75.0,
+            "coverage_ratio": 0.9891162526589357,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        {
+          "concurrency": 2,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 36.324232264,
+          "steady_requests": 4,
+          "succeeded_requests": 4,
+          "error_rate": 0.0,
+          "total_output_tokens": 2048,
+          "aggregate_output_tps": 56.38109527313312,
+          "per_request_output_tps": {
+            "mean": 23.1254835277131,
+            "p25": 23.111817782361847,
+            "p50": 23.118620526743147,
+            "p95": 23.164910081983546,
+            "max": 23.173066034455832
+          },
+          "per_request_decode_tps": {
+            "mean": 26.18966549804207,
+            "p25": 26.187696658672632,
+            "p50": 26.18986844386225,
+            "p95": 26.192063480446276,
+            "max": 26.192120029749923
+          },
+          "ttft_s": {
+            "mean": 2.6281745982499998,
+            "p25": 2.6224919275,
+            "p50": 2.6364255764999998,
+            "p95": 2.65523796385,
+            "max": 2.658520393
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 188.93399652667296,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 81.78470263433161,
+              "u_50": 40.892351317165804,
+              "u_80": 25.55771957322862
+            },
+            "savings_plan_1yr": {
+              "u_25": 68.07758647281763,
+              "u_50": 34.038793236408814,
+              "u_80": 21.274245772755503
+            },
+            "reserved_1yr": {
+              "u_25": 53.4680401659949,
+              "u_50": 26.73402008299745,
+              "u_80": 16.708762551873406
+            },
+            "savings_plan_3yr": {
+              "u_25": 50.452983055119155,
+              "u_50": 25.226491527559578,
+              "u_80": 15.766557204724734
+            },
+            "reserved_3yr": {
+              "u_25": 30.354126336109143,
+              "u_50": 15.177063168054572,
+              "u_80": 9.485664480034107
+            },
+            "spot": {
+              "u_25": 16.61865157529618,
+              "u_50": 8.30932578764809,
+              "u_80": 5.193328617280056
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c2",
+            "duration_s": 36.324232264,
+            "interval_ms": 1000,
+            "sample_count": 37,
+            "valid_power_samples": 37,
+            "mean_power_w": 298.41688795893043,
+            "p95_power_w": 306.95,
+            "max_power_w": 308.37,
+            "energy_joules": 10785.069709004636,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 75.0,
+            "coverage_ratio": 0.9997861906084193,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        {
+          "concurrency": 4,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 42.630844866,
+          "steady_requests": 8,
+          "succeeded_requests": 8,
+          "error_rate": 0.0,
+          "total_output_tokens": 4096,
+          "aggregate_output_tps": 96.08066677718467,
+          "per_request_output_tps": {
+            "mean": 20.3454403282729,
+            "p25": 20.003674127096808,
+            "p50": 20.30456728037712,
+            "p95": 22.06480320269161,
+            "max": 22.365704223658533
+          },
+          "per_request_decode_tps": {
+            "mean": 23.928939391188557,
+            "p25": 23.184410614514693,
+            "p50": 23.863424577655707,
+            "p95": 25.249115258904062,
+            "max": 25.250188739095346
+          },
+          "ttft_s": {
+            "mean": 3.858449271,
+            "p25": 3.11228965825,
+            "p50": 3.8194704375,
+            "p95": 5.1216082621000005,
+            "max": 5.150004992
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 322.735983249506,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 47.99208067325847,
+              "u_50": 23.996040336629235,
+              "u_80": 14.997525210393272
+            },
+            "savings_plan_1yr": {
+              "u_25": 39.94860795242035,
+              "u_50": 19.974303976210177,
+              "u_80": 12.483939985131359
+            },
+            "reserved_1yr": {
+              "u_25": 31.37558020551239,
+              "u_50": 15.687790102756194,
+              "u_80": 9.804868814222623
+            },
+            "savings_plan_3yr": {
+              "u_25": 29.606314567333143,
+              "u_50": 14.803157283666572,
+              "u_80": 9.251973302291608
+            },
+            "reserved_3yr": {
+              "u_25": 17.81210462306323,
+              "u_50": 8.906052311531615,
+              "u_80": 5.56628269470726
+            },
+            "spot": {
+              "u_25": 9.75199079280612,
+              "u_50": 4.87599539640306,
+              "u_80": 3.047497122751913
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c4",
+            "duration_s": 42.630844866,
+            "interval_ms": 1000,
+            "sample_count": 42,
+            "valid_power_samples": 42,
+            "mean_power_w": 297.70670691809744,
+            "p95_power_w": 300.77950000000004,
+            "max_power_w": 303.5,
+            "energy_joules": 12451.974260026589,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 75.0,
+            "coverage_ratio": 0.9926238445663368,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        {
+          "concurrency": 8,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 47.436404237,
+          "steady_requests": 11,
+          "succeeded_requests": 11,
+          "error_rate": 0.0,
+          "total_output_tokens": 5632,
+          "aggregate_output_tps": 118.72738017539464,
+          "per_request_output_tps": {
+            "mean": 16.985026060401417,
+            "p25": 14.560422786238732,
+            "p50": 15.602300472636301,
+            "p95": 21.96176515522901,
+            "max": 22.641193759852506
+          },
+          "per_request_decode_tps": {
+            "mean": 20.845555012894117,
+            "p25": 18.86070144731216,
+            "p50": 19.760881638832764,
+            "p95": 25.31268689584731,
+            "max": 25.314632436906837
+          },
+          "ttft_s": {
+            "mean": 6.109339213727273,
+            "p25": 3.5164671,
+            "p50": 5.703795048,
+            "p95": 10.190339414,
+            "max": 10.255327464
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 399.7266953920693,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 38.837807288421324,
+              "u_50": 19.418903644210662,
+              "u_80": 12.136814777631661
+            },
+            "savings_plan_1yr": {
+              "u_25": 32.328590786881904,
+              "u_50": 16.164295393440952,
+              "u_80": 10.102684620900595
+            },
+            "reserved_1yr": {
+              "u_25": 25.390829497065052,
+              "u_50": 12.695414748532526,
+              "u_80": 7.934634217832828
+            },
+            "savings_plan_3yr": {
+              "u_25": 23.95904331622711,
+              "u_50": 11.979521658113555,
+              "u_80": 7.487201036320971
+            },
+            "reserved_3yr": {
+              "u_25": 14.41452583524254,
+              "u_50": 7.20726291762127,
+              "u_80": 4.504539323513293
+            },
+            "spot": {
+              "u_25": 7.8918424410072125,
+              "u_50": 3.9459212205036063,
+              "u_80": 2.4662007628147538
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c8",
+            "duration_s": 47.436404237,
+            "interval_ms": 1000,
+            "sample_count": 48,
+            "valid_power_samples": 48,
+            "mean_power_w": 297.0213937273858,
+            "p95_power_w": 304.414,
+            "max_power_w": 309.6,
+            "energy_joules": 14021.413215806928,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 76.0,
+            "coverage_ratio": 0.999772683592413,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        {
+          "concurrency": 16,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 36.350678049,
+          "steady_requests": 16,
+          "succeeded_requests": 16,
+          "error_rate": 0.0,
+          "total_output_tokens": 8192,
+          "aggregate_output_tps": 225.36030796887323,
+          "per_request_output_tps": {
+            "mean": 11.742131082985924,
+            "p25": 11.632957907641979,
+            "p50": 11.737207072701164,
+            "p95": 11.938757307657383,
+            "max": 11.95847763316972
+          },
+          "per_request_decode_tps": {
+            "mean": 16.864519317146033,
+            "p25": 14.473888462694276,
+            "p50": 16.42215103845317,
+            "p95": 21.454383432076796,
+            "max": 21.46597682035266
+          },
+          "ttft_s": {
+            "mean": 12.4367121008125,
+            "p25": 7.924377404,
+            "p50": 12.497524159000001,
+            "p95": 20.467846864,
+            "max": 20.539504822
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 751.0927071943477,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 20.461061456075033,
+              "u_50": 10.230530728037516,
+              "u_80": 6.3940817050234475
+            },
+            "savings_plan_1yr": {
+              "u_25": 17.031787556036857,
+              "u_50": 8.515893778018429,
+              "u_80": 5.322433611261517
+            },
+            "reserved_1yr": {
+              "u_25": 13.376741866553722,
+              "u_50": 6.688370933276861,
+              "u_80": 4.180231833298038
+            },
+            "savings_plan_3yr": {
+              "u_25": 12.622428812252686,
+              "u_50": 6.311214406126343,
+              "u_80": 3.9445090038289647
+            },
+            "reserved_3yr": {
+              "u_25": 7.594056399342812,
+              "u_50": 3.797028199671406,
+              "u_80": 2.373142624794629
+            },
+            "spot": {
+              "u_25": 4.157687687874446,
+              "u_50": 2.078843843937223,
+              "u_80": 1.2992774024607645
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c16",
+            "duration_s": 36.350678049,
+            "interval_ms": 1000,
+            "sample_count": 36,
+            "valid_power_samples": 36,
+            "mean_power_w": 300.0432647132074,
+            "p95_power_w": 302.68,
+            "max_power_w": 306.42,
+            "energy_joules": 10735.35925782125,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 76.0,
+            "coverage_ratio": 0.9977816129896863,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        },
+        {
+          "concurrency": 32,
+          "output_policy": "ignore_eos_exact",
+          "ramp_seconds": 8.0,
+          "steady_seconds": 64.150702739,
+          "steady_requests": 32,
+          "succeeded_requests": 32,
+          "error_rate": 0.0,
+          "total_output_tokens": 16384,
+          "aggregate_output_tps": 255.39860516663452,
+          "per_request_output_tps": {
+            "mean": 7.273031105782604,
+            "p25": 7.1758175836752764,
+            "p50": 7.262768714697669,
+            "p95": 7.457874026381824,
+            "max": 7.481700741776179
+          },
+          "per_request_decode_tps": {
+            "mean": 11.420993003309182,
+            "p25": 9.01516081521218,
+            "p50": 10.73953528604806,
+            "p95": 16.76666301204333,
+            "max": 16.97788545473611
+          },
+          "ttft_s": {
+            "mean": 23.04158384028125,
+            "p25": 12.81789215225,
+            "p50": 22.9034812845,
+            "p95": 41.5013130479,
+            "max": 42.047473828
+          },
+          "ttfa_s": {
+            "mean": null,
+            "p25": null,
+            "p50": null,
+            "p95": null,
+            "max": null
+          },
+          "throughput_per_kw": 852.322796524892,
+          "cost_per_1m_output_tokens_usd": {
+            "payg": {
+              "u_25": 18.05456653963555,
+              "u_50": 9.027283269817776,
+              "u_80": 5.64205204363611
+            },
+            "savings_plan_1yr": {
+              "u_25": 15.028621187592632,
+              "u_50": 7.514310593796316,
+              "u_80": 4.696444121122697
+            },
+            "reserved_1yr": {
+              "u_25": 11.803457832903211,
+              "u_50": 5.901728916451606,
+              "u_80": 3.6885805727822536
+            },
+            "savings_plan_3yr": {
+              "u_25": 11.13786209830117,
+              "u_50": 5.568931049150585,
+              "u_80": 3.4805819057191156
+            },
+            "reserved_3yr": {
+              "u_25": 6.700893639463256,
+              "u_50": 3.350446819731628,
+              "u_80": 2.0940292623322674
+            },
+            "spot": {
+              "u_25": 3.6686879208539445,
+              "u_50": 1.8343439604269722,
+              "u_80": 1.1464649752668576
+            }
+          },
+          "power": {
+            "phase_id": "layerB_c32",
+            "duration_s": 64.150702739,
+            "interval_ms": 1000,
+            "sample_count": 64,
+            "valid_power_samples": 64,
+            "mean_power_w": 299.6500929084039,
+            "p95_power_w": 305.47950000000003,
+            "max_power_w": 315.49,
+            "energy_joules": 19011.404610986276,
+            "max_memory_mib": 74412.0,
+            "mean_gpu_util_pct": 100.0,
+            "max_temperature_c": 77.0,
+            "coverage_ratio": 0.9965442073658654,
+            "power_field_used": "power.draw",
+            "graceful": false,
+            "failure_code": null
+          }
+        }
+      ],
+      "peak_aggregate_output_tps": 255.39860516663452,
+      "stop_reason": null
+    },
+    "C": {
+      "trajectory_source": "/mnt/nvme/aec_results/muse-glimmer-30b/nomic_aec/replay_trajectories.jsonl",
+      "trajectory_count": 81,
+      "modes": {
+        "cache_off": {
+          "cache_mode": "cache_off",
+          "output_policy": "ignore_eos_exact",
+          "slo_thresholds": {
+            "interactive": {
+              "min_p25_speed_tps": 30.0,
+              "max_p95_ttft_s": 5.0
+            },
+            "batch": {
+              "min_p25_speed_tps": 10.0,
+              "max_p95_ttft_s": 15.0
+            }
+          },
+          "slo_max_concurrent_agents": {
+            "interactive": 0,
+            "batch": 4
+          },
+          "headline_operating_point": {
+            "concurrency": 4,
+            "gpu_sec_per_task": 36.44057140475,
+            "payg_u50_cost_per_100_tasks_usd": 8.40157618498403,
+            "reserved_3yr_u50_cost_per_100_tasks_usd": 3.118217670628269,
+            "throughput_per_kw": 233.4156106672572
+          },
+          "levels": [
+            {
+              "concurrency": 1,
+              "cache_mode": "cache_off",
+              "output_policy": "ignore_eos_exact",
+              "total_tasks": 1,
+              "completed_tasks": 1,
+              "failed_tasks": 0,
+              "total_turns": 15,
+              "succeeded_turns": 15,
+              "error_rate": 0.0,
+              "elapsed_paid_gpu_sec": 113.800064732,
+              "gpu_sec_per_task": 113.800064732,
+              "total_output_tokens": 2551,
+              "sustained_aggregate_output_tps": 22.416507459882595,
+              "per_request_speed_tps": {
+                "mean": 28.77186457998183,
+                "p25": 26.190565997896712,
+                "p50": 27.04869454386521,
+                "p95": 39.42170645014532,
+                "max": 40.091146792455554
+              },
+              "per_request_output_tps": {
+                "mean": 22.368956155782396,
+                "p25": 21.24154657886292,
+                "p50": 22.357626562188187,
+                "p95": 24.705724860377302,
+                "max": 25.373571792674127
+              },
+              "ttft_s": {
+                "mean": 1.4145781478666666,
+                "p25": 0.754346146,
+                "p50": 0.965562665,
+                "p95": 3.0618344637,
+                "max": 3.064057516
+              },
+              "ttfa_s": {
+                "mean": 3.9830578412222217,
+                "p25": 3.060881727,
+                "p50": 3.462878072,
+                "p95": 6.561929766599999,
+                "max": 7.709393823
+              },
+              "p25_speed_tps": 26.190565997896712,
+              "p95_ttft_s": 3.0618344637,
+              "interactive_slo_passed": false,
+              "batch_slo_passed": true,
+              "throughput_per_kw": 77.64888057874933,
+              "economics": {
+                "pricing_rates_usd_per_hour": {
+                  "payg": 4.15,
+                  "savings_plan_1yr": 3.45446,
+                  "reserved_1yr": 2.713128,
+                  "savings_plan_3yr": 2.560135,
+                  "reserved_3yr": 1.540259,
+                  "spot": 0.84328
+                },
+                "cost_per_100_tasks_usd": {
+                  "payg": {
+                    "u_25": 52.474474293088896,
+                    "u_50": 26.237237146544448,
+                    "u_80": 16.39827321659028
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 43.67975240156719,
+                    "u_50": 21.839876200783596,
+                    "u_80": 13.649922625489747
+                  },
+                  "reserved_1yr": {
+                    "u_25": 34.30601578068908,
+                    "u_50": 17.15300789034454,
+                    "u_80": 10.720629931465337
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 32.37150319140653,
+                    "u_50": 16.185751595703266,
+                    "u_80": 10.116094747314541
+                  },
+                  "reserved_3yr": {
+                    "u_25": 19.475730433782843,
+                    "u_50": 9.737865216891421,
+                    "u_80": 6.086165760557138
+                  },
+                  "spot": {
+                    "u_25": 10.662813176355662,
+                    "u_50": 5.331406588177831,
+                    "u_80": 3.332129117611145
+                  }
+                },
+                "cost_per_1m_output_tokens_usd": {
+                  "payg": {
+                    "u_25": 205.70158484158716,
+                    "u_50": 102.85079242079358,
+                    "u_80": 64.28174526299598
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 171.22599922213718,
+                    "u_50": 85.61299961106859,
+                    "u_80": 53.50812475691786
+                  },
+                  "reserved_1yr": {
+                    "u_25": 134.4806577055628,
+                    "u_50": 67.2403288527814,
+                    "u_80": 42.02520553298838
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 126.8973076887751,
+                    "u_50": 63.44865384438755,
+                    "u_80": 39.65540865274222
+                  },
+                  "reserved_3yr": {
+                    "u_25": 76.34547406422126,
+                    "u_50": 38.17273703211063,
+                    "u_80": 23.85796064506914
+                  },
+                  "spot": {
+                    "u_25": 41.79856203981051,
+                    "u_50": 20.899281019905256,
+                    "u_80": 13.062050637440784
+                  }
+                }
+              },
+              "power": {
+                "phase_id": "layerC_cache_off_c1",
+                "duration_s": 113.800064732,
+                "interval_ms": 1000,
+                "sample_count": 114,
+                "valid_power_samples": 114,
+                "mean_power_w": 288.6906712988399,
+                "p95_power_w": 306.5355,
+                "max_power_w": 308.28,
+                "energy_joules": 32827.56773448107,
+                "max_memory_mib": 74412.0,
+                "mean_gpu_util_pct": 96.14912280701755,
+                "max_temperature_c": 75.0,
+                "coverage_ratio": 0.9997751820786723,
+                "power_field_used": "power.draw",
+                "graceful": false,
+                "failure_code": null
+              }
+            },
+            {
+              "concurrency": 2,
+              "cache_mode": "cache_off",
+              "output_policy": "ignore_eos_exact",
+              "total_tasks": 2,
+              "completed_tasks": 2,
+              "failed_tasks": 0,
+              "total_turns": 23,
+              "succeeded_turns": 23,
+              "error_rate": 0.0,
+              "elapsed_paid_gpu_sec": 118.587645374,
+              "gpu_sec_per_task": 59.293822687,
+              "total_output_tokens": 4876,
+              "sustained_aggregate_output_tps": 41.11726803093308,
+              "per_request_speed_tps": {
+                "mean": 30.879762622824146,
+                "p25": 23.69131463836258,
+                "p50": 27.06090096884253,
+                "p95": 35.48260462061115,
+                "max": 112.65192998357973
+              },
+              "per_request_output_tps": {
+                "mean": 21.59444225425029,
+                "p25": 20.87022317177735,
+                "p50": 21.580169505979825,
+                "p95": 24.169287123542205,
+                "max": 24.71378769581379
+              },
+              "ttft_s": {
+                "mean": 1.3760856470869567,
+                "p25": 0.8129975355,
+                "p50": 1.048043015,
+                "p95": 2.9797295675999997,
+                "max": 3.42986678
+              },
+              "ttfa_s": {
+                "mean": 8.0836654534375,
+                "p25": 3.25225143225,
+                "p50": 4.1253802715,
+                "p95": 30.8807218265,
+                "max": 33.467370713
+              },
+              "p25_speed_tps": 23.69131463836258,
+              "p95_ttft_s": 2.9797295675999997,
+              "interactive_slo_passed": false,
+              "batch_slo_passed": true,
+              "throughput_per_kw": 138.90654883724247,
+              "economics": {
+                "pricing_rates_usd_per_hour": {
+                  "payg": 4.15,
+                  "savings_plan_1yr": 3.45446,
+                  "reserved_1yr": 2.713128,
+                  "savings_plan_3yr": 2.560135,
+                  "reserved_3yr": 1.540259,
+                  "spot": 0.84328
+                },
+                "cost_per_100_tasks_usd": {
+                  "payg": {
+                    "u_25": 27.341040461227784,
+                    "u_50": 13.670520230613892,
+                    "u_80": 8.544075144133682
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 22.758682079926007,
+                    "u_50": 11.379341039963004,
+                    "u_80": 7.112088149976876
+                  },
+                  "reserved_1yr": {
+                    "u_25": 17.874636728792773,
+                    "u_50": 8.937318364396386,
+                    "u_80": 5.585823977747742
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 16.866687860531417,
+                    "u_50": 8.433343930265709,
+                    "u_80": 5.270839956416068
+                  },
+                  "reserved_3yr": {
+                    "u_25": 10.14753822645066,
+                    "u_50": 5.07376911322533,
+                    "u_80": 3.171105695765831
+                  },
+                  "spot": {
+                    "u_25": 5.555699421721485,
+                    "u_50": 2.7778497108607425,
+                    "u_80": 1.7361560692879643
+                  }
+                },
+                "cost_per_1m_output_tokens_usd": {
+                  "payg": {
+                    "u_25": 112.14536694515087,
+                    "u_50": 56.072683472575434,
+                    "u_80": 35.04542717035964
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 93.34980344514356,
+                    "u_50": 46.67490172257178,
+                    "u_80": 29.171813576607363
+                  },
+                  "reserved_1yr": {
+                    "u_25": 73.3168036455815,
+                    "u_50": 36.65840182279075,
+                    "u_80": 22.91150113924422
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 69.18247686846355,
+                    "u_50": 34.59123843423178,
+                    "u_80": 21.61952402139486
+                  },
+                  "reserved_3yr": {
+                    "u_25": 41.62238813146292,
+                    "u_50": 20.81119406573146,
+                    "u_80": 13.00699629108216
+                  },
+                  "spot": {
+                    "u_25": 22.787938563254652,
+                    "u_50": 11.393969281627326,
+                    "u_80": 7.121230801017079
+                  }
+                }
+              },
+              "power": {
+                "phase_id": "layerC_cache_off_c2",
+                "duration_s": 118.587645374,
+                "interval_ms": 1000,
+                "sample_count": 118,
+                "valid_power_samples": 118,
+                "mean_power_w": 296.0066920898769,
+                "p95_power_w": 304.952,
+                "max_power_w": 329.49,
+                "energy_joules": 34910.084414975,
+                "max_memory_mib": 74412.0,
+                "mean_gpu_util_pct": 100.0,
+                "max_temperature_c": 75.0,
+                "coverage_ratio": 0.9984949472060339,
+                "power_field_used": "power.draw",
+                "graceful": false,
+                "failure_code": null
+              }
+            },
+            {
+              "concurrency": 4,
+              "cache_mode": "cache_off",
+              "output_policy": "ignore_eos_exact",
+              "total_tasks": 4,
+              "completed_tasks": 4,
+              "failed_tasks": 0,
+              "total_turns": 44,
+              "succeeded_turns": 44,
+              "error_rate": 0.0,
+              "elapsed_paid_gpu_sec": 145.762285619,
+              "gpu_sec_per_task": 36.44057140475,
+              "total_output_tokens": 10142,
+              "sustained_aggregate_output_tps": 69.57904067523758,
+              "per_request_speed_tps": {
+                "mean": 24.329998114795103,
+                "p25": 19.8885042484226,
+                "p50": 22.618744645627807,
+                "p95": 38.08627665846594,
+                "max": 40.83567247878517
+              },
+              "per_request_output_tps": {
+                "mean": 18.871063486092957,
+                "p25": 17.671375460681375,
+                "p50": 18.773736564667637,
+                "p95": 22.36382671952134,
+                "max": 22.63494056022809
+              },
+              "ttft_s": {
+                "mean": 1.5160824889772726,
+                "p25": 0.774731217,
+                "p50": 1.2931310310000002,
+                "p95": 3.0465493504500003,
+                "max": 3.936839657
+              },
+              "ttfa_s": {
+                "mean": 8.056894341923076,
+                "p25": 3.5703829244999996,
+                "p50": 5.0485948535,
+                "p95": 22.903165188000003,
+                "max": 32.000181868
+              },
+              "p25_speed_tps": 19.8885042484226,
+              "p95_ttft_s": 3.0465493504500003,
+              "interactive_slo_passed": false,
+              "batch_slo_passed": true,
+              "throughput_per_kw": 233.4156106672572,
+              "economics": {
+                "pricing_rates_usd_per_hour": {
+                  "payg": 4.15,
+                  "savings_plan_1yr": 3.45446,
+                  "reserved_1yr": 2.713128,
+                  "savings_plan_3yr": 2.560135,
+                  "reserved_3yr": 1.540259,
+                  "spot": 0.84328
+                },
+                "cost_per_100_tasks_usd": {
+                  "payg": {
+                    "u_25": 16.80315236996806,
+                    "u_50": 8.40157618498403,
+                    "u_80": 5.250985115615018
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 13.986944032761413,
+                    "u_50": 6.993472016380706,
+                    "u_80": 4.370920010237941
+                  },
+                  "reserved_1yr": {
+                    "u_25": 10.985326068247398,
+                    "u_50": 5.492663034123699,
+                    "u_80": 3.432914396327312
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 10.365864697033293,
+                    "u_50": 5.182932348516647,
+                    "u_80": 3.2393327178229043
+                  },
+                  "reserved_3yr": {
+                    "u_25": 6.236435341256538,
+                    "u_50": 3.118217670628269,
+                    "u_80": 1.9488860441426679
+                  },
+                  "spot": {
+                    "u_25": 3.4144005615775095,
+                    "u_50": 1.7072002807887547,
+                    "u_80": 1.0670001754929717
+                  }
+                },
+                "cost_per_1m_output_tokens_usd": {
+                  "payg": {
+                    "u_25": 66.27155342128992,
+                    "u_50": 33.13577671064496,
+                    "u_80": 20.7098604441531
+                  },
+                  "savings_plan_1yr": {
+                    "u_25": 55.164441067881725,
+                    "u_50": 27.582220533940863,
+                    "u_80": 17.23888783371304
+                  },
+                  "reserved_1yr": {
+                    "u_25": 43.32607402187891,
+                    "u_50": 21.663037010939455,
+                    "u_80": 13.539398131837158
+                  },
+                  "savings_plan_3yr": {
+                    "u_25": 40.88292130559375,
+                    "u_50": 20.441460652796874,
+                    "u_80": 12.775912907998045
+                  },
+                  "reserved_3yr": {
+                    "u_25": 24.59647147015002,
+                    "u_50": 12.29823573507501,
+                    "u_80": 7.686397334421881
+                  },
+                  "spot": {
+                    "u_25": 13.46637965520611,
+                    "u_50": 6.733189827603055,
+                    "u_80": 4.20824364225191
+                  }
+                }
+              },
+              "power": {
+                "phase_id": "layerC_cache_off_c4",
+                "duration_s": 145.762285619,
+                "interval_ms": 1000,
+                "sample_count": 146,
+                "valid_power_samples": 146,
+                "mean_power_w": 298.09077668941836,
+                "p95_power_w": 307.1325,
+                "max_power_w": 369.14,
+                "energy_joules": 43335.90703309736,
+                "max_memory_mib": 74412.0,
+                "mean_gpu_util_pct": 99.93150684931507,
+                "max_temperature_c": 75.0,
+                "coverage_ratio": 0.9997841884760079,
+                "power_field_used": "power.draw",
+                "graceful": false,
+                "failure_code": null
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

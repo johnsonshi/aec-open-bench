@@ -1,0 +1,104 @@
+{
+  "profile_id": "internvl3.5-30b-a3b-hf",
+  "served_model_id": "internvl3.5-30b-a3b-hf",
+  "observed_max_model_len": 40960,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": false,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "tool_calling_unsupported",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": false,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "The floorplan shows a total of **two rooms** with **one visible door opening**. \n\n- The larger room occupies most of the space.\n- A dividing wall separates this larger room into two sections, creating a smaller room on the left.\n- There is ",
+    "answer_preview": "The floorplan shows a total of **two rooms** with **one visible door opening**. \n\n- The larger room occupies most of the space.\n- A dividing wall separates this larger room into two sections, creating a smaller room on the left.\n- There is ",
+    "reasoning_preview": "",
+    "recommended_reasoning_handling": "none_observed"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.024074257991742343,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "internvl3.5-30b-a3b-hf",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.7929996829479933e-6,
+      "details": {
+        "target_max_model_len": 40960,
+        "observed_max_model_len": 40960,
+        "reduced_context": true
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 0.895511423,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.242406679,
+        "ttfa_s": 0.242406679,
+        "completion_tokens": 85,
+        "finish_reason": "stop",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": false,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "The floorplan shows a total of **two rooms** with **one visible door opening**. \n\n- The larger room occupies most of the space.\n- A dividing wall separates this larger room into two sections, creating a smaller room on the left.\n- There is ",
+          "answer_preview": "The floorplan shows a total of **two rooms** with **one visible door opening**. \n\n- The larger room occupies most of the space.\n- A dividing wall separates this larger room into two sections, creating a smaller room on the left.\n- There is ",
+          "reasoning_preview": "",
+          "recommended_reasoning_handling": "none_observed"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 0.408884838,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 52,
+        "ttft_s": 0.032137999,
+        "prompt_tokens": 25,
+        "completion_tokens": 50,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": false,
+      "latency_s": 0.002863422007067129,
+      "details": {
+        "http_status": 400,
+        "tool_call_count": 0,
+        "parsed_arguments": null,
+        "finish_reason": null,
+        "mode": "non_streaming"
+      },
+      "error": "{\"error\":{\"message\":\"\\\"auto\\\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}"
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 0.513558954,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-12-01T06:51:14Z"
+}

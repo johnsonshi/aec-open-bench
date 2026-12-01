@@ -1,0 +1,20 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "enable_thinking": true,
+  "max_image_side": 1536,
+  "model": "ministral-3-14b-reasoning-2512",
+  "native_bytes_mode": false,
+  "sampling": {
+    "chat_template_kwargs": {},
+    "enable_thinking": true,
+    "extra_body": {},
+    "max_tokens": 12288,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "send_chat_template_kwargs": false,
+    "temperature": 0.7,
+    "top_k": 40,
+    "top_p": 0.95
+  },
+  "use_structured_output": true
+}

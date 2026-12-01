@@ -1,0 +1,182 @@
+{
+  "acc_heldout_img": 0.22916666666666666,
+  "acc_heldout_json": 0.5916666666666667,
+  "image_only": {
+    "accuracy": 0.22916666666666666,
+    "accuracy_blanked": 0.22916666666666666,
+    "blanked_ci95": [
+      0.1708333333333333,
+      0.2916666666666667
+    ],
+    "blanked_truncated_count": 0,
+    "blanked_truncated_rate": 0.0,
+    "ci95": [
+      0.1708333333333333,
+      0.2916666666666667
+    ],
+    "n_attempts": 160,
+    "n_items": 80,
+    "per_family": {
+      "free_space": {
+        "accuracy": 0.26666666666666666,
+        "accuracy_blanked": 0.26666666666666666,
+        "n_items": 10
+      },
+      "max_box": {
+        "accuracy": 0.03333333333333333,
+        "accuracy_blanked": 0.03333333333333333,
+        "n_items": 10
+      },
+      "obstruction": {
+        "accuracy": 0.4,
+        "accuracy_blanked": 0.4,
+        "n_items": 10
+      },
+      "pair_distance": {
+        "accuracy": 0.3,
+        "accuracy_blanked": 0.3,
+        "n_items": 10
+      },
+      "placement": {
+        "accuracy": 0.7333333333333333,
+        "accuracy_blanked": 0.7333333333333333,
+        "n_items": 10
+      },
+      "repositioning": {
+        "accuracy": 0.06666666666666667,
+        "accuracy_blanked": 0.06666666666666667,
+        "n_items": 10
+      },
+      "shortest_path": {
+        "accuracy": 0.03333333333333333,
+        "accuracy_blanked": 0.03333333333333333,
+        "n_items": 10
+      },
+      "view_angle": {
+        "accuracy": 0.0,
+        "accuracy_blanked": 0.0,
+        "n_items": 10
+      }
+    },
+    "repeat_subset_metrics": {
+      "instability_gap": 0.375,
+      "k": 3,
+      "n_items": 40,
+      "pass_at_1": 0.2583333333333333,
+      "pass_at_k": 0.45,
+      "pass_count_histogram": {
+        "0": 22,
+        "1": 8,
+        "2": 7,
+        "3": 3
+      },
+      "pass_pow_k": 0.075,
+      "repeat_sd": 0.08036375634160794
+    },
+    "se": 0.03179996718048868
+  },
+  "manifest": {
+    "dataset_sha256": "2b9163b20cf27660dce90fb2b1426acbf985c236a065e764512b48d6a342b71b",
+    "repeat_subset_size": 40,
+    "seed": "2026-11-29",
+    "total_items": 80
+  },
+  "modality_gap": {
+    "definition": "Score_JSON - Score_Image",
+    "gap": 0.3625,
+    "gap_ci95": [
+      0.2749999999999999,
+      0.4541666666666665
+    ],
+    "json_to_image_ratio": 2.5818181818181816,
+    "n_paired_rooms": 80,
+    "per_family_gap": {
+      "free_space": 0.5999999999999999,
+      "max_box": 0.1,
+      "obstruction": 0.3666666666666666,
+      "pair_distance": 0.5666666666666667,
+      "placement": 0.06666666666666676,
+      "repositioning": 0.33333333333333337,
+      "shortest_path": 0.19999999999999998,
+      "view_angle": 0.6666666666666666
+    },
+    "ratio_ci95": [
+      1.9999999999999996,
+      3.5238095238095237
+    ]
+  },
+  "structured_json": {
+    "accuracy": 0.5916666666666667,
+    "accuracy_blanked": 0.5916666666666667,
+    "blanked_ci95": [
+      0.5166666666666666,
+      0.6666666666666666
+    ],
+    "blanked_truncated_count": 0,
+    "blanked_truncated_rate": 0.0,
+    "ci95": [
+      0.5166666666666666,
+      0.6666666666666666
+    ],
+    "n_attempts": 160,
+    "n_items": 80,
+    "per_family": {
+      "free_space": {
+        "accuracy": 0.8666666666666666,
+        "accuracy_blanked": 0.8666666666666666,
+        "n_items": 10
+      },
+      "max_box": {
+        "accuracy": 0.13333333333333333,
+        "accuracy_blanked": 0.13333333333333333,
+        "n_items": 10
+      },
+      "obstruction": {
+        "accuracy": 0.7666666666666666,
+        "accuracy_blanked": 0.7666666666666666,
+        "n_items": 10
+      },
+      "pair_distance": {
+        "accuracy": 0.8666666666666666,
+        "accuracy_blanked": 0.8666666666666666,
+        "n_items": 10
+      },
+      "placement": {
+        "accuracy": 0.8,
+        "accuracy_blanked": 0.8,
+        "n_items": 10
+      },
+      "repositioning": {
+        "accuracy": 0.4,
+        "accuracy_blanked": 0.4,
+        "n_items": 10
+      },
+      "shortest_path": {
+        "accuracy": 0.2333333333333333,
+        "accuracy_blanked": 0.2333333333333333,
+        "n_items": 10
+      },
+      "view_angle": {
+        "accuracy": 0.6666666666666666,
+        "accuracy_blanked": 0.6666666666666666,
+        "n_items": 10
+      }
+    },
+    "repeat_subset_metrics": {
+      "instability_gap": 0.39999999999999997,
+      "k": 3,
+      "n_items": 40,
+      "pass_at_1": 0.6333333333333333,
+      "pass_at_k": 0.825,
+      "pass_count_histogram": {
+        "0": 7,
+        "1": 7,
+        "2": 9,
+        "3": 17
+      },
+      "pass_pow_k": 0.425,
+      "repeat_sd": 0.014433756729740658
+    },
+    "se": 0.03881003677574066
+  }
+}

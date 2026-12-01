@@ -1,0 +1,26 @@
+{
+  "benchmark": "archsibench",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "enable_thinking": false,
+  "extra_body": {},
+  "hf_repo": "ArchSIBench/ArchSIBench",
+  "hf_revision": "96c8aeef3f17cb73be511b29310767f8a13ff8a4",
+  "manifest_mode": "stratified_102",
+  "manifest_sha256": "20773f59b4c663c42b6f436bbea3762a6563aa037e4ddca7449d01eb2d601136",
+  "max_tokens": 4096,
+  "n_items": 102,
+  "presence_penalty": null,
+  "repetition_penalty": null,
+  "run_id": "archsibench-v1",
+  "run_probes": true,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "temperature": 0.6,
+  "top_k": 40,
+  "top_p": 0.95
+}

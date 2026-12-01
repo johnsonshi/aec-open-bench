@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1104" viewBox="0 0 1200 1104" role="img" aria-label="Interactive Budget Inversion &amp; Reasoning Truncation Audit">
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #64748B; }
+      .section-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .axis-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .tick { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; fill: #64748B; }
+      .footer { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748B; }
+    ]]></style>
+    <pattern id="hatch-infeasible" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="2"/>
+    </pattern>
+    
+  </defs>
+  <!-- Outer Pure-White Card -->
+  <rect x="0.5" y="0.5" width="1199" height="1103" rx="12" ry="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="40" class="title">Interactive Budget Inversion &amp; Reasoning Truncation Audit</text>
+  <text x="32" y="61" class="subtitle">Solid bar = 60s / 5m Interactive Studio Budget · Ghost outline = 64K Uncapped · Right: Context Overruns % &amp; Liquid AI Pipette _blanked_truncated %</text>
+  <rect x="1030.10" y="22.00" width="137.90" height="22.0" rx="11.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="1099.05" y="36.50" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#334155">Ranked by Studio Budget</text>
+  <!-- Plot Content -->
+  <rect x="264.00" y="88" width="14" height="12" rx="2.5" fill="#4F46E5"/><text x="284.00" y="97.5" class="sans" font-size="10.5" fill="#334155">60s / 5m Interactive Studio Budget</text><rect x="489.00" y="88" width="14" height="12" rx="2.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2,1.5"/><text x="509.00" y="97.5" class="sans" font-size="10.5" fill="#334155">64K Uncapped Ceiling (Ghost)</text>
+  <text x="264.00" y="130" class="section-title">Dual-Budget AEC Score (0–100)</text><text x="824.00" y="130" class="section-title">Context Overruns</text><text x="1008.00" y="130" class="section-title">Pipette Truncated</text>
+  <rect x="264.00" y="146.00" width="520.00" height="872.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <rect x="824.00" y="146.00" width="156.00" height="872.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <rect x="1008.00" y="146.00" width="156.00" height="872.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <line x1="270.00" y1="146.00" x2="270.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="270.00" y="1034.00" text-anchor="middle" class="tick">0</text>
+  <line x1="377.00" y1="146.00" x2="377.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="377.00" y="1034.00" text-anchor="middle" class="tick">25</text>
+  <line x1="484.00" y1="146.00" x2="484.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="484.00" y="1034.00" text-anchor="middle" class="tick">50</text>
+  <line x1="591.00" y1="146.00" x2="591.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="591.00" y="1034.00" text-anchor="middle" class="tick">75</text>
+  <line x1="698.00" y1="146.00" x2="698.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="698.00" y="1034.00" text-anchor="middle" class="tick">100</text>
+  <line x1="830.00" y1="146.00" x2="830.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <line x1="1014.00" y1="146.00" x2="1014.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="830.00" y="1034.00" text-anchor="middle" class="tick">0%</text>
+  <text x="1014.00" y="1034.00" text-anchor="middle" class="tick">0%</text>
+  <line x1="866.67" y1="146.00" x2="866.67" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <line x1="1050.67" y1="146.00" x2="1050.67" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="866.67" y="1034.00" text-anchor="middle" class="tick">20%</text>
+  <text x="1050.67" y="1034.00" text-anchor="middle" class="tick">20%</text>
+  <line x1="903.33" y1="146.00" x2="903.33" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <line x1="1087.33" y1="146.00" x2="1087.33" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="903.33" y="1034.00" text-anchor="middle" class="tick">40%</text>
+  <text x="1087.33" y="1034.00" text-anchor="middle" class="tick">40%</text>
+  <line x1="940.00" y1="146.00" x2="940.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <line x1="1124.00" y1="146.00" x2="1124.00" y2="1018.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="940.00" y="1034.00" text-anchor="middle" class="tick">60%</text>
+  <text x="1124.00" y="1034.00" text-anchor="middle" class="tick">60%</text>
+  <line x1="264.00" y1="146.00" x2="264.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="264.00" y1="1018.00" x2="784.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="824.00" y1="146.00" x2="824.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="824.00" y1="1018.00" x2="980.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1008.00" y1="146.00" x2="1008.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="1008.00" y1="1018.00" x2="1164.00" y2="1018.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <polygon points="42.00,166.86 48.14,173.00 42.00,179.14 35.86,173.00" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="56" y="175.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.6-35B (Fast)</text><text x="56" y="189.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · non_thinking</text>
+  <rect x="270.00" y="165.00" width="147.86" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="168.00" width="147.86" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="175.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">34.5</text><text x="778.00" y="187.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 34.5 (+0.0)</text>
+  <rect x="830.00" y="169.00" width="3.30" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="179.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">1.8%</text>
+  <rect x="1014.00" y="169.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="179.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="200.00" x2="1168" y2="200.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="221.00" r="5.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="223.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.8-27B (Fast)</text><text x="56" y="237.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · non_thinking</text>
+  <rect x="270.00" y="213.00" width="145.36" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="216.00" width="141.16" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="223.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">33.0</text><text x="778.00" y="235.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 34.0 (-1.0)</text>
+  <rect x="830.00" y="217.00" width="1.80" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="227.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">1.0%</text>
+  <rect x="1014.00" y="217.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="227.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="248.00" x2="1168" y2="248.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,262.86 48.14,269.00 42.00,275.14 35.86,269.00" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="56" y="271.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">GLM-4.6V AWQ</text><text x="56" y="285.00" class="sans" font-size="10" fill="#64748B">Z.ai GLM · thinking</text>
+  <rect x="270.00" y="261.00" width="137.32" height="22.0" rx="4" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="264.00" width="136.53" height="16.0" rx="3.5" fill="#059669" opacity="0.92"/>
+  <text x="778.00" y="271.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">31.9</text><text x="778.00" y="283.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 32.1 (-0.2)</text>
+  <rect x="830.00" y="265.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="275.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="265.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="275.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="296.00" x2="1168" y2="296.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,310.86 48.14,317.00 42.00,323.14 35.86,317.00" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="56" y="319.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Llama 4 Scout</text><text x="56" y="333.00" class="sans" font-size="10" fill="#64748B">Meta · non_thinking</text>
+  <rect x="270.00" y="309.00" width="136.49" height="22.0" rx="4" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="312.00" width="136.49" height="16.0" rx="3.5" fill="#0F766E" opacity="0.92"/>
+  <text x="778.00" y="319.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">31.9</text><text x="778.00" y="331.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 31.9 (-0.0)</text>
+  <rect x="830.00" y="313.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="323.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="313.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="323.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="344.00" x2="1168" y2="344.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="365.00" r="5.20" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="367.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">GLM-4.6V-Flash</text><text x="56" y="381.00" class="sans" font-size="10" fill="#64748B">Z.ai GLM · thinking</text>
+  <rect x="270.00" y="357.00" width="134.18" height="22.0" rx="4" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="360.00" width="134.02" height="16.0" rx="3.5" fill="#059669" opacity="0.92"/>
+  <text x="778.00" y="367.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">31.3</text><text x="778.00" y="379.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 31.4 (-0.0)</text>
+  <rect x="830.00" y="361.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="371.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="361.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="371.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="392.00" x2="1168" y2="392.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="413.00" r="5.20" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="415.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Ministral-3-14B</text><text x="56" y="429.00" class="sans" font-size="10" fill="#64748B">Mistral · thinking</text>
+  <rect x="270.00" y="405.00" width="129.80" height="22.0" rx="4" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="408.00" width="129.80" height="16.0" rx="3.5" fill="#DC2626" opacity="0.92"/>
+  <text x="778.00" y="415.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">30.3</text><text x="778.00" y="427.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 30.3 (-0.0)</text>
+  <rect x="830.00" y="409.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="419.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="409.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="419.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="440.00" x2="1168" y2="440.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,454.86 48.14,461.00 42.00,467.14 35.86,461.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="56" y="463.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Gemma 4 26B-A4B</text><text x="56" y="477.00" class="sans" font-size="10" fill="#64748B">Google · thinking</text>
+  <rect x="270.00" y="453.00" width="149.43" height="22.0" rx="4" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="456.00" width="116.10" height="16.0" rx="3.5" fill="#2563EB" opacity="0.92"/>
+  <text x="778.00" y="463.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">27.1</text><text x="778.00" y="475.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 34.9 (-7.8)</text>
+  <rect x="830.00" y="457.00" width="31.33" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="467.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">17.1%</text>
+  <rect x="1014.00" y="457.00" width="30.14" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="467.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">16.4%</text>
+  <line x1="32" y1="488.00" x2="1168" y2="488.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,502.86 48.14,509.00 42.00,515.14 35.86,509.00" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="56" y="511.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">InternVL3.5-30B</text><text x="56" y="525.00" class="sans" font-size="10" fill="#64748B">Shanghai AI Lab · non_thinking</text>
+  <rect x="270.00" y="501.00" width="107.58" height="22.0" rx="4" fill="#0891B2" fill-opacity="0.16" stroke="#0891B2" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="504.00" width="107.58" height="16.0" rx="3.5" fill="#0891B2" opacity="0.92"/>
+  <text x="778.00" y="511.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">25.1</text><text x="778.00" y="523.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 25.1 (-0.0)</text>
+  <rect x="830.00" y="505.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="515.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="505.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="515.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="536.00" x2="1168" y2="536.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="557.00" r="5.20" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="559.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">MiMo-v2.6-9B</text><text x="56" y="573.00" class="sans" font-size="10" fill="#64748B">Xiaomi MiMo · thinking</text>
+  <rect x="270.00" y="549.00" width="116.66" height="22.0" rx="4" fill="#EA580C" fill-opacity="0.16" stroke="#EA580C" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="552.00" width="107.06" height="16.0" rx="3.5" fill="#EA580C" opacity="0.92"/>
+  <text x="778.00" y="559.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">25.0</text><text x="778.00" y="571.50" text-anchor="end" class="mono" font-size="9.2" fill="#D97706">64K: 27.3 (-2.2)</text>
+  <rect x="830.00" y="553.00" width="26.45" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="563.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">14.4%</text>
+  <rect x="1014.00" y="553.00" width="26.45" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="563.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">14.4%</text>
+  <line x1="32" y1="584.00" x2="1168" y2="584.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,598.86 48.14,605.00 42.00,611.14 35.86,605.00" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="56" y="607.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.6-35B (Thk)</text><text x="56" y="621.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · thinking</text>
+  <rect x="270.00" y="597.00" width="115.12" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="600.00" width="100.96" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="607.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">23.6</text><text x="778.00" y="619.50" text-anchor="end" class="mono" font-size="9.2" fill="#D97706">64K: 26.9 (-3.3)</text>
+  <rect x="830.00" y="601.00" width="82.26" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="611.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">44.9%</text>
+  <rect x="1014.00" y="601.00" width="80.55" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="611.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">43.9%</text>
+  <line x1="32" y1="632.00" x2="1168" y2="632.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="653.00" r="5.20" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="655.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Step3-VL-10B</text><text x="56" y="669.00" class="sans" font-size="10" fill="#64748B">StepFun · thinking</text>
+  <rect x="270.00" y="645.00" width="150.92" height="22.0" rx="4" fill="#E11D48" fill-opacity="0.16" stroke="#E11D48" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="648.00" width="94.46" height="16.0" rx="3.5" fill="#E11D48" opacity="0.92"/>
+  <text x="778.00" y="655.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">22.1</text><text x="778.00" y="667.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 35.3 (-13.2)</text>
+  <rect x="830.00" y="649.00" width="11.29" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="659.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">6.2%</text>
+  <rect x="1014.00" y="649.00" width="10.48" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="659.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">5.7%</text>
+  <line x1="32" y1="680.00" x2="1168" y2="680.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,693.62 43.90,698.39 49.02,698.72 45.07,702.00 46.34,706.97 42.00,704.22 37.66,706.97 38.93,702.00 34.98,698.72 40.10,698.39" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <text x="56" y="703.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Inkling-2-Mini</text><text x="56" y="717.00" class="sans" font-size="10" fill="#64748B">Thinking Machines · thinking</text>
+  <rect x="270.00" y="693.00" width="111.40" height="22.0" rx="4" fill="#4F46E5" fill-opacity="0.16" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="696.00" width="85.92" height="16.0" rx="3.5" fill="#4F46E5" opacity="0.92"/>
+  <text x="778.00" y="703.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">20.1</text><text x="778.00" y="715.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 26.0 (-6.0)</text>
+  <rect x="830.00" y="697.00" width="80.97" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="707.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">44.2%</text>
+  <rect x="1014.00" y="697.00" width="80.46" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="707.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">43.9%</text>
+  <line x1="32" y1="728.00" x2="1168" y2="728.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <polygon points="42.00,742.86 48.14,749.00 42.00,755.14 35.86,749.00" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="56" y="751.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Kimi-VL-A3B</text><text x="56" y="765.00" class="sans" font-size="10" fill="#64748B">Moonshot Kimi · thinking</text>
+  <rect x="270.00" y="741.00" width="80.28" height="22.0" rx="4" fill="#CA8A04" fill-opacity="0.16" stroke="#CA8A04" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="744.00" width="80.28" height="16.0" rx="3.5" fill="#CA8A04" opacity="0.92"/>
+  <text x="778.00" y="751.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">18.8</text><text x="778.00" y="763.50" text-anchor="end" class="mono" font-size="9.2" fill="#64748B">64K: 18.8 (+0.0)</text>
+  <rect x="830.00" y="745.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="755.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="745.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="755.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="776.00" x2="1168" y2="776.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="797.00" r="5.20" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="799.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Gemma 4 31B</text><text x="56" y="813.00" class="sans" font-size="10" fill="#64748B">Google · thinking</text>
+  <rect x="270.00" y="789.00" width="172.72" height="22.0" rx="4" fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="792.00" width="79.43" height="16.0" rx="3.5" fill="#2563EB" opacity="0.92"/>
+  <text x="778.00" y="799.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">18.6</text><text x="778.00" y="811.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 40.4 (-21.8)</text>
+  <rect x="830.00" y="793.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="803.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="793.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="803.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="824.00" x2="1168" y2="824.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="845.00" r="5.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="847.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.5-9B</text><text x="56" y="861.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · thinking</text>
+  <rect x="270.00" y="837.00" width="109.97" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="840.00" width="75.49" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="847.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">17.6</text><text x="778.00" y="859.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 25.7 (-8.1)</text>
+  <rect x="830.00" y="841.00" width="86.03" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="851.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">46.9%</text>
+  <rect x="1014.00" y="841.00" width="85.23" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="851.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">46.5%</text>
+  <line x1="32" y1="872.00" x2="1168" y2="872.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="893.00" r="5.20" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="895.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Muse-Glimmer-30B</text><text x="56" y="909.00" class="sans" font-size="10" fill="#64748B">Meta · thinking</text>
+  <rect x="270.00" y="885.00" width="171.22" height="22.0" rx="4" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="888.00" width="68.39" height="16.0" rx="3.5" fill="#0F766E" opacity="0.92"/>
+  <text x="778.00" y="895.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">16.0</text><text x="778.00" y="907.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 40.0 (-24.0)</text>
+  <rect x="830.00" y="889.00" width="1.50" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="899.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <rect x="1014.00" y="889.00" width="1.50" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="899.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">0.0%</text>
+  <line x1="32" y1="920.00" x2="1168" y2="920.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="941.00" r="5.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="943.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.8-27B FP8</text><text x="56" y="957.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · thinking</text>
+  <rect x="270.00" y="933.00" width="127.36" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="936.00" width="47.26" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="943.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">11.0</text><text x="778.00" y="955.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 29.8 (-18.7)</text>
+  <rect x="830.00" y="937.00" width="53.98" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="947.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">29.4%</text>
+  <rect x="1014.00" y="937.00" width="53.98" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="947.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">29.4%</text>
+  <line x1="32" y1="968.00" x2="1168" y2="968.00" stroke="#E2E8F0" stroke-width="0.7"/>
+  <circle cx="42.00" cy="989.00" r="5.20" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="56" y="991.00" class="sans" font-size="11.5" font-weight="700" fill="#0F172A">Qwen3.8-27B (Thk)</text><text x="56" y="1005.00" class="sans" font-size="10" fill="#64748B">Alibaba Qwen · thinking</text>
+  <rect x="270.00" y="981.00" width="131.04" height="22.0" rx="4" fill="#7C3AED" fill-opacity="0.16" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3,2"/><rect x="270.00" y="984.00" width="35.99" height="16.0" rx="3.5" fill="#7C3AED" opacity="0.92"/>
+  <text x="778.00" y="991.00" text-anchor="end" class="mono" font-size="10.8" font-weight="700" fill="#0F172A">8.4</text><text x="778.00" y="1003.50" text-anchor="end" class="mono" font-size="9.2" fill="#E11D48">64K: 30.6 (-22.2)</text>
+  <rect x="830.00" y="985.00" width="58.59" height="14.0" rx="3" fill="#D97706" opacity="0.85"/><text x="976.00" y="995.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">32.0%</text>
+  <rect x="1014.00" y="985.00" width="57.28" height="14.0" rx="3" fill="#E11D48" opacity="0.82"/><text x="1160.00" y="995.50" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">31.2%</text>
+  <!-- Methodology Footer Stamp -->
+  <line x1="32" y1="1066.00" x2="1168" y2="1066.00" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="1086.00" class="footer">AEC-Open-Bench v1.0 · vLLM on 1× A100 80GB (SM 8.0) · Azure centralus compute reference</text>
+  <text x="1168" y="1086.00" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">open-weight · single-GPU envelope</text>
+</svg>

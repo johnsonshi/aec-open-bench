@@ -1,0 +1,108 @@
+{
+  "profile_id": "qwen3.5-9b",
+  "served_model_id": "qwen3.5-9b",
+  "observed_max_model_len": 65536,
+  "core_gate_passed": true,
+  "status": "qualified",
+  "q5a_tool_calling_passed": true,
+  "q5b_ignore_eos_passed": true,
+  "nomic_policy": "native_tool_calling",
+  "output_policy": "ignore_eos_exact",
+  "reasoning_markup_observation": {
+    "structured_reasoning_present": true,
+    "inline_reasoning_styles_observed": [],
+    "raw_content_preview": "",
+    "answer_preview": "",
+    "reasoning_preview": "The user wants me to count rooms and door openings based on the provided architectural floorplan.\n\n**1. Analyzing the \"Rooms\":**\n*   Looking at the layout, there's a clear division.\n*   There is a smaller rectangular area on the bottom left",
+    "recommended_reasoning_handling": "server_parser"
+  },
+  "probes": {
+    "Q1": {
+      "probe_id": "Q1",
+      "passed": true,
+      "latency_s": 0.0242454549879767,
+      "details": {
+        "http_status": 200,
+        "served_model_id": "qwen3.5-9b",
+        "owned_by": "vllm"
+      },
+      "error": null
+    },
+    "Q2": {
+      "probe_id": "Q2",
+      "passed": true,
+      "latency_s": 1.5829864423722029e-6,
+      "details": {
+        "target_max_model_len": 65536,
+        "observed_max_model_len": 65536,
+        "reduced_context": false
+      },
+      "error": null
+    },
+    "Q3": {
+      "probe_id": "Q3",
+      "passed": true,
+      "latency_s": 1.635313757,
+      "details": {
+        "http_status": 200,
+        "ttft_s": 0.112818617,
+        "ttfa_s": null,
+        "completion_tokens": 128,
+        "finish_reason": "length",
+        "reasoning_markup_observation": {
+          "structured_reasoning_present": true,
+          "inline_reasoning_styles_observed": [],
+          "raw_content_preview": "",
+          "answer_preview": "",
+          "reasoning_preview": "The user wants me to count rooms and door openings based on the provided architectural floorplan.\n\n**1. Analyzing the \"Rooms\":**\n*   Looking at the layout, there's a clear division.\n*   There is a smaller rectangular area on the bottom left",
+          "recommended_reasoning_handling": "server_parser"
+        }
+      },
+      "error": null
+    },
+    "Q4": {
+      "probe_id": "Q4",
+      "passed": true,
+      "latency_s": 0.795156725,
+      "details": {
+        "http_status": 200,
+        "sse_event_count": 66,
+        "ttft_s": 0.040144579,
+        "prompt_tokens": 27,
+        "completion_tokens": 64,
+        "cached_tokens": null
+      },
+      "error": null
+    },
+    "Q5a": {
+      "probe_id": "Q5a",
+      "passed": true,
+      "latency_s": 1.5604465460055508,
+      "details": {
+        "http_status": 200,
+        "tool_call_count": 1,
+        "parsed_arguments": {
+          "room_id": "A-101",
+          "width_m": 4.5,
+          "length_m": 6
+        },
+        "finish_reason": "tool_calls",
+        "mode": "non_streaming"
+      },
+      "error": null
+    },
+    "Q5b": {
+      "probe_id": "Q5b",
+      "passed": true,
+      "latency_s": 0.793235616,
+      "details": {
+        "http_status": 200,
+        "target_tokens": 64,
+        "observed_completion_tokens": 64,
+        "finish_reason": "length"
+      },
+      "error": null
+    }
+  },
+  "timestamp_utc": "2026-12-01T08:03:13Z"
+}

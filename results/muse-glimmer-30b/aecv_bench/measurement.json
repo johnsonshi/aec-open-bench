@@ -1,0 +1,27 @@
+{
+  "benchmark": "aecv_bench_uc1",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  },
+  "eligible_population": 120,
+  "enable_thinking": true,
+  "extra_body": {},
+  "max_plans": 60,
+  "max_tokens": 12288,
+  "n_plans": 60,
+  "native_over_2048_count": 19,
+  "native_over_3000_count": 14,
+  "presence_penalty": null,
+  "repetition_penalty": null,
+  "run_id": "aecv-bench-uc1-v1",
+  "run_robustness": true,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "temperature": 0.6,
+  "top_k": 40,
+  "top_p": 0.95,
+  "webp_as_jpg_count": 3
+}

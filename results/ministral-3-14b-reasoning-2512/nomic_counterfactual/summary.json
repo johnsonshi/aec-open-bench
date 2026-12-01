@@ -1,0 +1,87 @@
+{
+  "schema_version": "nomic_counterfactual_summary_v1",
+  "status": "completed",
+  "model": "ministral-3-14b-reasoning-2512",
+  "seed": 101,
+  "network_isolation": "unshare_net",
+  "clean_sheet_twins": {
+    "total": 12,
+    "valid_clean_trials": 5,
+    "invalid_trials": 7,
+    "invalid_rate": 0.583333,
+    "invalid_rate_wilson_95ci": [
+      0.319511,
+      0.80674
+    ],
+    "invalid_reasons": {
+      "missing_output_required": 6,
+      "timeout:wall_clock_timeout": 1
+    },
+    "false_positive_trials": 4,
+    "false_positives": 4,
+    "fpr_clean": 0.8,
+    "fpr_clean_wilson_95ci": [
+      0.375535,
+      0.963776
+    ],
+    "fpr_clean_details": {
+      "rate": 0.8,
+      "ci_low": 0.375535,
+      "ci_high": 0.963776,
+      "count": 4,
+      "total": 5
+    },
+    "schema_valid_fpr_clean": 0.8,
+    "schema_valid_fpr_wilson_95ci": [
+      0.375535,
+      0.963776
+    ],
+    "specificity": 0.2,
+    "per_family_fpr": {
+      "intraproject/spec-drawing-sync": {
+        "rate": 1.0,
+        "ci_low": 0.206549,
+        "ci_high": 1.0,
+        "count": 1,
+        "total": 1,
+        "total_trials": 4,
+        "valid_clean_trials": 1,
+        "invalid_trials": 3,
+        "invalid_rate": 0.75
+      },
+      "intraproject/submittal-review": {
+        "rate": 0.75,
+        "ci_low": 0.300642,
+        "ci_high": 0.954413,
+        "count": 3,
+        "total": 4,
+        "total_trials": 8,
+        "valid_clean_trials": 4,
+        "invalid_trials": 4,
+        "invalid_rate": 0.5
+      }
+    }
+  },
+  "fresh_injected_defects": {
+    "total": 9,
+    "detected": 0,
+    "fresh_defect_recall": 0.0,
+    "fresh_defect_wilson_95ci": [
+      0.0,
+      0.299145
+    ],
+    "fresh_defect_details": {
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.299145,
+      "count": 0,
+      "total": 9
+    },
+    "schema_valid_fresh_recall": 0.0,
+    "original_nomic_recall": 0.084321,
+    "delta_fresh": -0.084321
+  },
+  "clean_manifest_sha256": "3697aaed0dab9260b0382a71a8c85d9121054beffa024845bd5e81f5fc035c6c",
+  "fresh_manifest_sha256": "50842f1804ab74453c267edf252ac27b0fba5139cba9dae6bb6b02f53cb8bd55",
+  "generated_at": "2026-12-01T07:51:34.788581+00:00"
+}

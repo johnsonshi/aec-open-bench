@@ -1152,6 +1152,116 @@ def _has_completed_benchmark(profile_dir: Path) -> bool:
     return False
 
 
+def _safe_repr(val: Any) -> str:
+    """Safely format arbitrary values for error messages without hitting int_max_str_digits."""
+    try:
+        s = repr(val)
+    except ValueError:
+        if isinstance(val, int):
+            return f"<int({val.bit_length()} bits)>"
+        return f"<{type(val).__name__}>"
+    return s if len(s) <= 80 else f"{s[:77]}..."
+
+
+def _strict_finite_positive(val: Any) -> float | None:
+    """Return finite float > 0.0 (rejecting bool, NaN, inf, overflow, non-numeric)."""
+    if isinstance(val, bool) or val is None:
+        return None
+    try:
+        f = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not math.isfinite(f) or f <= 0.0:
+        return None
+    return f
+
+
+def _strict_finite_nonneg(val: Any) -> float | None:
+    """Return finite float >= 0.0 (rejecting bool, NaN, inf, overflow, non-numeric)."""
+    if isinstance(val, bool) or val is None:
+        return None
+    try:
+        f = float(val)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not math.isfinite(f) or f < 0.0:
+        return None
+    return f
+
+
+def _strict_nonempty_str(val: Any) -> str | None:
+    """Return stripped non-empty string, rejecting non-str types."""
+    if not isinstance(val, str):
+        return None
+    s = val.strip()
+    return s if s else None
+
+
+def _load_recipe_metadata_fallback(
+    profile_id: str,
+    *,
+    recipes_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Load and validate static recipe metadata for infeasible records via PyYAML.
+
+    Raises RuntimeError if PyYAML is unavailable, the recipe file is missing,
+    YAML parsing fails, or required metadata fields are missing/invalid.
+    """
+    base_dir = recipes_dir if recipes_dir is not None else (Path(__file__).resolve().parents[1] / "recipes")
+    recipe_path = base_dir / f"{profile_id}.yaml"
+    if not recipe_path.is_file():
+        raise RuntimeError(f"Missing static recipe file for infeasible profile {profile_id!r}: {recipe_path}")
+    text = recipe_path.read_text(encoding="utf-8")
+    try:
+        import yaml  # type: ignore[import-untyped]
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            f"PyYAML is required to load static recipe metadata for infeasible profile {profile_id!r}"
+        ) from exc
+    try:
+        loaded = yaml.safe_load(text)
+    except Exception as exc:
+        raise RuntimeError(f"Malformed YAML in recipe {recipe_path}: {exc}") from exc
+    if not isinstance(loaded, dict) or not loaded:
+        raise RuntimeError(f"Failed to parse static recipe metadata from {recipe_path}")
+
+    total_params = _strict_finite_positive(loaded.get("total_params_b"))
+    arch_kind = _strict_nonempty_str(loaded.get("arch_kind"))
+    precision = _strict_nonempty_str(loaded.get("precision"))
+    if total_params is None or arch_kind is None or precision is None:
+        raise RuntimeError(
+            f"Invalid static recipe metadata in {recipe_path}: "
+            f"total_params_b={_safe_repr(loaded.get('total_params_b'))}, "
+            f"arch_kind={_safe_repr(loaded.get('arch_kind'))}, "
+            f"precision={_safe_repr(loaded.get('precision'))}"
+        )
+    if "loaded_vram_gib" in loaded:
+        if _strict_finite_nonneg(loaded.get("loaded_vram_gib")) is None:
+            raise RuntimeError(
+                f"Invalid loaded_vram_gib in {recipe_path}: {_safe_repr(loaded.get('loaded_vram_gib'))}"
+            )
+    return loaded
+
+
+def _validate_explicit_infeasible_overrides(source: dict[str, Any], *, profile_id: str) -> None:
+    """Reject explicitly supplied invalid override values instead of silently masking them."""
+    if "total_params_b" in source and _strict_finite_positive(source["total_params_b"]) is None:
+        raise RuntimeError(
+            f"Invalid explicit total_params_b for infeasible profile {profile_id!r}: "
+            f"{_safe_repr(source['total_params_b'])}"
+        )
+    if "loaded_vram_gib" in source and _strict_finite_nonneg(source["loaded_vram_gib"]) is None:
+        raise RuntimeError(
+            f"Invalid explicit loaded_vram_gib for infeasible profile {profile_id!r}: "
+            f"{_safe_repr(source['loaded_vram_gib'])}"
+        )
+    for key in ("quantization", "precision", "arch_kind", "architecture_type"):
+        if key in source and _strict_nonempty_str(source[key]) is None:
+            raise RuntimeError(
+                f"Invalid explicit {key} for infeasible profile {profile_id!r}: {_safe_repr(source[key])}"
+            )
+
+
 def _build_infeasible_record(
     raw: dict[str, Any],
     *,
@@ -1160,13 +1270,56 @@ def _build_infeasible_record(
     failed_gates: list[str] | None = None,
     reason: str | None = None,
 ) -> dict[str, Any]:
-    merged = {**(dep or {}), **raw}
+    pid_guess = str(raw.get("profile_id") or (dep or {}).get("profile_id") or fallback_profile_id)
+    if dep:
+        _validate_explicit_infeasible_overrides(dep, profile_id=pid_guess)
+    _validate_explicit_infeasible_overrides(raw, profile_id=pid_guess)
+
+    base_merged = {**(dep or {}), **raw}
+    has_inline_meta = (
+        _strict_finite_positive(base_merged.get("total_params_b")) is not None
+        and (
+            _strict_nonempty_str(base_merged.get("arch_kind")) is not None
+            or _strict_nonempty_str(base_merged.get("architecture_type")) is not None
+        )
+        and (
+            _strict_nonempty_str(base_merged.get("quantization")) is not None
+            or _strict_nonempty_str(base_merged.get("precision")) is not None
+        )
+    )
+    recipe_fallback = {} if has_inline_meta else _load_recipe_metadata_fallback(pid_guess)
+    merged = {**recipe_fallback, **(dep or {}), **raw}
     profile_id = str(merged.get("profile_id") or fallback_profile_id)
     model_id = str(merged.get("model_id") or merged.get("hf_repository") or profile_id)
     display_name = str(
         merged.get("display_name") or merged.get("model_name") or model_id.split("/")[-1]
     )
     lab = canonical_lab(merged.get("lab"), model_id=model_id)
+
+    total_params = _strict_finite_positive(merged.get("total_params_b"))
+    if total_params is None:
+        raise RuntimeError(
+            f"Invalid merged total_params_b for infeasible profile {profile_id!r}: "
+            f"{_safe_repr(merged.get('total_params_b'))}"
+        )
+    quantization = (
+        _strict_nonempty_str(merged.get("quantization"))
+        or _strict_nonempty_str(merged.get("precision"))
+    )
+    if quantization is None:
+        raise RuntimeError(
+            f"Invalid merged quantization/precision for infeasible profile {profile_id!r}"
+        )
+    raw_vram = merged.get("loaded_vram_gib")
+    if raw_vram is None:
+        loaded_vram_gib = 0.0
+    else:
+        checked_vram = _strict_finite_nonneg(raw_vram)
+        if checked_vram is None:
+            raise RuntimeError(
+                f"Invalid merged loaded_vram_gib for infeasible profile {profile_id!r}: {_safe_repr(raw_vram)}"
+            )
+        loaded_vram_gib = checked_vram
 
     fg_list: list[str] = []
     if failed_gates:
@@ -1185,9 +1338,9 @@ def _build_infeasible_record(
         "lab": lab,
         "lab_color": get_lab_color(lab, model_id=model_id),
         "architecture_type": infer_architecture_type(merged),
-        "total_params_b": float(merged.get("total_params_b") or 0.0),
-        "loaded_vram_gib": float(merged.get("loaded_vram_gib") or 0.0),
-        "quantization": str(merged.get("quantization") or merged.get("precision") or ""),
+        "total_params_b": total_params,
+        "loaded_vram_gib": loaded_vram_gib,
+        "quantization": quantization,
         "failed_gate": failed_gate_str,
         "failed_gates": fg_list or [failed_gate_str],
         "status": str(raw.get("status") or "infeasible_on_a100_vllm"),

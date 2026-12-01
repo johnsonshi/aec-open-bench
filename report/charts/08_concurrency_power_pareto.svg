@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="vLLM Concurrency Scaling &amp; GPU Power Efficiency (AA-SLT / AA-AgentPerf)">
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+      .title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 400; fill: #64748B; }
+      .section-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .axis-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .tick { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-variant-numeric: tabular-nums; fill: #64748B; }
+      .footer { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #64748B; }
+    ]]></style>
+    <pattern id="hatch-infeasible" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F8FAFC"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="2"/>
+    </pattern>
+    
+  </defs>
+  <!-- Outer Pure-White Card -->
+  <rect x="0.5" y="0.5" width="1199" height="699" rx="12" ry="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="40" class="title">vLLM Concurrency Scaling &amp; GPU Power Efficiency (AA-SLT / AA-AgentPerf)</text>
+  <text x="32" y="61" class="subtitle">Left: Aggregate System Output TPS vs. P25 Per-Agent Speed (c=1..32) · Right: Aggregate Output TPS per kW measured GPU power · Up-right is better</text>
+  <rect x="1054.04" y="22.00" width="113.96" height="22.0" rx="11.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="1111.02" y="36.50" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#334155">↗ Up-right is better</text>
+  <!-- Plot Content -->
+  <circle cx="37.50" cy="88.50" r="4.60" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="47.00" y="92.00" class="sans" font-size="10.2" fill="#334155">Gemma 4 31B</text>
+  <circle cx="131.56" cy="88.50" r="4.60" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="141.06" y="92.00" class="sans" font-size="10.2" fill="#334155">Muse-Glimmer-30B</text>
+  <circle cx="258.25" cy="88.50" r="4.60" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="267.75" y="92.00" class="sans" font-size="10.2" fill="#334155">Step3-VL-10B</text>
+  <polygon points="356.39,83.07 361.82,88.50 356.39,93.93 350.96,88.50" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="365.89" y="92.00" class="sans" font-size="10.2" fill="#334155">Gemma 4 26B-A4B</text>
+  <polygon points="477.98,83.07 483.41,88.50 477.98,93.93 472.56,88.50" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="487.48" y="92.00" class="sans" font-size="10.2" fill="#334155">Qwen3.6-35B (Fast)</text>
+  <circle cx="605.60" cy="88.50" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="615.10" y="92.00" class="sans" font-size="10.2" fill="#334155">Qwen3.8-27B (Fast)</text>
+  <polygon points="733.21,83.07 738.64,88.50 733.21,93.93 727.78,88.50" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="742.71" y="92.00" class="sans" font-size="10.2" fill="#334155">GLM-4.6V AWQ</text>
+  <polygon points="838.79,83.07 844.22,88.50 838.79,93.93 833.37,88.50" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="848.29" y="92.00" class="sans" font-size="10.2" fill="#334155">Llama 4 Scout</text>
+  <circle cx="938.36" cy="88.50" r="4.60" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="947.86" y="92.00" class="sans" font-size="10.2" fill="#334155">GLM-4.6V-Flash</text>
+  <circle cx="37.50" cy="106.50" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="47.00" y="110.00" class="sans" font-size="10.2" fill="#334155">Qwen3.8-27B (Thk)</text>
+  <circle cx="161.65" cy="106.50" r="4.60" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="171.15" y="110.00" class="sans" font-size="10.2" fill="#334155">Ministral-3-14B</text>
+  <circle cx="269.27" cy="106.50" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="278.77" y="110.00" class="sans" font-size="10.2" fill="#334155">Qwen3.8-27B FP8</text>
+  <circle cx="388.21" cy="106.50" r="4.60" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="397.71" y="110.00" class="sans" font-size="10.2" fill="#334155">MiMo-v2.6-9B</text>
+  <polygon points="488.90,101.07 494.33,106.50 488.90,111.93 483.47,106.50" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"></polygon>
+  <text x="498.40" y="110.00" class="sans" font-size="10.2" fill="#334155">Qwen3.6-35B (Thk)</text>
+  <polygon points="613.04,99.97 614.72,104.19 619.26,104.48 615.76,107.38 616.88,111.78 613.04,109.35 609.20,111.78 610.33,107.38 606.83,104.48 611.37,104.19" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"></polygon>
+  <text x="622.54" y="110.00" class="sans" font-size="10.2" fill="#334155">Inkling-2-Mini</text>
+  <circle cx="713.42" cy="106.50" r="4.60" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"></circle>
+  <text x="722.92" y="110.00" class="sans" font-size="10.2" fill="#334155">Qwen3.5-9B</text>
+  <polygon points="803.40,101.07 808.83,106.50 803.40,111.93 797.97,106.50" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="812.90" y="110.00" class="sans" font-size="10.2" fill="#334155">InternVL3.5-30B</text>
+  <polygon points="915.51,101.07 920.94,106.50 915.51,111.93 910.08,106.50" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></polygon>
+  <text x="925.01" y="110.00" class="sans" font-size="10.2" fill="#334155">Kimi-VL-A3B</text>
+  <text x="78.00" y="126.00" class="section-title">Aggregate System Output TPS (per 1× A100)</text>
+  <rect x="78.00" y="136.00" width="496.00" height="468.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <rect x="152.40" y="136.00" width="421.60" height="468.00" fill="#ECFDF5" opacity="0.45"/><line x1="152.40" y1="136.00" x2="152.40" y2="604.00" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <g><rect x="157.40" y="146.00" width="82.06" height="19.20" rx="9.60" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/><text x="198.43" y="158.82" text-anchor="middle" class="sans" font-size="9.2" font-weight="600" fill="#059669">Interactive ≥30</text></g>
+  <line x1="102.80" y1="136.00" x2="102.80" y2="604.00" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <g><rect x="106.80" y="170.00" width="55.87" height="19.00" rx="9.50" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><text x="134.73" y="182.65" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#D97706">Batch ≥10</text></g>
+  <line x1="78.00" y1="136.00" x2="78.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="78.00" y="622.00" text-anchor="middle" class="tick">0</text>
+  <line x1="202.00" y1="136.00" x2="202.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="202.00" y="622.00" text-anchor="middle" class="tick">50</text>
+  <line x1="326.00" y1="136.00" x2="326.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="326.00" y="622.00" text-anchor="middle" class="tick">100</text>
+  <line x1="450.00" y1="136.00" x2="450.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="450.00" y="622.00" text-anchor="middle" class="tick">150</text>
+  <line x1="574.00" y1="136.00" x2="574.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="574.00" y="622.00" text-anchor="middle" class="tick">200</text>
+  <line x1="78.00" y1="604.00" x2="574.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="607.50" text-anchor="end" class="tick">0</text>
+  <line x1="78.00" y1="512.40" x2="574.00" y2="512.40" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="515.90" text-anchor="end" class="tick">250</text>
+  <line x1="78.00" y1="420.80" x2="574.00" y2="420.80" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="424.30" text-anchor="end" class="tick">500</text>
+  <line x1="78.00" y1="329.20" x2="574.00" y2="329.20" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="332.70" text-anchor="end" class="tick">750</text>
+  <line x1="78.00" y1="237.60" x2="574.00" y2="237.60" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="241.10" text-anchor="end" class="tick">1,000</text>
+  <line x1="78.00" y1="146.00" x2="574.00" y2="146.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="70.00" y="149.50" text-anchor="end" class="tick">1,250</text>
+  <line x1="78.00" y1="136.00" x2="78.00" y2="604.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="78.00" y1="604.00" x2="574.00" y2="604.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="326.00" y="644.00" text-anchor="middle" class="axis-title">P25 Per-Agent Speed (tok/s)</text>
+  <text transform="translate(26.00,370.00) rotate(-90)" text-anchor="middle" class="axis-title">Aggregate Output TPS (tok/s)</text>
+  <polyline points="134.20,595.30 132.87,588.53 125.70,575.98 116.46,579.33" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="134.20" cy="595.30" r="5.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=1 | P25=22.7 | agg_tps=24</title></circle>
+  <circle cx="132.87" cy="588.53" r="3.80" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=2 | P25=22.1 | agg_tps=42</title></circle>
+  <circle cx="125.70" cy="575.98" r="3.80" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=4 | P25=19.2 | agg_tps=76</title></circle>
+  <circle cx="116.46" cy="579.33" r="5.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=8 | P25=15.5 | agg_tps=67</title></circle>
+  <polyline points="141.96,593.11 142.95,583.34 135.50,568.80 124.77,560.50 113.90,521.43 100.36,510.42" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="141.96" cy="593.11" r="5.00" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=1 | P25=25.8 | agg_tps=30</title></circle>
+  <circle cx="142.95" cy="583.34" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=2 | P25=26.2 | agg_tps=56</title></circle>
+  <circle cx="135.50" cy="568.80" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=4 | P25=23.2 | agg_tps=96</title></circle>
+  <circle cx="124.77" cy="560.50" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=8 | P25=18.9 | agg_tps=119</title></circle>
+  <circle cx="113.90" cy="521.43" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=16 | P25=14.5 | agg_tps=225</title></circle>
+  <circle cx="100.36" cy="510.42" r="5.00" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=32 | P25=9.0 | agg_tps=255</title></circle>
+  <polyline points="278.34,575.38 259.04,553.54 232.12,498.66 190.94,449.11 148.85,406.08 120.38,387.99" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="278.34" cy="575.38" r="5.00" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=1 | P25=80.8 | agg_tps=78</title></circle>
+  <circle cx="259.04" cy="553.54" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=2 | P25=73.0 | agg_tps=138</title></circle>
+  <circle cx="232.12" cy="498.66" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=4 | P25=62.1 | agg_tps=287</title></circle>
+  <circle cx="190.94" cy="449.11" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=8 | P25=45.5 | agg_tps=423</title></circle>
+  <circle cx="148.85" cy="406.08" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=16 | P25=28.6 | agg_tps=540</title></circle>
+  <circle cx="120.38" cy="387.99" r="5.00" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=32 | P25=17.1 | agg_tps=590</title></circle>
+  <polyline points="376.13,560.99 320.58,540.83 236.11,499.74 196.98,449.59 153.18,402.10 124.03,387.54" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="376.13,555.09 382.03,560.99 376.13,566.89 370.23,560.99" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=1 | P25=120.2 | agg_tps=117</title></polygon>
+  <polygon points="320.58,536.34 325.07,540.83 320.58,545.31 316.10,540.83" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=2 | P25=97.8 | agg_tps=172</title></polygon>
+  <polygon points="236.11,495.26 240.59,499.74 236.11,504.23 231.63,499.74" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=4 | P25=63.8 | agg_tps=285</title></polygon>
+  <polygon points="196.98,445.11 201.46,449.59 196.98,454.08 192.49,449.59" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=8 | P25=48.0 | agg_tps=421</title></polygon>
+  <polygon points="153.18,397.62 157.67,402.10 153.18,406.59 148.70,402.10" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=16 | P25=30.3 | agg_tps=551</title></polygon>
+  <polygon points="124.03,381.64 129.93,387.54 124.03,393.44 118.13,387.54" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=32 | P25=18.6 | agg_tps=591</title></polygon>
+  <polyline points="488.44,548.29 403.50,506.73 331.09,463.89 248.71,368.72 182.76,318.27 137.77,282.05" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="488.44,542.39 494.34,548.29 488.44,554.19 482.54,548.29" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=1 | P25=165.5 | agg_tps=152</title></polygon>
+  <polygon points="403.50,502.25 407.98,506.73 403.50,511.22 399.01,506.73" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=2 | P25=131.2 | agg_tps=265</title></polygon>
+  <polygon points="331.09,459.40 335.58,463.89 331.09,468.37 326.61,463.89" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=4 | P25=102.1 | agg_tps=382</title></polygon>
+  <polygon points="248.71,364.24 253.20,368.72 248.71,373.20 244.23,368.72" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=8 | P25=68.8 | agg_tps=642</title></polygon>
+  <polygon points="182.76,313.78 187.24,318.27 182.76,322.75 178.27,318.27" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=16 | P25=42.2 | agg_tps=780</title></polygon>
+  <polygon points="137.77,276.15 143.67,282.05 137.77,287.95 131.87,282.05" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=32 | P25=24.1 | agg_tps=879</title></polygon>
+  <polyline points="145.61,592.47 141.27,582.94 132.98,568.88 121.48,563.15 111.32,527.04 98.95,517.11" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="145.61" cy="592.47" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=1 | P25=27.3 | agg_tps=31</title></circle>
+  <circle cx="141.27" cy="582.94" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=2 | P25=25.5 | agg_tps=57</title></circle>
+  <circle cx="132.98" cy="568.88" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=4 | P25=22.2 | agg_tps=96</title></circle>
+  <circle cx="121.48" cy="563.15" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=8 | P25=17.5 | agg_tps=112</title></circle>
+  <circle cx="111.32" cy="527.04" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=16 | P25=13.4 | agg_tps=210</title></circle>
+  <circle cx="98.95" cy="517.11" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=32 | P25=8.4 | agg_tps=237</title></circle>
+  <polyline points="306.39,575.02 235.51,556.93 185.56,540.31 141.17,525.55 121.93,527.74" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="306.39,569.12 312.29,575.02 306.39,580.92 300.49,575.02" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=1 | P25=92.1 | agg_tps=79</title></polygon>
+  <polygon points="235.51,552.44 240.00,556.93 235.51,561.41 231.03,556.93" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=2 | P25=63.5 | agg_tps=128</title></polygon>
+  <polygon points="185.56,535.83 190.04,540.31 185.56,544.80 181.07,540.31" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=4 | P25=43.4 | agg_tps=174</title></polygon>
+  <polygon points="141.17,521.06 145.66,525.55 141.17,530.03 136.69,525.55" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=8 | P25=25.5 | agg_tps=214</title></polygon>
+  <polygon points="121.93,521.84 127.83,527.74 121.93,533.64 116.03,527.74" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=16 | P25=17.7 | agg_tps=208</title></polygon>
+  <polyline points="217.02,581.43 198.05,564.35 164.60,545.07 136.11,547.69" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="217.02,575.53 222.92,581.43 217.02,587.33 211.12,581.43" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=1 | P25=56.1 | agg_tps=62</title></polygon>
+  <polygon points="198.05,559.87 202.54,564.35 198.05,568.84 193.57,564.35" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=2 | P25=48.4 | agg_tps=108</title></polygon>
+  <polygon points="164.60,540.58 169.08,545.07 164.60,549.55 160.11,545.07" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=4 | P25=34.9 | agg_tps=161</title></polygon>
+  <polygon points="136.11,541.79 142.01,547.69 136.11,553.59 130.21,547.69" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=8 | P25=23.4 | agg_tps=154</title></polygon>
+  <polyline points="251.57,579.83 250.17,546.69 235.07,498.91 203.88,430.53 165.23,399.73 130.07,348.03" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="251.57" cy="579.83" r="5.00" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=1 | P25=70.0 | agg_tps=66</title></circle>
+  <circle cx="250.17" cy="546.69" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=2 | P25=69.4 | agg_tps=156</title></circle>
+  <circle cx="235.07" cy="498.91" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=4 | P25=63.3 | agg_tps=287</title></circle>
+  <circle cx="203.88" cy="430.53" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=8 | P25=50.8 | agg_tps=473</title></circle>
+  <circle cx="165.23" cy="399.73" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=16 | P25=35.2 | agg_tps=558</title></circle>
+  <circle cx="130.07" cy="348.03" r="5.00" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=32 | P25=21.0 | agg_tps=699</title></circle>
+  <polyline points="145.58,592.47 141.21,582.96 132.92,568.92 121.35,563.23 111.18,527.36 98.91,533.72" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="145.58" cy="592.47" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=1 | P25=27.2 | agg_tps=31</title></circle>
+  <circle cx="141.21" cy="582.96" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=2 | P25=25.5 | agg_tps=57</title></circle>
+  <circle cx="132.92" cy="568.92" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=4 | P25=22.1 | agg_tps=96</title></circle>
+  <circle cx="121.35" cy="563.23" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=8 | P25=17.5 | agg_tps=111</title></circle>
+  <circle cx="111.18" cy="527.36" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=16 | P25=13.4 | agg_tps=209</title></circle>
+  <circle cx="98.91" cy="533.72" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=32 | P25=8.4 | agg_tps=192</title></circle>
+  <polyline points="205.34,582.03 198.00,564.91 180.65,542.21 157.30,510.39 131.62,489.91 107.90,485.04" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="205.34" cy="582.03" r="5.00" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=1 | P25=51.3 | agg_tps=60</title></circle>
+  <circle cx="198.00" cy="564.91" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=2 | P25=48.4 | agg_tps=107</title></circle>
+  <circle cx="180.65" cy="542.21" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=4 | P25=41.4 | agg_tps=169</title></circle>
+  <circle cx="157.30" cy="510.39" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=8 | P25=32.0 | agg_tps=255</title></circle>
+  <circle cx="131.62" cy="489.91" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=16 | P25=21.6 | agg_tps=311</title></circle>
+  <circle cx="107.90" cy="485.04" r="5.00" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=32 | P25=12.1 | agg_tps=325</title></circle>
+  <polyline points="191.73,586.38 173.97,575.43 152.38,558.91 127.74,552.96 111.08,532.98 96.21,531.81" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="191.73" cy="586.38" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=1 | P25=45.9 | agg_tps=48</title></circle>
+  <circle cx="173.97" cy="575.43" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=2 | P25=38.7 | agg_tps=78</title></circle>
+  <circle cx="152.38" cy="558.91" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=4 | P25=30.0 | agg_tps=123</title></circle>
+  <circle cx="127.74" cy="552.96" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=8 | P25=20.1 | agg_tps=139</title></circle>
+  <circle cx="111.08" cy="532.98" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=16 | P25=13.3 | agg_tps=194</title></circle>
+  <circle cx="96.21" cy="531.81" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=32 | P25=7.3 | agg_tps=197</title></circle>
+  <polyline points="280.72,574.89 273.99,549.94 251.52,485.11 213.50,437.78 170.71,375.42 133.27,323.34" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="280.72" cy="574.89" r="5.00" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=1 | P25=81.7 | agg_tps=79</title></circle>
+  <circle cx="273.99" cy="549.94" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=2 | P25=79.0 | agg_tps=148</title></circle>
+  <circle cx="251.52" cy="485.11" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=4 | P25=70.0 | agg_tps=324</title></circle>
+  <circle cx="213.50" cy="437.78" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=8 | P25=54.6 | agg_tps=454</title></circle>
+  <circle cx="170.71" cy="375.42" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=16 | P25=37.4 | agg_tps=624</title></circle>
+  <circle cx="133.27" cy="323.34" r="5.00" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=32 | P25=22.3 | agg_tps=766</title></circle>
+  <polyline points="488.61,548.23 403.27,506.84 329.32,464.73 248.20,369.68 182.97,317.69 137.42,283.57" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="488.61,542.33 494.51,548.23 488.61,554.13 482.71,548.23" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=1 | P25=165.6 | agg_tps=152</title></polygon>
+  <polygon points="403.27,502.35 407.75,506.84 403.27,511.32 398.78,506.84" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=2 | P25=131.2 | agg_tps=265</title></polygon>
+  <polygon points="329.32,460.25 333.80,464.73 329.32,469.21 324.83,464.73" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=4 | P25=101.3 | agg_tps=380</title></polygon>
+  <polygon points="248.20,365.20 252.68,369.68 248.20,374.17 243.72,369.68" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=8 | P25=68.6 | agg_tps=640</title></polygon>
+  <polygon points="182.97,313.21 187.46,317.69 182.97,322.18 178.49,317.69" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=16 | P25=42.3 | agg_tps=781</title></polygon>
+  <polygon points="137.42,277.67 143.32,283.57 137.42,289.47 131.52,283.57" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=32 | P25=24.0 | agg_tps=875</title></polygon>
+  <polyline points="351.40,564.68 305.89,544.66 246.76,491.78 195.99,451.00 153.21,402.88 123.71,393.53" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="351.40,557.58 353.23,562.18 358.16,562.49 354.35,565.64 355.58,570.43 351.40,567.78 347.23,570.43 348.45,565.64 344.65,562.49 349.58,562.18" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=1 | P25=110.2 | agg_tps=107</title></polygon>
+  <polygon points="305.89,539.26 307.27,542.75 311.02,542.99 308.13,545.39 309.06,549.02 305.89,547.01 302.72,549.02 303.65,545.39 300.76,542.99 304.50,542.75" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=2 | P25=91.9 | agg_tps=162</title></polygon>
+  <polygon points="246.76,486.39 248.15,489.88 251.90,490.12 249.00,492.51 249.94,496.15 246.76,494.14 243.59,496.15 244.52,492.51 241.63,490.12 245.38,489.88" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=4 | P25=68.1 | agg_tps=306</title></polygon>
+  <polygon points="195.99,445.61 197.38,449.10 201.12,449.34 198.23,451.73 199.16,455.37 195.99,453.36 192.82,455.37 193.75,451.73 190.86,449.34 194.61,449.10" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=8 | P25=47.6 | agg_tps=418</title></polygon>
+  <polygon points="153.21,397.49 154.60,400.98 158.34,401.22 155.45,403.61 156.38,407.25 153.21,405.24 150.04,407.25 150.97,403.61 148.08,401.22 151.83,400.98" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=16 | P25=30.3 | agg_tps=549</title></polygon>
+  <polygon points="123.71,386.43 125.53,391.02 130.46,391.34 126.66,394.49 127.88,399.28 123.71,396.63 119.54,399.28 120.76,394.49 116.96,391.34 121.89,391.02" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=32 | P25=18.4 | agg_tps=574</title></polygon>
+  <polyline points="280.39,574.88 269.30,549.94 249.01,485.20 212.69,437.87 168.54,375.38 132.87,323.44" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="280.39" cy="574.88" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=1 | P25=81.6 | agg_tps=79</title></circle>
+  <circle cx="269.30" cy="549.94" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=2 | P25=77.1 | agg_tps=148</title></circle>
+  <circle cx="249.01" cy="485.20" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=4 | P25=69.0 | agg_tps=324</title></circle>
+  <circle cx="212.69" cy="437.87" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=8 | P25=54.3 | agg_tps=453</title></circle>
+  <circle cx="168.54" cy="375.38" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=16 | P25=36.5 | agg_tps=624</title></circle>
+  <circle cx="132.87" cy="323.44" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=32 | P25=22.1 | agg_tps=766</title></circle>
+  <polyline points="377.23,559.51 293.54,543.12 224.67,507.38 183.08,464.07 146.38,426.72 140.49,445.57" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="377.23,553.61 383.13,559.51 377.23,565.41 371.33,559.51" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=1 | P25=120.7 | agg_tps=121</title></polygon>
+  <polygon points="293.54,538.63 298.03,543.12 293.54,547.60 289.06,543.12" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=2 | P25=86.9 | agg_tps=166</title></polygon>
+  <polygon points="224.67,502.89 229.16,507.38 224.67,511.86 220.19,507.38" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=4 | P25=59.1 | agg_tps=264</title></polygon>
+  <polygon points="183.08,459.59 187.56,464.07 183.08,468.55 178.59,464.07" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=8 | P25=42.4 | agg_tps=382</title></polygon>
+  <polygon points="146.38,422.24 150.87,426.72 146.38,431.21 141.90,426.72" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=16 | P25=27.6 | agg_tps=484</title></polygon>
+  <polygon points="140.49,439.67 146.39,445.57 140.49,451.47 134.59,445.57" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=32 | P25=25.2 | agg_tps=432</title></polygon>
+  <polyline points="437.33,553.74 349.04,522.25 276.54,491.38 214.50,414.98 174.00,340.37 143.32,245.41" fill="none" stroke="#CA8A04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="437.33,547.84 443.23,553.74 437.33,559.64 431.43,553.74" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=1 | P25=144.9 | agg_tps=137</title></polygon>
+  <polygon points="349.04,517.76 353.53,522.25 349.04,526.73 344.56,522.25" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=2 | P25=109.3 | agg_tps=223</title></polygon>
+  <polygon points="276.54,486.90 281.02,491.38 276.54,495.87 272.05,491.38" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=4 | P25=80.1 | agg_tps=307</title></polygon>
+  <polygon points="214.50,410.49 218.99,414.98 214.50,419.46 210.02,414.98" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=8 | P25=55.0 | agg_tps=516</title></polygon>
+  <polygon points="174.00,335.89 178.48,340.37 174.00,344.86 169.51,340.37" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=16 | P25=38.7 | agg_tps=720</title></polygon>
+  <polygon points="143.32,239.51 149.22,245.41 143.32,251.31 137.42,245.41" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=32 | P25=26.3 | agg_tps=979</title></polygon>
+  <rect x="85.00" y="571.40" width="72.62" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="89.00" y="582.20" class="sans" font-size="9.8" font-weight="700" fill="#2563EB">Gemma 4 31B</text>
+  <text x="89.00" y="593.50" class="mono" font-size="8.8" fill="#64748B">c=4 · 76</text>
+  <line x1="100.36" y1="510.42" x2="167.99" y2="511.63" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="167.99" y="511.63" width="105.55" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="171.99" y="522.43" class="sans" font-size="9.8" font-weight="700" fill="#0F766E">Muse-Glimmer-30B</text>
+  <text x="171.99" y="533.73" class="mono" font-size="8.8" fill="#64748B">c=32 · 255</text>
+  <rect x="133.03" y="362.45" width="76.74" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="137.03" y="373.25" class="sans" font-size="9.8" font-weight="700" fill="#E11D48">Step3-VL-10B</text>
+  <text x="137.03" y="384.55" class="mono" font-size="8.8" fill="#64748B">c=32 · 590</text>
+  <line x1="124.03" y1="387.54" x2="218.62" y2="387.54" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="218.62" y="362.50" width="100.40" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="222.62" y="373.30" class="sans" font-size="9.8" font-weight="700" fill="#2563EB">Gemma 4 26B-A4B</text>
+  <text x="222.62" y="384.60" class="mono" font-size="8.8" fill="#64748B">c=32 · 591</text>
+  <line x1="137.77" y1="282.05" x2="155.06" y2="266.46" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="155.06" y="240.86" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="159.06" y="251.66" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.6-35B (Fa…</text>
+  <text x="159.06" y="262.96" class="mono" font-size="8.8" fill="#64748B">c=32 · 879</text>
+  <line x1="98.95" y1="517.11" x2="117.60" y2="507.65" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="117.60" y="482.05" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="121.60" y="492.85" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B (Fa…</text>
+  <text x="121.60" y="504.15" class="mono" font-size="8.8" fill="#64748B">c=32 · 237</text>
+  <line x1="141.17" y1="525.55" x2="141.17" y2="542.41" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="85.00" y="542.41" width="84.25" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="89.00" y="553.21" class="sans" font-size="9.8" font-weight="700" fill="#059669">GLM-4.6V AWQ</text>
+  <text x="89.00" y="564.51" class="mono" font-size="8.8" fill="#64748B">c=8 · 214</text>
+  <line x1="164.60" y1="545.07" x2="198.60" y2="571.40" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="198.60" y="571.40" width="78.18" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="202.60" y="582.20" class="sans" font-size="9.8" font-weight="700" fill="#0F766E">Llama 4 Scout</text>
+  <text x="202.60" y="593.50" class="mono" font-size="8.8" fill="#64748B">c=4 · 161</text>
+  <line x1="130.07" y1="348.03" x2="183.20" y2="348.03" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="183.20" y="332.60" width="90.94" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="187.20" y="343.40" class="sans" font-size="9.8" font-weight="700" fill="#059669">GLM-4.6V-Flash</text>
+  <text x="187.20" y="354.70" class="mono" font-size="8.8" fill="#64748B">c=32 · 699</text>
+  <line x1="111.18" y1="527.36" x2="182.17" y2="541.75" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="182.17" y="541.75" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="186.17" y="552.55" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B (Th…</text>
+  <text x="186.17" y="563.85" class="mono" font-size="8.8" fill="#64748B">c=16 · 209</text>
+  <line x1="107.90" y1="485.04" x2="157.75" y2="447.29" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="157.75" y="421.69" width="86.31" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="161.75" y="432.49" class="sans" font-size="9.8" font-weight="700" fill="#DC2626">Ministral-3-14B</text>
+  <text x="161.75" y="443.79" class="mono" font-size="8.8" fill="#64748B">c=32 · 325</text>
+  <line x1="96.21" y1="531.81" x2="96.21" y2="476.52" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="90.28" y="450.92" width="97.73" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="94.28" y="461.72" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B FP8</text>
+  <text x="94.28" y="473.02" class="mono" font-size="8.8" fill="#64748B">c=32 · 197</text>
+  <line x1="133.27" y1="323.34" x2="160.42" y2="323.34" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="160.42" y="300.15" width="79.31" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="164.42" y="310.95" class="sans" font-size="9.8" font-weight="700" fill="#EA580C">MiMo-v2.6-9B</text>
+  <text x="164.42" y="322.25" class="mono" font-size="8.8" fill="#64748B">c=32 · 766</text>
+  <line x1="137.42" y1="283.57" x2="219.42" y2="283.57" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="219.42" y="270.44" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="223.42" y="281.24" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.6-35B (Th…</text>
+  <text x="223.42" y="292.54" class="mono" font-size="8.8" fill="#64748B">c=32 · 875</text>
+  <line x1="123.71" y1="393.53" x2="123.71" y2="355.03" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="85.00" y="329.43" width="79.00" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="89.00" y="340.23" class="sans" font-size="9.8" font-weight="700" fill="#4F46E5">Inkling-2-Mini</text>
+  <text x="89.00" y="351.53" class="mono" font-size="8.8" fill="#64748B">c=32 · 574</text>
+  <rect x="85.00" y="290.15" width="68.51" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="89.00" y="300.95" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.5-9B</text>
+  <text x="89.00" y="312.25" class="mono" font-size="8.8" fill="#64748B">c=32 · 766</text>
+  <line x1="146.38" y1="426.72" x2="176.29" y2="418.02" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="176.29" y="392.42" width="90.83" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="180.29" y="403.22" class="sans" font-size="9.8" font-weight="700" fill="#0891B2">InternVL3.5-30B</text>
+  <text x="180.29" y="414.52" class="mono" font-size="8.8" fill="#64748B">c=16 · 484</text>
+  <rect x="147.72" y="211.33" width="75.19" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="151.72" y="222.13" class="sans" font-size="9.8" font-weight="700" fill="#CA8A04">Kimi-VL-A3B</text>
+  <text x="151.72" y="233.43" class="mono" font-size="8.8" fill="#64748B">c=32 · 979</text>
+  <text x="668.00" y="126.00" class="section-title">Power-Normalized Throughput (TPS per kW GPU)</text>
+  <rect x="668.00" y="136.00" width="496.00" height="468.00" rx="5.0" fill="#F8FAFC" stroke="none"/>
+  <rect x="742.40" y="136.00" width="421.60" height="468.00" fill="#ECFDF5" opacity="0.45"/><line x1="742.40" y1="136.00" x2="742.40" y2="604.00" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <g><rect x="747.40" y="146.00" width="82.06" height="19.20" rx="9.60" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/><text x="788.43" y="158.82" text-anchor="middle" class="sans" font-size="9.2" font-weight="600" fill="#059669">Interactive ≥30</text></g>
+  <line x1="692.80" y1="136.00" x2="692.80" y2="604.00" stroke="#D97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <g><rect x="696.80" y="170.00" width="55.87" height="19.00" rx="9.50" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><text x="724.73" y="182.65" text-anchor="middle" class="sans" font-size="9.0" font-weight="600" fill="#D97706">Batch ≥10</text></g>
+  <line x1="668.00" y1="136.00" x2="668.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="668.00" y="622.00" text-anchor="middle" class="tick">0</text>
+  <line x1="792.00" y1="136.00" x2="792.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="792.00" y="622.00" text-anchor="middle" class="tick">50</text>
+  <line x1="916.00" y1="136.00" x2="916.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="916.00" y="622.00" text-anchor="middle" class="tick">100</text>
+  <line x1="1040.00" y1="136.00" x2="1040.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="1040.00" y="622.00" text-anchor="middle" class="tick">150</text>
+  <line x1="1164.00" y1="136.00" x2="1164.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="1164.00" y="622.00" text-anchor="middle" class="tick">200</text>
+  <line x1="668.00" y1="604.00" x2="1164.00" y2="604.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="660.00" y="607.50" text-anchor="end" class="tick">0</text>
+  <line x1="668.00" y1="489.50" x2="1164.00" y2="489.50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="660.00" y="493.00" text-anchor="end" class="tick">1,000</text>
+  <line x1="668.00" y1="375.00" x2="1164.00" y2="375.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="660.00" y="378.50" text-anchor="end" class="tick">2,000</text>
+  <line x1="668.00" y1="260.50" x2="1164.00" y2="260.50" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="660.00" y="264.00" text-anchor="end" class="tick">3,000</text>
+  <line x1="668.00" y1="146.00" x2="1164.00" y2="146.00" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3" opacity="1.0"/>
+  <text x="660.00" y="149.50" text-anchor="end" class="tick">4,000</text>
+  <line x1="668.00" y1="136.00" x2="668.00" y2="604.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <line x1="668.00" y1="604.00" x2="1164.00" y2="604.00" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="916.00" y="644.00" text-anchor="middle" class="axis-title">P25 Per-Agent Speed (tok/s)</text>
+  <text transform="translate(616.00,370.00) rotate(-90)" text-anchor="middle" class="axis-title">Aggregate Output TPS / kW</text>
+  <polyline points="724.20,594.94 722.87,587.73 715.70,574.56 706.46,578.12" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="724.20" cy="594.94" r="5.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=1 | P25=22.7 | agg_tps_per_kw=79</title></circle>
+  <circle cx="722.87" cy="587.73" r="3.80" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=2 | P25=22.1 | agg_tps_per_kw=142</title></circle>
+  <circle cx="715.70" cy="574.56" r="3.80" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=4 | P25=19.2 | agg_tps_per_kw=257</title></circle>
+  <circle cx="706.46" cy="578.12" r="5.00" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.6"><title>Gemma-4-31B-IT c=8 | P25=15.5 | agg_tps_per_kw=226</title></circle>
+  <polyline points="731.96,592.58 732.95,582.37 725.50,567.05 714.77,558.23 703.90,518.00 690.36,506.41" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="731.96" cy="592.58" r="5.00" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=1 | P25=25.8 | agg_tps_per_kw=100</title></circle>
+  <circle cx="732.95" cy="582.37" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=2 | P25=26.2 | agg_tps_per_kw=189</title></circle>
+  <circle cx="725.50" cy="567.05" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=4 | P25=23.2 | agg_tps_per_kw=323</title></circle>
+  <circle cx="714.77" cy="558.23" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=8 | P25=18.9 | agg_tps_per_kw=400</title></circle>
+  <circle cx="703.90" cy="518.00" r="3.80" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=16 | P25=14.5 | agg_tps_per_kw=751</title></circle>
+  <circle cx="690.36" cy="506.41" r="5.00" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.6"><title>Muse-Glimmer-30B c=32 | P25=9.0 | agg_tps_per_kw=852</title></circle>
+  <polyline points="868.34,573.82 849.04,551.42 822.12,492.97 780.94,441.71 738.85,395.84 710.38,378.06" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="868.34" cy="573.82" r="5.00" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=1 | P25=80.8 | agg_tps_per_kw=264</title></circle>
+  <circle cx="849.04" cy="551.42" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=2 | P25=73.0 | agg_tps_per_kw=459</title></circle>
+  <circle cx="822.12" cy="492.97" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=4 | P25=62.1 | agg_tps_per_kw=970</title></circle>
+  <circle cx="780.94" cy="441.71" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=8 | P25=45.5 | agg_tps_per_kw=1417</title></circle>
+  <circle cx="738.85" cy="395.84" r="3.80" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=16 | P25=28.6 | agg_tps_per_kw=1818</title></circle>
+  <circle cx="710.38" cy="378.06" r="5.00" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.6"><title>Step3-VL-10B c=32 | P25=17.1 | agg_tps_per_kw=1973</title></circle>
+  <polyline points="966.13,551.35 910.58,532.42 826.11,494.26 786.98,440.94 743.18,390.64 714.03,376.45" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="966.13,545.45 972.03,551.35 966.13,557.25 960.23,551.35" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=1 | P25=120.2 | agg_tps_per_kw=460</title></polygon>
+  <polygon points="910.58,527.93 915.07,532.42 910.58,536.90 906.10,532.42" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=2 | P25=97.8 | agg_tps_per_kw=625</title></polygon>
+  <polygon points="826.11,489.77 830.59,494.26 826.11,498.74 821.63,494.26" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=4 | P25=63.8 | agg_tps_per_kw=958</title></polygon>
+  <polygon points="786.98,436.46 791.46,440.94 786.98,445.43 782.49,440.94" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=8 | P25=48.0 | agg_tps_per_kw=1424</title></polygon>
+  <polygon points="743.18,386.16 747.67,390.64 743.18,395.12 738.70,390.64" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=16 | P25=30.3 | agg_tps_per_kw=1863</title></polygon>
+  <polygon points="714.03,370.55 719.93,376.45 714.03,382.35 708.13,376.45" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Gemma-4-26B-A4B-IT c=32 | P25=18.6 | agg_tps_per_kw=1987</title></polygon>
+  <polyline points="1078.44,524.23 993.50,479.52 921.09,438.38 838.71,348.95 772.76,306.02 727.77,266.29" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="1078.44,518.33 1084.34,524.23 1078.44,530.13 1072.54,524.23" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=1 | P25=165.5 | agg_tps_per_kw=697</title></polygon>
+  <polygon points="993.50,475.04 997.98,479.52 993.50,484.01 989.01,479.52" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=2 | P25=131.2 | agg_tps_per_kw=1087</title></polygon>
+  <polygon points="921.09,433.89 925.58,438.38 921.09,442.86 916.61,438.38" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=4 | P25=102.1 | agg_tps_per_kw=1446</title></polygon>
+  <polygon points="838.71,344.47 843.20,348.95 838.71,353.44 834.23,348.95" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=8 | P25=68.8 | agg_tps_per_kw=2227</title></polygon>
+  <polygon points="772.76,301.53 777.24,306.02 772.76,310.50 768.27,306.02" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=16 | P25=42.2 | agg_tps_per_kw=2602</title></polygon>
+  <polygon points="727.77,260.39 733.67,266.29 727.77,272.19 721.87,266.29" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Non-Thinking) c=32 | P25=24.1 | agg_tps_per_kw=2949</title></polygon>
+  <polyline points="735.61,591.94 731.27,581.93 722.98,567.20 711.48,560.83 701.32,523.06 688.95,512.96" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="735.61" cy="591.94" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=1 | P25=27.3 | agg_tps_per_kw=105</title></circle>
+  <circle cx="731.27" cy="581.93" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=2 | P25=25.5 | agg_tps_per_kw=193</title></circle>
+  <circle cx="722.98" cy="567.20" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=4 | P25=22.2 | agg_tps_per_kw=321</title></circle>
+  <circle cx="711.48" cy="560.83" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=8 | P25=17.5 | agg_tps_per_kw=377</title></circle>
+  <circle cx="701.32" cy="523.06" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=16 | P25=13.4 | agg_tps_per_kw=707</title></circle>
+  <circle cx="688.95" cy="512.96" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Non-Thinking) c=32 | P25=8.4 | agg_tps_per_kw=795</title></circle>
+  <polyline points="896.39,573.63 825.51,555.25 775.56,537.31 731.17,521.46 711.93,524.17" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="896.39,567.73 902.29,573.63 896.39,579.53 890.49,573.63" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=1 | P25=92.1 | agg_tps_per_kw=265</title></polygon>
+  <polygon points="825.51,550.77 830.00,555.25 825.51,559.74 821.03,555.25" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=2 | P25=63.5 | agg_tps_per_kw=426</title></polygon>
+  <polygon points="775.56,532.82 780.04,537.31 775.56,541.79 771.07,537.31" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=4 | P25=43.4 | agg_tps_per_kw=582</title></polygon>
+  <polygon points="731.17,516.97 735.66,521.46 731.17,525.94 726.69,521.46" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=8 | P25=25.5 | agg_tps_per_kw=721</title></polygon>
+  <polygon points="711.93,518.27 717.83,524.17 711.93,530.07 706.03,524.17" fill="#FFFFFF" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"><title>GLM-4.6V-AWQ-4bit c=16 | P25=17.7 | agg_tps_per_kw=697</title></polygon>
+  <polyline points="807.02,578.37 788.05,562.21 754.60,542.86 726.11,543.94" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="807.02,572.47 812.92,578.37 807.02,584.27 801.12,578.37" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=1 | P25=56.1 | agg_tps_per_kw=224</title></polygon>
+  <polygon points="788.05,557.72 792.54,562.21 788.05,566.69 783.57,562.21" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=2 | P25=48.4 | agg_tps_per_kw=365</title></polygon>
+  <polygon points="754.60,538.38 759.08,542.86 754.60,547.34 750.11,542.86" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=4 | P25=34.9 | agg_tps_per_kw=534</title></polygon>
+  <polygon points="726.11,538.04 732.01,543.94 726.11,549.84 720.21,543.94" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round"><title>Llama-4-Scout-W4A16 c=8 | P25=23.4 | agg_tps_per_kw=525</title></polygon>
+  <polyline points="841.57,578.14 840.17,543.65 825.07,494.79 793.88,422.05 755.23,389.12 720.07,335.37" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="841.57" cy="578.14" r="5.00" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=1 | P25=70.0 | agg_tps_per_kw=226</title></circle>
+  <circle cx="840.17" cy="543.65" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=2 | P25=69.4 | agg_tps_per_kw=527</title></circle>
+  <circle cx="825.07" cy="494.79" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=4 | P25=63.3 | agg_tps_per_kw=954</title></circle>
+  <circle cx="793.88" cy="422.05" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=8 | P25=50.8 | agg_tps_per_kw=1589</title></circle>
+  <circle cx="755.23" cy="389.12" r="3.80" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=16 | P25=35.2 | agg_tps_per_kw=1877</title></circle>
+  <circle cx="720.07" cy="335.37" r="5.00" fill="#059669" stroke="#FFFFFF" stroke-width="1.6"><title>GLM-4.6V-Flash c=32 | P25=21.0 | agg_tps_per_kw=2346</title></circle>
+  <polyline points="735.58,592.03 731.21,581.95 722.92,567.37 711.35,561.25 701.18,523.18 688.91,530.53" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="735.58" cy="592.03" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=1 | P25=27.2 | agg_tps_per_kw=105</title></circle>
+  <circle cx="731.21" cy="581.95" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=2 | P25=25.5 | agg_tps_per_kw=193</title></circle>
+  <circle cx="722.92" cy="567.37" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=4 | P25=22.1 | agg_tps_per_kw=320</title></circle>
+  <circle cx="711.35" cy="561.25" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=8 | P25=17.5 | agg_tps_per_kw=373</title></circle>
+  <circle cx="701.18" cy="523.18" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=16 | P25=13.4 | agg_tps_per_kw=706</title></circle>
+  <circle cx="688.91" cy="530.53" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B (Thinking) c=32 | P25=8.4 | agg_tps_per_kw=642</title></circle>
+  <polyline points="795.34,580.31 788.00,563.83 770.65,536.70 747.30,503.97 721.62,484.42 697.90,479.26" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="795.34" cy="580.31" r="5.00" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=1 | P25=51.3 | agg_tps_per_kw=207</title></circle>
+  <circle cx="788.00" cy="563.83" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=2 | P25=48.4 | agg_tps_per_kw=351</title></circle>
+  <circle cx="770.65" cy="536.70" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=4 | P25=41.4 | agg_tps_per_kw=588</title></circle>
+  <circle cx="747.30" cy="503.97" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=8 | P25=32.0 | agg_tps_per_kw=874</title></circle>
+  <circle cx="721.62" cy="484.42" r="3.80" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=16 | P25=21.6 | agg_tps_per_kw=1044</title></circle>
+  <circle cx="697.90" cy="479.26" r="5.00" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6"><title>Ministral-3-14B-Reasoning-2512 c=32 | P25=12.1 | agg_tps_per_kw=1089</title></circle>
+  <polyline points="781.73,585.34 763.97,573.95 742.38,556.61 717.74,550.81 701.08,529.59 686.21,528.88" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="781.73" cy="585.34" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=1 | P25=45.9 | agg_tps_per_kw=163</title></circle>
+  <circle cx="763.97" cy="573.95" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=2 | P25=38.7 | agg_tps_per_kw=262</title></circle>
+  <circle cx="742.38" cy="556.61" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=4 | P25=30.0 | agg_tps_per_kw=414</title></circle>
+  <circle cx="717.74" cy="550.81" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=8 | P25=20.1 | agg_tps_per_kw=465</title></circle>
+  <circle cx="701.08" cy="529.59" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=16 | P25=13.3 | agg_tps_per_kw=650</title></circle>
+  <circle cx="686.21" cy="528.88" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.8-27B-FP8 c=32 | P25=7.3 | agg_tps_per_kw=656</title></circle>
+  <polyline points="870.72,573.34 863.99,547.52 841.52,478.60 803.50,429.39 760.71,366.06 723.27,310.22" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="870.72" cy="573.34" r="5.00" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=1 | P25=81.7 | agg_tps_per_kw=268</title></circle>
+  <circle cx="863.99" cy="547.52" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=2 | P25=79.0 | agg_tps_per_kw=493</title></circle>
+  <circle cx="841.52" cy="478.60" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=4 | P25=70.0 | agg_tps_per_kw=1095</title></circle>
+  <circle cx="803.50" cy="429.39" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=8 | P25=54.6 | agg_tps_per_kw=1525</title></circle>
+  <circle cx="760.71" cy="366.06" r="3.80" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=16 | P25=37.4 | agg_tps_per_kw=2078</title></circle>
+  <circle cx="723.27" cy="310.22" r="5.00" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.6"><title>MiMo-V2.6-Distill-Qwen-9B c=32 | P25=22.3 | agg_tps_per_kw=2566</title></circle>
+  <polyline points="1078.61,522.45 993.27,477.56 919.32,437.58 838.20,351.07 772.97,303.90 727.42,269.10" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="1078.61,516.55 1084.51,522.45 1078.61,528.35 1072.71,522.45" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=1 | P25=165.6 | agg_tps_per_kw=712</title></polygon>
+  <polygon points="993.27,473.08 997.75,477.56 993.27,482.05 988.78,477.56" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=2 | P25=131.2 | agg_tps_per_kw=1104</title></polygon>
+  <polygon points="919.32,433.09 923.80,437.58 919.32,442.06 914.83,437.58" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=4 | P25=101.3 | agg_tps_per_kw=1453</title></polygon>
+  <polygon points="838.20,346.58 842.68,351.07 838.20,355.55 833.72,351.07" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=8 | P25=68.6 | agg_tps_per_kw=2209</title></polygon>
+  <polygon points="772.97,299.41 777.46,303.90 772.97,308.38 768.49,303.90" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=16 | P25=42.3 | agg_tps_per_kw=2621</title></polygon>
+  <polygon points="727.42,263.20 733.32,269.10 727.42,275.00 721.52,269.10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.6" stroke-linejoin="round"><title>Qwen3.6-35B-A3B-FP8 (Thinking) c=32 | P25=24.0 | agg_tps_per_kw=2925</title></polygon>
+  <polyline points="941.40,551.24 895.89,529.31 836.76,472.83 785.99,440.52 743.21,392.91 713.71,380.55" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="941.40,544.14 943.23,548.73 948.16,549.05 944.35,552.20 945.58,556.99 941.40,554.34 937.23,556.99 938.45,552.20 934.65,549.05 939.58,548.73" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=1 | P25=110.2 | agg_tps_per_kw=461</title></polygon>
+  <polygon points="895.89,523.92 897.27,527.41 901.02,527.64 898.13,530.04 899.06,533.68 895.89,531.67 892.72,533.68 893.65,530.04 890.76,527.64 894.50,527.41" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=2 | P25=91.9 | agg_tps_per_kw=652</title></polygon>
+  <polygon points="836.76,467.43 838.15,470.92 841.90,471.16 839.00,473.55 839.94,477.19 836.76,475.18 833.59,477.19 834.52,473.55 831.63,471.16 835.38,470.92" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=4 | P25=68.1 | agg_tps_per_kw=1146</title></polygon>
+  <polygon points="785.99,435.12 787.38,438.61 791.12,438.85 788.23,441.24 789.16,444.88 785.99,442.87 782.82,444.88 783.75,441.24 780.86,438.85 784.61,438.61" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=8 | P25=47.6 | agg_tps_per_kw=1428</title></polygon>
+  <polygon points="743.21,387.51 744.60,391.00 748.34,391.24 745.45,393.63 746.38,397.27 743.21,395.26 740.04,397.27 740.97,393.63 738.08,391.24 741.83,391.00" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=16 | P25=30.3 | agg_tps_per_kw=1844</title></polygon>
+  <polygon points="713.71,373.45 715.53,378.04 720.46,378.35 716.66,381.50 717.88,386.29 713.71,383.65 709.54,386.29 710.76,381.50 706.96,378.35 711.89,378.04" fill="#4F46E5" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><title>Inkling-2-Mini c=32 | P25=18.4 | agg_tps_per_kw=1952</title></polygon>
+  <polyline points="870.39,572.63 859.30,547.19 839.01,479.89 802.69,429.33 758.54,365.21 722.87,309.10" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="870.39" cy="572.63" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=1 | P25=81.6 | agg_tps_per_kw=274</title></circle>
+  <circle cx="859.30" cy="547.19" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=2 | P25=77.1 | agg_tps_per_kw=496</title></circle>
+  <circle cx="839.01" cy="479.89" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=4 | P25=69.0 | agg_tps_per_kw=1084</title></circle>
+  <circle cx="802.69" cy="429.33" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=8 | P25=54.3 | agg_tps_per_kw=1525</title></circle>
+  <circle cx="758.54" cy="365.21" r="3.80" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=16 | P25=36.5 | agg_tps_per_kw=2085</title></circle>
+  <circle cx="722.87" cy="309.10" r="5.00" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.6"><title>Qwen3.5-9B c=32 | P25=22.1 | agg_tps_per_kw=2576</title></circle>
+  <polyline points="967.23,547.98 883.54,533.63 814.67,503.01 773.08,457.01 736.38,419.48 730.49,438.62" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="967.23,542.08 973.13,547.98 967.23,553.88 961.33,547.98" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=1 | P25=120.7 | agg_tps_per_kw=489</title></polygon>
+  <polygon points="883.54,529.14 888.03,533.63 883.54,538.11 879.06,533.63" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=2 | P25=86.9 | agg_tps_per_kw=615</title></polygon>
+  <polygon points="814.67,498.52 819.16,503.01 814.67,507.49 810.19,503.01" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=4 | P25=59.1 | agg_tps_per_kw=882</title></polygon>
+  <polygon points="773.08,452.53 777.56,457.01 773.08,461.49 768.59,457.01" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=8 | P25=42.4 | agg_tps_per_kw=1284</title></polygon>
+  <polygon points="736.38,415.00 740.87,419.48 736.38,423.97 731.90,419.48" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=16 | P25=27.6 | agg_tps_per_kw=1612</title></polygon>
+  <polygon points="730.49,432.72 736.39,438.62 730.49,444.52 724.59,438.62" fill="#0891B2" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>InternVL3.5-30B-A3B-HF c=32 | P25=25.2 | agg_tps_per_kw=1444</title></polygon>
+  <polyline points="1027.33,539.65 939.04,503.48 866.54,473.23 804.50,403.40 764.00,329.61 733.32,228.28" fill="none" stroke="#CA8A04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polygon points="1027.33,533.75 1033.23,539.65 1027.33,545.55 1021.43,539.65" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=1 | P25=144.9 | agg_tps_per_kw=562</title></polygon>
+  <polygon points="939.04,499.00 943.53,503.48 939.04,507.97 934.56,503.48" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=2 | P25=109.3 | agg_tps_per_kw=878</title></polygon>
+  <polygon points="866.54,468.75 871.02,473.23 866.54,477.72 862.05,473.23" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=4 | P25=80.1 | agg_tps_per_kw=1142</title></polygon>
+  <polygon points="804.50,398.92 808.99,403.40 804.50,407.89 800.02,403.40" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=8 | P25=55.0 | agg_tps_per_kw=1752</title></polygon>
+  <polygon points="764.00,325.12 768.48,329.61 764.00,334.09 759.51,329.61" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=16 | P25=38.7 | agg_tps_per_kw=2396</title></polygon>
+  <polygon points="733.32,222.38 739.22,228.28 733.32,234.18 727.42,228.28" fill="#CA8A04" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"><title>Kimi-VL-A3B-Thinking-2506 c=32 | P25=26.3 | agg_tps_per_kw=3281</title></polygon>
+  <rect x="675.00" y="571.40" width="72.62" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="679.00" y="582.20" class="sans" font-size="9.8" font-weight="700" fill="#2563EB">Gemma 4 31B</text>
+  <text x="679.00" y="593.50" class="mono" font-size="8.8" fill="#64748B">c=4 · 257</text>
+  <line x1="690.36" y1="506.41" x2="748.36" y2="505.23" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="748.36" y="479.63" width="105.55" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="752.36" y="490.43" class="sans" font-size="9.8" font-weight="700" fill="#0F766E">Muse-Glimmer-30B</text>
+  <text x="752.36" y="501.73" class="mono" font-size="8.8" fill="#64748B">c=32 · 852</text>
+  <rect x="675.00" y="343.06" width="76.74" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="679.00" y="353.86" class="sans" font-size="9.8" font-weight="700" fill="#E11D48">Step3-VL-10B</text>
+  <text x="679.00" y="365.16" class="mono" font-size="8.8" fill="#64748B">c=32 · 1,973</text>
+  <line x1="714.03" y1="376.45" x2="757.86" y2="376.45" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="757.86" y="364.66" width="100.40" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="761.86" y="375.46" class="sans" font-size="9.8" font-weight="700" fill="#2563EB">Gemma 4 26B-A4B</text>
+  <text x="761.86" y="386.76" class="mono" font-size="8.8" fill="#64748B">c=32 · 1,987</text>
+  <line x1="727.77" y1="266.29" x2="745.37" y2="257.32" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="745.37" y="231.72" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="749.37" y="242.52" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.6-35B (Fa…</text>
+  <text x="749.37" y="253.82" class="mono" font-size="8.8" fill="#64748B">c=32 · 2,949</text>
+  <line x1="688.95" y1="512.96" x2="703.09" y2="471.90" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="703.09" y="446.30" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="707.09" y="457.10" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B (Fa…</text>
+  <text x="707.09" y="468.40" class="mono" font-size="8.8" fill="#64748B">c=32 · 795</text>
+  <rect x="743.25" y="508.76" width="84.25" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="747.25" y="519.56" class="sans" font-size="9.8" font-weight="700" fill="#059669">GLM-4.6V AWQ</text>
+  <text x="747.25" y="530.86" class="mono" font-size="8.8" fill="#64748B">c=8 · 721</text>
+  <line x1="754.60" y1="542.86" x2="814.20" y2="571.40" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="814.20" y="571.40" width="78.18" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="818.20" y="582.20" class="sans" font-size="9.8" font-weight="700" fill="#0F766E">Llama 4 Scout</text>
+  <text x="818.20" y="593.50" class="mono" font-size="8.8" fill="#64748B">c=4 · 534</text>
+  <line x1="720.07" y1="335.37" x2="830.16" y2="335.37" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="830.16" y="335.20" width="90.94" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="834.16" y="346.00" class="sans" font-size="9.8" font-weight="700" fill="#059669">GLM-4.6V-Flash</text>
+  <text x="834.16" y="357.30" class="mono" font-size="8.8" fill="#64748B">c=32 · 2,346</text>
+  <line x1="701.18" y1="523.18" x2="831.47" y2="523.18" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="831.47" y="510.67" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="835.47" y="521.47" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B (Th…</text>
+  <text x="835.47" y="532.77" class="mono" font-size="8.8" fill="#64748B">c=16 · 706</text>
+  <line x1="697.90" y1="479.26" x2="765.86" y2="442.75" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="765.86" y="417.15" width="86.31" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="769.86" y="427.95" class="sans" font-size="9.8" font-weight="700" fill="#DC2626">Ministral-3-14B</text>
+  <text x="769.86" y="439.25" class="mono" font-size="8.8" fill="#64748B">c=32 · 1,089</text>
+  <line x1="686.21" y1="528.88" x2="763.36" y2="542.25" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="763.36" y="542.25" width="97.73" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="767.36" y="553.05" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.8-27B FP8</text>
+  <text x="767.36" y="564.35" class="mono" font-size="8.8" fill="#64748B">c=32 · 656</text>
+  <rect x="675.00" y="276.13" width="79.31" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="679.00" y="286.93" class="sans" font-size="9.8" font-weight="700" fill="#EA580C">MiMo-v2.6-9B</text>
+  <text x="679.00" y="298.23" class="mono" font-size="8.8" fill="#64748B">c=32 · 2,566</text>
+  <line x1="727.42" y1="269.10" x2="771.83" y2="269.10" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="771.83" y="262.03" width="99.48" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="775.83" y="272.83" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.6-35B (Th…</text>
+  <text x="775.83" y="284.13" class="mono" font-size="8.8" fill="#64748B">c=32 · 2,925</text>
+  <rect x="675.00" y="387.92" width="79.00" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="679.00" y="398.72" class="sans" font-size="9.8" font-weight="700" fill="#4F46E5">Inkling-2-Mini</text>
+  <text x="679.00" y="410.02" class="mono" font-size="8.8" fill="#64748B">c=32 · 1,952</text>
+  <line x1="722.87" y1="309.10" x2="757.07" y2="309.10" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="757.07" y="305.59" width="73.47" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="761.07" y="316.39" class="sans" font-size="9.8" font-weight="700" fill="#7C3AED">Qwen3.5-9B</text>
+  <text x="761.07" y="327.69" class="mono" font-size="8.8" fill="#64748B">c=32 · 2,576</text>
+  <line x1="736.38" y1="419.48" x2="862.07" y2="413.80" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <rect x="862.07" y="388.20" width="90.83" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="866.07" y="399.00" class="sans" font-size="9.8" font-weight="700" fill="#0891B2">InternVL3.5-30B</text>
+  <text x="866.07" y="410.30" class="mono" font-size="8.8" fill="#64748B">c=16 · 1,612</text>
+  <rect x="742.32" y="200.95" width="75.19" height="25.60" rx="3.5" fill="#FFFFFF" fill-opacity="0.88" stroke="none"/>
+  <text x="746.32" y="211.75" class="sans" font-size="9.8" font-weight="700" fill="#CA8A04">Kimi-VL-A3B</text>
+  <text x="746.32" y="223.05" class="mono" font-size="8.8" fill="#64748B">c=32 · 3,281</text>
+  <!-- Methodology Footer Stamp -->
+  <line x1="32" y1="662.00" x2="1168" y2="662.00" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="32" y="682.00" class="footer">AEC-Open-Bench v1.0 · vLLM on 1× A100 80GB (SM 8.0) · Azure centralus compute reference</text>
+  <text x="1168" y="682.00" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">open-weight · single-GPU envelope</text>
+</svg>

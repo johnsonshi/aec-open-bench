@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-01T05:36:05Z",
+  "engine": "vllm",
+  "hardware_envelope": "single-a100-80gb-sm80",
+  "profile_id": "mimo-v2.6-distill-qwen-9b",
+  "model_name": "MiMo-V2.6-Distill-Qwen-9B",
+  "lab": "Xiaomi MiMo",
+  "arch_kind": "dense",
+  "total_params_b": 9.4,
+  "effective_active_params_b": 9.4,
+  "hf_repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+  "hf_revision": "4ebd5043",
+  "license": "MIT",
+  "precision": "BF16",
+  "loaded_vram_gib": 17.53,
+  "target_max_model_len": 65536,
+  "observed_max_model_len": 65536,
+  "reduced_context": false,
+  "served_model_id": "mimo-v2.6-distill-qwen-9b",
+  "vllm_args": [
+    "--no-enable-prefix-caching",
+    "--reasoning-parser",
+    "mimo",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "mimo",
+    "--limit-mm-per-prompt",
+    "{\"image\":16,\"video\":0,\"audio\":0}",
+    "--kv-cache-dtype",
+    "auto",
+    "--gpu-memory-utilization",
+    "0.92"
+  ],
+  "env": {},
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "enable_thinking": true,
+    "repetition_penalty": null
+  },
+  "wave": 2,
+  "container_image": null,
+  "container_digest": "sha256:b9f6c249f4cc7868ef1b8c214be8ffe28460da910b08ddbd3608da908b530797",
+  "gpu_hardware": {
+    "available": true,
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "memory_total_mib": 81920,
+    "driver_version": "580.159.04",
+    "compute_capability": "8.0"
+  }
+}

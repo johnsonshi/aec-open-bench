@@ -1,6 +1,6 @@
 # Master Plan: Open-Weight Multimodal Models for Physical Architecture & AEC on vLLM
 
-**Status:** Phase 5 Final Evaluation Wave (`19/21` profiles completed: `16` qualified + `3` documented `infeasible_on_a100_vllm`; final `2` profiles `Qwen3.5-9B` and `Muse-Glimmer-30B` running on A100 nodes → Phase 6 visuals, flagship report, and Review Gate #3)  
+**Status:** Complete (`21/21` profiles evaluated: `18` qualified across all 6 stages + `3` documented `infeasible_on_a100_vllm`; canonical `results/warehouse.json`, 11 bespoke SVG/2× PNG charts, interactive `report/index.html`, and flagship `report/BLOG.md` published and audited)  
 **Core Question:** *Among the most widely used open-weight multimodal models fitting an accessible **Single 80GB GPU (`vLLM`, `TP=1`)**, which models sit on the true Pareto frontier of **architectural intelligence, multi-run consistency (`pass^3`), robustness & held-out generalization, interactive studio budget retention, speed (`TTFT`/`TTFA`/`TPS`), GPU power efficiency, and self-hosted cost per task**?*
 
 **Non-Negotiable Scope & Framing:**
@@ -41,7 +41,7 @@ All 21 profiles are pinned by exact Hugging Face commit SHA in `recipes/<profile
 | 6 | Alibaba Qwen | `qwen3.6-35b-a3b-fp8-non-thinking` (`c653bba4`) | Hybrid MoE 35.9B / 3B (FP8) | 34.89 | **Completed (6/6)** · Controlled non-thinking ablation |
 | 7 | Google | `gemma-4-31b-it` (`842da379`) | Dense 31.3B (BF16) | 58.25 | **Completed (6/6)** · `gemma4` parsers, `max_soft_tokens=1120` |
 | 8 | Google | `gemma-4-26b-a4b-it` (`4d7ae498`) | Sparse MoE 25.8B / 4B (BF16) | 48.07 | **Completed (6/6)** · `gemma4` parsers, `max_soft_tokens=1120` |
-| 9 | Meta | `muse-glimmer-30b` (`1297fd7d`) | Dense 29.8B + ViT-G/14 (BF16) | 55.46 | **Running (Node 1)** · `--generation-config auto`, `muse_glimmer` parsers |
+| 9 | Meta | `muse-glimmer-30b` (`1297fd7d`) | Dense 29.8B + ViT-G/14 (BF16) | 55.46 | **Completed (6/6)** · `--generation-config auto`, `muse_glimmer` parsers, explicit-schema AECV (`--no-structured-output` due to vLLM `muse_glimmer` xgrammar bug) |
 | 10 | Shanghai AI Lab | `internvl3.5-30b-a3b-hf` (`647fbc96`) | Sparse MoE 30.8B / 3.6B (BF16) | 57.46 | **Completed (6/6)** · Native `40960` ctx (`reduced_context: true`), non-thinking, `16384` batched/encoder budget, `tool_calling_unsupported` |
 | 11 | OpenBMB | `minicpm-v-4.7-35b-a3b-fp8` (`4b7b0537`) | Hybrid MoE 35.2B / 3B (FP8) | 35.40 | **Infeasible (SM 8.0 vLLM)** · Upstream vLLM `minicpmv4_6.py:1716` `cuda:0`/`cpu` tensor mismatch |
 | 12 | Baidu | `ernie-4.5-vl-28b-a3b-thinking` (`e7487b6f`) | Hetero MoE 29.7B / 3B (BF16) | 55.27 | **Infeasible (pinned image)** · Custom HF modeling requires missing `decord` package |
@@ -57,7 +57,7 @@ All 21 profiles are pinned by exact Hugging Face commit SHA in `recipes/<profile
 | 17 | StepFun | `step3-vl-10b` (`5026053b`) | Dense 10.2B + 1.8B PE-Enc (BF16) | 18.95 | **Completed (6/6)** · `--trust-remote-code`, `deepseek_r1` / `hermes` parsers |
 | 18 | Xiaomi MiMo | `mimo-v2.6-distill-qwen-9b` (`4ebd5043`) | Dense 9.4B (BF16) | 17.53 | **Completed (6/6)** · `qwen3` / `mimo` parsers |
 | 19 | Mistral AI | `ministral-3-14b-reasoning-2512` (`5d85865c`) | Dense 14.0B (BF16) | 25.97 | **Completed (6/6)** · `send_chat_template_kwargs: false` (Tekken tokenizer), `mistral` parsers |
-| 20 | Alibaba Qwen | `qwen3.5-9b` (`c2022362`) | Dense 9.65B (BF16) | 17.98 | **Running (Node 0)** · `qwen3` / `qwen3_coder` parsers |
+| 20 | Alibaba Qwen | `qwen3.5-9b` (`c2022362`) | Dense 9.65B (BF16) | 17.98 | **Completed (6/6)** · `qwen3` / `qwen3_coder` parsers |
 | 21 | DeepSeek | `deepseek-vl2` (`f363772d`) | MLA MoE 27.5B / 4.5B (BF16) | 51.19 | **Infeasible (context gate)** · Native `max_position_embeddings=4096 < 32768` minimum |
 
 ### Transparently Disqualified Major Open-Weight Labs / Models (Published in Report)
@@ -74,10 +74,10 @@ All 21 profiles are pinned by exact Hugging Face commit SHA in `recipes/<profile
 |---|---|---|
 | **Phase 1 — Discovery** | **Done** | 3 parallel discovery agents audited 22 labs, upstream vLLM SM 8.0 kernels/parsers, cluster runtime, and 9 candidate AEC benchmarks. |
 | **Phase 2 — Methodology** | **Done** | Hardened `METHODOLOGY.md`, `PLAN.md`, `AGENTS.md`, and `tools/check_leaks.py` (9/9 leak tests) through 2 rounds of independent LLM Review Gate #1 (`rubber-duck`). |
-| **Phase 3 — Harness & Viz Build** | **Done** | Built 21 pinned recipes, AKS/ACR/Blob scripts, all 4 deterministic eval + perturbation/counterfactual runners, 3-layer vLLM perf/power suite, orchestrator, and 11-chart bespoke SVG/Chrome PNG/HTML viz engine (88/88 unit & contract tests passing after Review Gate #2). |
+| **Phase 3 — Harness & Viz Build** | **Done** | Built 21 pinned recipes, AKS/ACR/Blob scripts, all 4 deterministic eval + perturbation/counterfactual runners, 3-layer vLLM perf/power suite, orchestrator, and 11-chart bespoke SVG/Chrome PNG/HTML viz engine (89/89 unit & contract tests passing after Review Gate #2 & #3). |
 | **Phase 4 — Infra & Pilot** | **Done** | Provisioned SFI-compliant supporting storage, pull-only ACR scope map/token, pinned-digest A100 workers, verified `unshare` sandbox isolation, and calibrated token/batch budgets via live 2-node pilot. |
-| **Phase 5 — Parallel Waves** | **In Progress (19/21)** | Executed Wave 1 + Wave 2 across both A100 nodes (`16` qualified + `3` infeasible completed and reconciled; `qwen3.5-9b` and `muse-glimmer-30b` finishing). |
-| **Phase 6 — Visuals, Blog & Gate #3** | **Next** | Reconcile all 18 qualified + 3 infeasible profiles in `results/warehouse.json` → generate 11 bespoke SVG + 2× Retina PNG charts + interactive `report/index.html` → publish `report/BLOG.md` & update `README.md` → independent LLM Review Gate #3 (`rubber-duck`) + full history leak scan → Final Commit. |
+| **Phase 5 — Parallel Waves** | **Done (21/21)** | Executed all 21 profiles across both A100 nodes (`18` qualified 6/6 + `3` documented infeasible), reconciled within `1e-6`, and cleared worker pods. |
+| **Phase 6 — Visuals, Blog & Gate #3** | **Done** | Reconciled `results/warehouse.json`, rendered 11 bespoke SVG + 2× Retina PNG charts + interactive `report/index.html`, published `report/BLOG.md` & `README.md`, and passed independent Review Gate #3 + full history zero-leak scan. |
 
 ---
 
