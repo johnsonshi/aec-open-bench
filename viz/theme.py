@@ -118,7 +118,7 @@ ARCH_LABELS: dict[str, str] = {
     ARCH_DENSE: "Dense",
     ARCH_SPARSE_MOE: "Sparse MoE",
     ARCH_LOOPED_MOE: "Looped MoE",
-    ARCH_QUANTIZED_100B_MOE: "Quantized 100B+ MoE (W4A16)",
+    ARCH_QUANTIZED_100B_MOE: "Quantized MoE (FP8/W4A16)",
 }
 
 # Consistency stack colors (VIALS-AA style)

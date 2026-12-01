@@ -1601,6 +1601,12 @@ def _aggregate_profile(
             clean_fp = int(raw_cfp)
             clean_total = int(raw_ctot)
             fpr_clean, fpr_ci_low, fpr_ci_high = wilson_ci(clean_fp, clean_total)
+        elif raw_ctot is not None and int(raw_ctot) == 0:
+            clean_fp = 0
+            clean_total = 0
+            fpr_clean = None
+            fpr_ci_low = None
+            fpr_ci_high = None
         else:
             fpr_clean, fpr_used_pct = _pct_from_keys(
                 clean_block,
@@ -1755,6 +1761,11 @@ def _aggregate_profile(
     else:
         repeat_buckets = None
 
+    # Layer A extracted early so single-stream c=1 studio latency budget can be evaluated directly on items.jsonl
+    rates = pricing["rates_per_hour"]
+    layer_a = _extract_layer_a(perf)
+    bc = _extract_layer_b_and_c(perf, power_doc, layer_a, payg_rate=rates["payg"])
+
     # Budget & Truncation Overrun Audit (NEVER fabricate missing budget scores!)
     def _extract_budget(d: dict[str, Any]) -> tuple[float | None, float | None, float | None, float | None]:
         if not d:
@@ -1769,8 +1780,106 @@ def _aggregate_profile(
         )
         return unc, bud, ovr, pip
 
-    b_a = _extract_budget(archsi)
-    b_e = _extract_budget(aecv)
+    s1_ttft_s = (
+        float(layer_a["1_sheet"]["ttft_ms"]) / 1000.0
+        if layer_a.get("1_sheet", {}).get("ttft_ms") is not None
+        else 0.5
+    )
+    s1_decode_tps = (
+        float(layer_a["1_sheet"]["decode_tps"])
+        if layer_a.get("1_sheet", {}).get("decode_tps") is not None
+        and float(layer_a["1_sheet"]["decode_tps"]) > 0.0
+        else None
+    )
+
+    def _single_turn_studio_sec(row: dict[str, Any]) -> float | None:
+        comp_tok = row.get("completion_tokens")
+        if s1_decode_tps is not None and comp_tok is not None:
+            return s1_ttft_s + float(comp_tok) / s1_decode_tps
+        lat = row.get("latency_s")
+        return float(lat) if lat is not None else None
+
+    def _compute_archsi_budget_from_items(
+        rows: list[dict[str, Any]],
+        base: tuple[float | None, float | None, float | None, float | None],
+    ) -> tuple[float | None, float | None, float | None, float | None]:
+        unc, bud, ovr, pip = base
+        if not rows or archsi_macro is None:
+            return base
+        has_timing = any(r.get("completion_tokens") is not None or r.get("latency_s") is not None for r in rows)
+        if not has_timing:
+            return base
+        if unc is None:
+            unc = archsi_macro
+        if bud is None:
+            by_sub: dict[str, list[float]] = {}
+            for r in rows:
+                sub = str(r.get("sub_task_type") or r.get("subtask") or "all")
+                t_s = _single_turn_studio_sec(r)
+                ok = bool(r.get("correct_blanked", r.get("correct", False))) and (t_s is not None and t_s <= 60.0)
+                by_sub.setdefault(sub, []).append(100.0 if ok else 0.0)
+            if by_sub:
+                bud = sum(sum(v) / len(v) for v in by_sub.values()) / len(by_sub)
+        if ovr is None:
+            len_cuts = sum(1 for r in rows if str(r.get("finish_reason") or "").lower() == "length")
+            ovr = 100.0 * len_cuts / len(rows)
+        return unc, bud, ovr, pip
+
+    def _compute_aecv_budget_from_items(
+        rows: list[dict[str, Any]],
+        base: tuple[float | None, float | None, float | None, float | None],
+    ) -> tuple[float | None, float | None, float | None, float | None]:
+        unc, bud, ovr, pip = base
+        if not rows or aecv_macro is None:
+            return base
+        has_timing = any(r.get("completion_tokens") is not None or r.get("latency_s") is not None for r in rows)
+        if not has_timing:
+            return base
+        if unc is None:
+            unc = aecv_macro
+        if bud is None:
+            vals: list[float] = []
+            for r in rows:
+                t_s = _single_turn_studio_sec(r)
+                sc = r.get("element_accuracy_blanked", r.get("element_accuracy"))
+                if sc is None:
+                    vals.append(0.0)
+                elif t_s is not None and t_s <= 60.0:
+                    vals.append(float(sc) * 100.0)
+                else:
+                    vals.append(0.0)
+            if vals:
+                bud = sum(vals) / len(vals)
+        if ovr is None:
+            len_cuts = sum(1 for r in rows if str(r.get("finish_reason") or "").lower() == "length")
+            ovr = 100.0 * len_cuts / len(rows)
+        return unc, bud, ovr, pip
+
+    def _compute_nomic_budget_from_items(
+        rows: list[dict[str, Any]],
+        base: tuple[float | None, float | None, float | None, float | None],
+    ) -> tuple[float | None, float | None, float | None, float | None]:
+        unc, bud, ovr, pip = base
+        if not rows or nomic_macro is None:
+            return base
+        has_timing = any(r.get("elapsed_sec") is not None for r in rows)
+        if not has_timing:
+            return base
+        if unc is None:
+            unc = nomic_macro
+        if bud is None:
+            by_fam: dict[str, list[float]] = {}
+            for r in rows:
+                fam = str(r.get("family_key") or r.get("family") or "all")
+                el = r.get("elapsed_sec")
+                rew = float(r.get("native_reward") or 0.0) * 100.0
+                by_fam.setdefault(fam, []).append(rew if (el is not None and float(el) <= 300.0) else 0.0)
+            if by_fam:
+                bud = sum(sum(v) / len(v) for v in by_fam.values()) / len(by_fam)
+        return unc, bud, ovr, pip
+
+    b_a = _compute_archsi_budget_from_items(archsi_core_items, _extract_budget(archsi))
+    b_e = _compute_aecv_budget_from_items(aecv_core_items, _extract_budget(aecv))
     b_n = (
         (
             0.0 if (b_a[0] is not None or b_e[0] is not None) else None,
@@ -1779,7 +1888,7 @@ def _aggregate_profile(
             None,
         )
         if tool_calling_unsupported
-        else _extract_budget(nomic)
+        else _compute_nomic_budget_from_items(nomic_items, _extract_budget(nomic))
     )
 
     # Note: for tool_calling_unsupported, include 0.0 in uncapped/studio ONLY if archsi & aecv have budget scores
@@ -1869,11 +1978,7 @@ def _aggregate_profile(
         else None
     )
 
-    # Layer A, Layer B/C Concurrency, Power & Self-Hosted Unit Economics
-    rates = pricing["rates_per_hour"]
-    layer_a = _extract_layer_a(perf)
-    bc = _extract_layer_b_and_c(perf, power_doc, layer_a, payg_rate=rates["payg"])
-
+    # Self-Hosted Unit Economics (Layer A/B/C already extracted above)
     gpu_sec_per_task = bc["gpu_sec_per_task"]
     sustained_agg_out_tps = bc["sustained_agg_out_tps"]
 
@@ -1904,11 +2009,32 @@ def _aggregate_profile(
     aecv_mae_raw = _first_present(aecv, "mae_overall", "mae")
     aecv_mae = float(aecv_mae_raw) if aecv_mae_raw is not None else None
 
+    _CURATED_SHORT_NAMES: dict[str, str] = {
+        "gemma-4-31b-it": "Gemma 4 31B",
+        "gemma-4-26b-a4b-it": "Gemma 4 26B-A4B",
+        "muse-glimmer-30b": "Muse-Glimmer-30B",
+        "qwen3.8-27b-thinking": "Qwen3.8-27B (Thk)",
+        "qwen3.8-27b-non-thinking": "Qwen3.8-27B (Fast)",
+        "qwen3.8-27b-fp8": "Qwen3.8-27B FP8",
+        "qwen3.6-35b-a3b-fp8-thinking": "Qwen3.6-35B (Thk)",
+        "qwen3.6-35b-a3b-fp8-non-thinking": "Qwen3.6-35B (Fast)",
+        "qwen3.5-9b": "Qwen3.5-9B",
+        "inkling-2-mini": "Inkling-2-Mini",
+        "step3-vl-10b": "Step3-VL-10B",
+        "glm-4.6v-awq-4bit": "GLM-4.6V AWQ",
+        "glm-4.6v-flash": "GLM-4.6V-Flash",
+        "llama-4-scout-w4a16": "Llama 4 Scout",
+        "ministral-3-14b-reasoning-2512": "Ministral-3-14B",
+        "mimo-v2.6-distill-qwen-9b": "MiMo-v2.6-9B",
+        "internvl3.5-30b-a3b-hf": "InternVL3.5-30B",
+        "kimi-vl-a3b-thinking-2506": "Kimi-VL-A3B",
+    }
+
     return {
         "profile_id": profile_id,
         "model_id": model_id,
         "display_name": display_name,
-        "short_name": str(dep.get("short_name") or display_name),
+        "short_name": str(dep.get("short_name") or _CURATED_SHORT_NAMES.get(profile_id, display_name)),
         "lab": lab,
         "lab_color": get_lab_color(lab, model_id=model_id),
         "architecture": str(dep.get("architecture") or dep.get("arch_kind") or perf.get("arch_kind") or ""),

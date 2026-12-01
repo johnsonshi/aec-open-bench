@@ -1050,6 +1050,14 @@ def chart_04_anti_benchmaxing_audit(warehouse: dict[str, Any]) -> str:
                 f'<text x="{fpr_x + 12.0:.2f}" y="{my + 3.5:.2f}" class="sans" font-size="10" '
                 f'fill="{COLORS["ink_subtle"]}">N/A (No Tools)</text>'
             )
+        elif not _is_num(fpr) and ab.get("clean_sheet_total") == 0 and (ab.get("invalid_trials") or 0) > 0:
+            inv_n = int(ab.get("invalid_trials") or 0)
+            canvas.add(
+                f'<rect x="{fpr_x + 6.0:.2f}" y="{my - 7.5:.2f}" width="{fpr_w - 12.0:.2f}" height="15.0" rx="3" '
+                f'fill="url(#hatch-infeasible)" stroke="{COLORS["infeasible_stroke"]}" stroke-width="0.9" stroke-dasharray="2,2"/>'
+                f'<text x="{fpr_x + fpr_w * 0.5:.2f}" y="{my + 3.5:.2f}" text-anchor="middle" class="mono" font-size="9.2" '
+                f'fill="{COLORS["ink_muted"]}">0/{inv_n} valid</text>'
+            )
         elif not _is_num(fpr):
             canvas.add(
                 f'<text x="{fpr_x + 12.0:.2f}" y="{my + 3.5:.2f}" class="sans" font-size="10" '
