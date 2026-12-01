@@ -1886,10 +1886,19 @@ class NomicStirrupAgent:
                                         {"type": "text", "text": info_txt},
                                         img_res["content_block"],
                                     ]
-                            except (PermissionError, FileNotFoundError, ValueError, OSError) as exc:
+                            except (
+                                PermissionError,
+                                FileNotFoundError,
+                                ValueError,
+                                OSError,
+                                Image.DecompressionBombError,
+                            ) as exc:
                                 tool_ms = round((time.perf_counter() - t_img) * 1000.0, 2)
                                 rc = 1
-                                tool_content = f"Error viewing image '{img_path}': {exc}"
+                                tool_content = (
+                                    f"Error viewing image '{img_path}': {exc}. "
+                                    "If this image is very large, re-render at <=150 DPI or crop a smaller region."
+                                )
                             action_obj = {"name": "view_image", "path": img_path}
                         elif fn_name == "finish":
                             tool_ms = 0.0
