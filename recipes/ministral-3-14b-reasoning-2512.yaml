@@ -32,4 +32,5 @@ sampling:
   top_p: 0.95
   top_k: 40
   enable_thinking: true
+  send_chat_template_kwargs: false
 notes: "Wave 2 14B European reasoning anchor from Mistral AI; uses [THINK]...[/THINK] reasoning blocks."

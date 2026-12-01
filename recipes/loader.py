@@ -39,15 +39,17 @@ class SamplingConfig:
     top_k: int
     enable_thinking: bool
     repetition_penalty: float | None = None
+    send_chat_template_kwargs: bool = True
 
     def to_request_params(self) -> dict[str, Any]:
-        """Return OpenAI-compatible sampling fields + vLLM chat_template_kwargs."""
+        """Return OpenAI-compatible sampling fields + optional vLLM chat_template_kwargs."""
         params: dict[str, Any] = {
             "temperature": self.temperature,
             "top_p": self.top_p,
             "top_k": self.top_k,
-            "chat_template_kwargs": {"enable_thinking": self.enable_thinking},
         }
+        if self.send_chat_template_kwargs:
+            params["chat_template_kwargs"] = {"enable_thinking": self.enable_thinking}
         if self.repetition_penalty is not None:
             params["repetition_penalty"] = self.repetition_penalty
         return params
@@ -141,12 +143,16 @@ def _parse_sampling(raw: Any, ctx: str) -> SamplingConfig:
     rep = raw.get("repetition_penalty")
     if rep is not None and (isinstance(rep, bool) or not isinstance(rep, (int, float)) or rep <= 0):
         raise RecipeValidationError(f"{ctx}.sampling: repetition_penalty must be positive")
+    send_ctk = raw.get("send_chat_template_kwargs", True)
+    if not isinstance(send_ctk, bool):
+        raise RecipeValidationError(f"{ctx}.sampling: send_chat_template_kwargs must be a boolean")
     return SamplingConfig(
         temperature=temperature,
         top_p=top_p,
         top_k=top_k_raw,
         enable_thinking=enable_thinking,
         repetition_penalty=float(rep) if rep is not None else None,
+        send_chat_template_kwargs=send_ctk,
     )
 
 

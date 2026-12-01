@@ -1551,6 +1551,7 @@ class AgentConfig:
     presence_penalty: float | None = None
     repetition_penalty: float | None = None
     enable_thinking: bool | None = None
+    send_chat_template_kwargs: bool = True
     chat_template_kwargs: dict[str, Any] = dataclasses.field(default_factory=dict)
     max_image_long_side: int = DEFAULT_MAX_IMAGE_LONG_SIDE
     request_timeout_sec: float = 180.0
@@ -1562,8 +1563,8 @@ class AgentConfig:
 
     def sampling_request_fields(self) -> dict[str, Any]:
         """Serialize complete sampling configuration for `/v1/chat/completions`."""
-        ctk = dict(self.chat_template_kwargs)
-        if self.enable_thinking is not None and "enable_thinking" not in ctk:
+        ctk = dict(self.chat_template_kwargs) if self.send_chat_template_kwargs else {}
+        if self.send_chat_template_kwargs and self.enable_thinking is not None and "enable_thinking" not in ctk:
             ctk["enable_thinking"] = bool(self.enable_thinking)
         resolved = {
             "temperature": self.temperature,
@@ -1601,6 +1602,8 @@ class AgentConfig:
             cfg_kwargs.setdefault("max_completion_tokens", min(int(sampling["max_tokens"]), turn_cap))
         if sampling.get("enable_thinking") is not None:
             cfg_kwargs.setdefault("enable_thinking", bool(sampling["enable_thinking"]))
+        if sampling.get("send_chat_template_kwargs") is not None:
+            cfg_kwargs.setdefault("send_chat_template_kwargs", bool(sampling["send_chat_template_kwargs"]))
         if isinstance(sampling.get("chat_template_kwargs"), Mapping):
             cfg_kwargs.setdefault("chat_template_kwargs", dict(sampling["chat_template_kwargs"]))
         if isinstance(sampling.get("extra_body"), Mapping):

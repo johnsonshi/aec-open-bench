@@ -9,8 +9,8 @@ hf_revision: "647fbc96"
 license: Apache-2.0
 precision: BF16
 loaded_vram_gib: 57.46
-max_model_len: 65536
-reduced_context: false
+max_model_len: 40960
+reduced_context: true
 apc_safe_sm80: true
 wave: 1
 env: {}

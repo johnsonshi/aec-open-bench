@@ -359,9 +359,14 @@ def sampling_dict_from_recipe(recipe: Any) -> dict[str, Any]:
     sampling = recipe.sampling
     params: dict[str, Any] = dict(sampling.to_request_params())
     params["enable_thinking"] = bool(sampling.enable_thinking)
-    ctk = dict(params.get("chat_template_kwargs") or {})
-    ctk.setdefault("enable_thinking", bool(sampling.enable_thinking))
-    params["chat_template_kwargs"] = ctk
+    send_ctk = bool(getattr(sampling, "send_chat_template_kwargs", True))
+    params["send_chat_template_kwargs"] = send_ctk
+    if send_ctk:
+        ctk = dict(params.get("chat_template_kwargs") or {})
+        ctk.setdefault("enable_thinking", bool(sampling.enable_thinking))
+        params["chat_template_kwargs"] = ctk
+    else:
+        params.pop("chat_template_kwargs", None)
 
     # Preserve optional fields (presence_penalty, max_tokens, extra_body, extra chat_template_kwargs)
     # if specified on the sampling object or in the source recipe YAML.
@@ -404,6 +409,7 @@ _KNOWN_SAMPLING_KEYS = frozenset(
         "repetition_penalty",
         "max_tokens",
         "enable_thinking",
+        "send_chat_template_kwargs",
         "chat_template_kwargs",
         "extra_body",
     }
@@ -412,14 +418,19 @@ _KNOWN_SAMPLING_KEYS = frozenset(
 
 def _merge_sampling_layer(target: dict[str, Any], layer: Mapping[str, Any]) -> None:
     """Merge a sampling mapping layer into *target*, preserving nested dicts cleanly."""
+    if "send_chat_template_kwargs" in layer and isinstance(layer["send_chat_template_kwargs"], bool):
+        target["send_chat_template_kwargs"] = layer["send_chat_template_kwargs"]
+        if not target["send_chat_template_kwargs"]:
+            target["chat_template_kwargs"] = {}
     for k, v in layer.items():
-        if v is None:
+        if v is None or k == "send_chat_template_kwargs":
             continue
         if k == "chat_template_kwargs":
             if isinstance(v, Mapping):
-                ctk = dict(target.get("chat_template_kwargs") or {})
-                ctk.update(v)
-                target["chat_template_kwargs"] = ctk
+                if target.get("send_chat_template_kwargs", True):
+                    ctk = dict(target.get("chat_template_kwargs") or {})
+                    ctk.update(v)
+                    target["chat_template_kwargs"] = ctk
                 if "enable_thinking" in v and isinstance(v["enable_thinking"], bool):
                     target["enable_thinking"] = v["enable_thinking"]
         elif k == "extra_body":
@@ -427,9 +438,10 @@ def _merge_sampling_layer(target: dict[str, Any], layer: Mapping[str, Any]) -> N
                 eb = dict(target.get("extra_body") or {})
                 for ek, ev in v.items():
                     if ek == "chat_template_kwargs" and isinstance(ev, Mapping):
-                        ctk = dict(target.get("chat_template_kwargs") or {})
-                        ctk.update(ev)
-                        target["chat_template_kwargs"] = ctk
+                        if target.get("send_chat_template_kwargs", True):
+                            ctk = dict(target.get("chat_template_kwargs") or {})
+                            ctk.update(ev)
+                            target["chat_template_kwargs"] = ctk
                         if "enable_thinking" in ev and isinstance(ev["enable_thinking"], bool):
                             target["enable_thinking"] = ev["enable_thinking"]
                     else:
@@ -437,7 +449,7 @@ def _merge_sampling_layer(target: dict[str, Any], layer: Mapping[str, Any]) -> N
                 target["extra_body"] = eb
         elif k in _KNOWN_SAMPLING_KEYS:
             target[k] = v
-            if k == "enable_thinking" and isinstance(v, bool):
+            if k == "enable_thinking" and isinstance(v, bool) and target.get("send_chat_template_kwargs", True):
                 ctk = dict(target.get("chat_template_kwargs") or {})
                 ctk["enable_thinking"] = v
                 target["chat_template_kwargs"] = ctk
@@ -475,6 +487,7 @@ def resolve_sampling_config(
         "repetition_penalty": None,
         "max_tokens": None,
         "enable_thinking": False,
+        "send_chat_template_kwargs": True,
         "chat_template_kwargs": {},
         "extra_body": {},
     }
@@ -515,13 +528,17 @@ def resolve_sampling_config(
 
     _merge_sampling_layer(resolved, explicit_layer)
 
-    # Ensure chat_template_kwargs always reflects enable_thinking when thinking mode was configured
-    # via recipe, sampling_json, or explicit CLI/Python flag.
-    ctk = dict(resolved.get("chat_template_kwargs") or {})
-    if "enable_thinking" not in ctk:
-        ctk["enable_thinking"] = bool(resolved["enable_thinking"])
-    resolved["chat_template_kwargs"] = ctk
-    resolved["enable_thinking"] = bool(ctk["enable_thinking"])
+    # Ensure chat_template_kwargs reflects enable_thinking unless tokenizer rejects chat_template_kwargs
+    # (e.g. Mistral Tekken tokenizer in vLLM).
+    if resolved.get("send_chat_template_kwargs", True):
+        ctk = dict(resolved.get("chat_template_kwargs") or {})
+        if "enable_thinking" not in ctk:
+            ctk["enable_thinking"] = bool(resolved["enable_thinking"])
+        resolved["chat_template_kwargs"] = ctk
+        resolved["enable_thinking"] = bool(ctk["enable_thinking"])
+    else:
+        resolved["chat_template_kwargs"] = {}
+        resolved["enable_thinking"] = bool(resolved.get("enable_thinking", False))
 
     # Thinking models routinely spend 4K-10K reasoning tokens on dense architectural blueprints;
     # automatically provision 12288 tokens unless caller/recipe explicitly set max_tokens.
